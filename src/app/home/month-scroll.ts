@@ -48,7 +48,7 @@ const WEEKENDS_AT = 0.75;
     </div>
   `,
   styleUrl: './month-scroll.css',
-  host: { '[class.moving]': 'moving()', '[attr.data-part]': 'part()' },
+  host: { '[attr.data-part]': 'part()' },
 })
 export class MonthScroll {
   protected readonly language = inject(Language);

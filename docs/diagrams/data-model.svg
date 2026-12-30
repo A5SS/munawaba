@@ -1,0 +1,255 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1252 830" width="1252" height="830" role="img" aria-label="Entity relationship diagram of the Munawaba database" font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0 10 5 0 10z" fill="#55637a"/></marker></defs>
+<rect width="100%" height="100%" fill="#fff"/>
+<text x="30" y="34" font-size="17" fill="#16233a" text-anchor="start" font-weight="700">Munawaba data model</text>
+<path d="M262 101.0H296V123.0H330" fill="none" stroke="#8593a8" stroke-width="1.4" />
+<path d="M269 96.0v10" fill="none" stroke="#8593a8" stroke-width="1.4" />
+<path d="M330 118.0L320 123.0L330 128.0" fill="none" stroke="#8593a8" stroke-width="1.4" />
+<path d="M316 118.0v10" fill="none" stroke="#8593a8" stroke-width="1.4" />
+<path d="M30 101.0H14V313.0H30" fill="none" stroke="#8593a8" stroke-width="1.4" />
+<path d="M23 96.0v10" fill="none" stroke="#8593a8" stroke-width="1.4" />
+<path d="M30 308.0L20 313.0L30 318.0" fill="none" stroke="#8593a8" stroke-width="1.4" />
+<path d="M562 101.0H590V123.0H640" fill="none" stroke="#8593a8" stroke-width="1.4" />
+<path d="M569 96.0v10" fill="none" stroke="#8593a8" stroke-width="1.4" />
+<path d="M640 118.0L630 123.0L640 128.0" fill="none" stroke="#8593a8" stroke-width="1.4" />
+<path d="M626 118.0v10" fill="none" stroke="#8593a8" stroke-width="1.4" />
+<path d="M562 101.0H590V325.0H640" fill="none" stroke="#8593a8" stroke-width="1.4" />
+<path d="M569 96.0v10" fill="none" stroke="#8593a8" stroke-width="1.4" />
+<path d="M640 320.0L630 325.0L640 330.0" fill="none" stroke="#8593a8" stroke-width="1.4" />
+<path d="M626 320.0v10" fill="none" stroke="#8593a8" stroke-width="1.4" />
+<path d="M562 101.0H590V615.0H640" fill="none" stroke="#8593a8" stroke-width="1.4" />
+<path d="M569 96.0v10" fill="none" stroke="#8593a8" stroke-width="1.4" />
+<path d="M640 610.0L630 615.0L640 620.0" fill="none" stroke="#8593a8" stroke-width="1.4" />
+<path d="M626 610.0v10" fill="none" stroke="#8593a8" stroke-width="1.4" />
+<path d="M590 101.0V782H900V325.0H990" fill="none" stroke="#8593a8" stroke-width="1.4" />
+<path d="M900 571.0H990" fill="none" stroke="#8593a8" stroke-width="1.4" />
+<path d="M990 320.0L980 325.0L990 330.0" fill="none" stroke="#8593a8" stroke-width="1.4" />
+<path d="M976 320.0v10" fill="none" stroke="#8593a8" stroke-width="1.4" />
+<path d="M990 566.0L980 571.0L990 576.0" fill="none" stroke="#8593a8" stroke-width="1.4" />
+<path d="M976 566.0v10" fill="none" stroke="#8593a8" stroke-width="1.4" />
+<path d="M872 101.0H916V123.0H990" fill="none" stroke="#8593a8" stroke-width="1.4" />
+<path d="M879 96.0v10" fill="none" stroke="#8593a8" stroke-width="1.4" />
+<path d="M990 118.0L980 123.0L990 128.0" fill="none" stroke="#8593a8" stroke-width="1.4" />
+<path d="M976 118.0v10" fill="none" stroke="#8593a8" stroke-width="1.4" />
+<path d="M872 303.0H932V167.0H990" fill="none" stroke="#8593a8" stroke-width="1.4" />
+<path d="M879 298.0v10" fill="none" stroke="#8593a8" stroke-width="1.4" />
+<path d="M990 162.0L980 167.0L990 172.0" fill="none" stroke="#8593a8" stroke-width="1.4" />
+<path d="M976 162.0v10" fill="none" stroke="#8593a8" stroke-width="1.4" />
+<path d="M872 303.0H932V413.0H990" fill="none" stroke="#8593a8" stroke-width="1.4" />
+<path d="M879 298.0v10" fill="none" stroke="#8593a8" stroke-width="1.4" />
+<path d="M990 408.0L980 413.0L990 418.0" fill="none" stroke="#8593a8" stroke-width="1.4" />
+<circle cx="976" cy="413.0" r="4" fill="#fff" stroke="#8593a8" stroke-width="1.4"/>
+<path d="M872 593.0H950V145.0H990" fill="none" stroke="#8593a8" stroke-width="1.4" />
+<path d="M879 588.0v10" fill="none" stroke="#8593a8" stroke-width="1.4" />
+<path d="M990 140.0L980 145.0L990 150.0" fill="none" stroke="#8593a8" stroke-width="1.4" />
+<path d="M976 140.0v10" fill="none" stroke="#8593a8" stroke-width="1.4" />
+<path d="M872 593.0H950V369.0H990" fill="none" stroke="#8593a8" stroke-width="1.4" />
+<path d="M879 588.0v10" fill="none" stroke="#8593a8" stroke-width="1.4" />
+<path d="M990 364.0L980 369.0L990 374.0" fill="none" stroke="#8593a8" stroke-width="1.4" />
+<circle cx="976" cy="369.0" r="4" fill="#fff" stroke="#8593a8" stroke-width="1.4"/>
+<path d="M872 593.0H950V391.0H990" fill="none" stroke="#8593a8" stroke-width="1.4" />
+<path d="M879 588.0v10" fill="none" stroke="#8593a8" stroke-width="1.4" />
+<path d="M990 386.0L980 391.0L990 396.0" fill="none" stroke="#8593a8" stroke-width="1.4" />
+<circle cx="976" cy="391.0" r="4" fill="#fff" stroke="#8593a8" stroke-width="1.4"/>
+<path d="M872 593.0H950V593.0H990" fill="none" stroke="#8593a8" stroke-width="1.4" />
+<path d="M879 588.0v10" fill="none" stroke="#8593a8" stroke-width="1.4" />
+<path d="M990 588.0L980 593.0L990 598.0" fill="none" stroke="#8593a8" stroke-width="1.4" />
+<path d="M976 588.0v10" fill="none" stroke="#8593a8" stroke-width="1.4" />
+<path d="M872 593.0H950V615.0H990" fill="none" stroke="#8593a8" stroke-width="1.4" />
+<path d="M879 588.0v10" fill="none" stroke="#8593a8" stroke-width="1.4" />
+<path d="M990 610.0L980 615.0L990 620.0" fill="none" stroke="#8593a8" stroke-width="1.4" />
+<circle cx="976" cy="615.0" r="4" fill="#fff" stroke="#8593a8" stroke-width="1.4"/>
+<rect x="30" y="60" width="232" height="122" rx="2" fill="#fff" stroke="#16233a" stroke-width="1.2" />
+<path d="M30 60h232v30h-232z" fill="#1f3a5f"/>
+<text x="40" y="80" font-size="13.5" fill="#fff" text-anchor="start" font-weight="700">visitors</text>
+<text x="40" y="105.5" font-size="10" fill="#1f3a5f" text-anchor="start" font-weight="700">PK</text>
+<text x="66" y="105.5" font-size="12.5" fill="#16233a" text-anchor="start" font-weight="700">id</text>
+<text x="252" y="105.5" font-size="11" fill="#55637a" text-anchor="end" font-weight="400">ulid</text>
+<text x="66" y="127.5" font-size="12.5" fill="#16233a" text-anchor="start" font-weight="400">project</text>
+<text x="252" y="127.5" font-size="11" fill="#55637a" text-anchor="end" font-weight="400">varchar 32</text>
+<text x="66" y="149.5" font-size="12.5" fill="#16233a" text-anchor="start" font-weight="400">ai_calls</text>
+<text x="252" y="149.5" font-size="11" fill="#55637a" text-anchor="end" font-weight="400">smallint</text>
+<text x="66" y="171.5" font-size="12.5" fill="#16233a" text-anchor="start" font-weight="400">expires_at</text>
+<text x="252" y="171.5" font-size="11" fill="#55637a" text-anchor="end" font-weight="400">timestamp</text>
+<rect x="30" y="250" width="232" height="144" rx="2" fill="#fff" stroke="#16233a" stroke-width="1.2" />
+<path d="M30 250h232v30h-232z" fill="#1f3a5f"/>
+<text x="40" y="270" font-size="13.5" fill="#fff" text-anchor="start" font-weight="700">access_passes</text>
+<text x="40" y="295.5" font-size="10" fill="#1f3a5f" text-anchor="start" font-weight="700">PK</text>
+<text x="66" y="295.5" font-size="12.5" fill="#16233a" text-anchor="start" font-weight="700">id</text>
+<text x="252" y="295.5" font-size="11" fill="#55637a" text-anchor="end" font-weight="400">bigint</text>
+<text x="40" y="317.5" font-size="10" fill="#1f3a5f" text-anchor="start" font-weight="700">FK</text>
+<text x="66" y="317.5" font-size="12.5" fill="#16233a" text-anchor="start" font-weight="400">visitor_id</text>
+<text x="252" y="317.5" font-size="11" fill="#55637a" text-anchor="end" font-weight="400">ulid</text>
+<text x="66" y="339.5" font-size="12.5" fill="#16233a" text-anchor="start" font-weight="400">role</text>
+<text x="252" y="339.5" font-size="11" fill="#55637a" text-anchor="end" font-weight="400">varchar 16</text>
+<text x="66" y="361.5" font-size="12.5" fill="#16233a" text-anchor="start" font-weight="400">member_id</text>
+<text x="252" y="361.5" font-size="11" fill="#55637a" text-anchor="end" font-weight="400">bigint null</text>
+<text x="40" y="383.5" font-size="10" fill="#1f3a5f" text-anchor="start" font-weight="700">UQ</text>
+<text x="66" y="383.5" font-size="12.5" fill="#16233a" text-anchor="start" font-weight="400">token_hash</text>
+<text x="252" y="383.5" font-size="11" fill="#55637a" text-anchor="end" font-weight="400">char 64</text>
+<rect x="330" y="60" width="232" height="166" rx="2" fill="#fff" stroke="#16233a" stroke-width="1.2" />
+<path d="M330 60h232v30h-232z" fill="#16233a"/>
+<text x="340" y="80" font-size="13.5" fill="#fff" text-anchor="start" font-weight="700">shifts_teams</text>
+<text x="340" y="105.5" font-size="10" fill="#1f3a5f" text-anchor="start" font-weight="700">PK</text>
+<text x="366" y="105.5" font-size="12.5" fill="#16233a" text-anchor="start" font-weight="700">id</text>
+<text x="552" y="105.5" font-size="11" fill="#55637a" text-anchor="end" font-weight="400">bigint</text>
+<text x="340" y="127.5" font-size="10" fill="#1f3a5f" text-anchor="start" font-weight="700">FK</text>
+<text x="366" y="127.5" font-size="12.5" fill="#16233a" text-anchor="start" font-weight="400">visitor_id</text>
+<text x="552" y="127.5" font-size="11" fill="#55637a" text-anchor="end" font-weight="400">ulid</text>
+<text x="366" y="149.5" font-size="12.5" fill="#16233a" text-anchor="start" font-weight="400">hours_standard</text>
+<text x="552" y="149.5" font-size="11" fill="#55637a" text-anchor="end" font-weight="400">varchar 8</text>
+<text x="366" y="171.5" font-size="12.5" fill="#16233a" text-anchor="start" font-weight="400">min_rest_hours</text>
+<text x="552" y="171.5" font-size="11" fill="#55637a" text-anchor="end" font-weight="400">tinyint</text>
+<text x="366" y="193.5" font-size="12.5" fill="#16233a" text-anchor="start" font-weight="400">max_consecutive_days</text>
+<text x="552" y="193.5" font-size="11" fill="#55637a" text-anchor="end" font-weight="400">tinyint</text>
+<text x="366" y="215.5" font-size="12.5" fill="#16233a" text-anchor="start" font-weight="400">version</text>
+<text x="552" y="215.5" font-size="11" fill="#55637a" text-anchor="end" font-weight="400">bigint</text>
+<rect x="640" y="60" width="232" height="166" rx="2" fill="#fff" stroke="#16233a" stroke-width="1.2" />
+<path d="M640 60h232v30h-232z" fill="#16233a"/>
+<text x="650" y="80" font-size="13.5" fill="#fff" text-anchor="start" font-weight="700">shifts_rosters</text>
+<text x="650" y="105.5" font-size="10" fill="#1f3a5f" text-anchor="start" font-weight="700">PK</text>
+<text x="676" y="105.5" font-size="12.5" fill="#16233a" text-anchor="start" font-weight="700">id</text>
+<text x="862" y="105.5" font-size="11" fill="#55637a" text-anchor="end" font-weight="400">bigint</text>
+<text x="650" y="127.5" font-size="10" fill="#1f3a5f" text-anchor="start" font-weight="700">FK</text>
+<text x="676" y="127.5" font-size="12.5" fill="#16233a" text-anchor="start" font-weight="400">team_id</text>
+<text x="862" y="127.5" font-size="11" fill="#55637a" text-anchor="end" font-weight="400">bigint</text>
+<text x="676" y="149.5" font-size="12.5" fill="#16233a" text-anchor="start" font-weight="400">month</text>
+<text x="862" y="149.5" font-size="11" fill="#55637a" text-anchor="end" font-weight="400">char 7</text>
+<text x="676" y="171.5" font-size="12.5" fill="#16233a" text-anchor="start" font-weight="400">ramadan_from</text>
+<text x="862" y="171.5" font-size="11" fill="#55637a" text-anchor="end" font-weight="400">date null</text>
+<text x="676" y="193.5" font-size="12.5" fill="#16233a" text-anchor="start" font-weight="400">ramadan_to</text>
+<text x="862" y="193.5" font-size="11" fill="#55637a" text-anchor="end" font-weight="400">date null</text>
+<text x="676" y="215.5" font-size="12.5" fill="#16233a" text-anchor="start" font-weight="400">published_at</text>
+<text x="862" y="215.5" font-size="11" fill="#55637a" text-anchor="end" font-weight="400">timestamp null</text>
+<rect x="640" y="262" width="232" height="254" rx="2" fill="#fff" stroke="#16233a" stroke-width="1.2" />
+<path d="M640 262h232v30h-232z" fill="#16233a"/>
+<text x="650" y="282" font-size="13.5" fill="#fff" text-anchor="start" font-weight="700">shifts_types</text>
+<text x="650" y="307.5" font-size="10" fill="#1f3a5f" text-anchor="start" font-weight="700">PK</text>
+<text x="676" y="307.5" font-size="12.5" fill="#16233a" text-anchor="start" font-weight="700">id</text>
+<text x="862" y="307.5" font-size="11" fill="#55637a" text-anchor="end" font-weight="400">bigint</text>
+<text x="650" y="329.5" font-size="10" fill="#1f3a5f" text-anchor="start" font-weight="700">FK</text>
+<text x="676" y="329.5" font-size="12.5" fill="#16233a" text-anchor="start" font-weight="400">team_id</text>
+<text x="862" y="329.5" font-size="11" fill="#55637a" text-anchor="end" font-weight="400">bigint</text>
+<text x="676" y="351.5" font-size="12.5" fill="#16233a" text-anchor="start" font-weight="400">kind</text>
+<text x="862" y="351.5" font-size="11" fill="#55637a" text-anchor="end" font-weight="400">varchar 8</text>
+<text x="676" y="373.5" font-size="12.5" fill="#16233a" text-anchor="start" font-weight="400">starts_at, ends_at</text>
+<text x="862" y="373.5" font-size="11" fill="#55637a" text-anchor="end" font-weight="400">char 5</text>
+<text x="676" y="395.5" font-size="12.5" fill="#16233a" text-anchor="start" font-weight="400">break_minutes</text>
+<text x="862" y="395.5" font-size="11" fill="#55637a" text-anchor="end" font-weight="400">smallint</text>
+<text x="676" y="417.5" font-size="12.5" fill="#16233a" text-anchor="start" font-weight="400">ramadan_starts_at</text>
+<text x="862" y="417.5" font-size="11" fill="#55637a" text-anchor="end" font-weight="400">char 5</text>
+<text x="676" y="439.5" font-size="12.5" fill="#16233a" text-anchor="start" font-weight="400">ramadan_ends_at</text>
+<text x="862" y="439.5" font-size="11" fill="#55637a" text-anchor="end" font-weight="400">char 5</text>
+<text x="676" y="461.5" font-size="12.5" fill="#16233a" text-anchor="start" font-weight="400">ramadan_break_minutes</text>
+<text x="862" y="461.5" font-size="11" fill="#55637a" text-anchor="end" font-weight="400">smallint</text>
+<text x="676" y="483.5" font-size="12.5" fill="#16233a" text-anchor="start" font-weight="400">needed_on_weekdays</text>
+<text x="862" y="483.5" font-size="11" fill="#55637a" text-anchor="end" font-weight="400">tinyint</text>
+<text x="676" y="505.5" font-size="12.5" fill="#16233a" text-anchor="start" font-weight="400">needed_on_weekends</text>
+<text x="862" y="505.5" font-size="11" fill="#55637a" text-anchor="end" font-weight="400">tinyint</text>
+<rect x="640" y="552" width="232" height="122" rx="2" fill="#fff" stroke="#16233a" stroke-width="1.2" />
+<path d="M640 552h232v30h-232z" fill="#16233a"/>
+<text x="650" y="572" font-size="13.5" fill="#fff" text-anchor="start" font-weight="700">shifts_employees</text>
+<text x="650" y="597.5" font-size="10" fill="#1f3a5f" text-anchor="start" font-weight="700">PK</text>
+<text x="676" y="597.5" font-size="12.5" fill="#16233a" text-anchor="start" font-weight="700">id</text>
+<text x="862" y="597.5" font-size="11" fill="#55637a" text-anchor="end" font-weight="400">bigint</text>
+<text x="650" y="619.5" font-size="10" fill="#1f3a5f" text-anchor="start" font-weight="700">FK</text>
+<text x="676" y="619.5" font-size="12.5" fill="#16233a" text-anchor="start" font-weight="400">team_id</text>
+<text x="862" y="619.5" font-size="11" fill="#55637a" text-anchor="end" font-weight="400">bigint</text>
+<text x="676" y="641.5" font-size="12.5" fill="#16233a" text-anchor="start" font-weight="400">name</text>
+<text x="862" y="641.5" font-size="11" fill="#55637a" text-anchor="end" font-weight="400">varchar 60</text>
+<text x="676" y="663.5" font-size="12.5" fill="#16233a" text-anchor="start" font-weight="400">name_en</text>
+<text x="862" y="663.5" font-size="11" fill="#55637a" text-anchor="end" font-weight="400">varchar 60</text>
+<rect x="990" y="60" width="232" height="166" rx="2" fill="#fff" stroke="#16233a" stroke-width="1.2" />
+<path d="M990 60h232v30h-232z" fill="#16233a"/>
+<text x="1000" y="80" font-size="13.5" fill="#fff" text-anchor="start" font-weight="700">shifts_assignments</text>
+<text x="1000" y="105.5" font-size="10" fill="#1f3a5f" text-anchor="start" font-weight="700">PK</text>
+<text x="1026" y="105.5" font-size="12.5" fill="#16233a" text-anchor="start" font-weight="700">id</text>
+<text x="1212" y="105.5" font-size="11" fill="#55637a" text-anchor="end" font-weight="400">bigint</text>
+<text x="1000" y="127.5" font-size="10" fill="#1f3a5f" text-anchor="start" font-weight="700">FK</text>
+<text x="1026" y="127.5" font-size="12.5" fill="#16233a" text-anchor="start" font-weight="400">roster_id</text>
+<text x="1212" y="127.5" font-size="11" fill="#55637a" text-anchor="end" font-weight="400">bigint</text>
+<text x="1000" y="149.5" font-size="10" fill="#1f3a5f" text-anchor="start" font-weight="700">FK</text>
+<text x="1026" y="149.5" font-size="12.5" fill="#16233a" text-anchor="start" font-weight="400">employee_id</text>
+<text x="1212" y="149.5" font-size="11" fill="#55637a" text-anchor="end" font-weight="400">bigint</text>
+<text x="1000" y="171.5" font-size="10" fill="#1f3a5f" text-anchor="start" font-weight="700">FK</text>
+<text x="1026" y="171.5" font-size="12.5" fill="#16233a" text-anchor="start" font-weight="400">shift_type_id</text>
+<text x="1212" y="171.5" font-size="11" fill="#55637a" text-anchor="end" font-weight="400">bigint</text>
+<text x="1026" y="193.5" font-size="12.5" fill="#16233a" text-anchor="start" font-weight="400">date</text>
+<text x="1212" y="193.5" font-size="11" fill="#55637a" text-anchor="end" font-weight="400">date</text>
+<text x="1026" y="215.5" font-size="12.5" fill="#16233a" text-anchor="start" font-weight="400">locked</text>
+<text x="1212" y="215.5" font-size="11" fill="#55637a" text-anchor="end" font-weight="400">boolean</text>
+<rect x="990" y="262" width="232" height="210" rx="2" fill="#fff" stroke="#16233a" stroke-width="1.2" />
+<path d="M990 262h232v30h-232z" fill="#16233a"/>
+<text x="1000" y="282" font-size="13.5" fill="#fff" text-anchor="start" font-weight="700">shifts_rules</text>
+<text x="1000" y="307.5" font-size="10" fill="#1f3a5f" text-anchor="start" font-weight="700">PK</text>
+<text x="1026" y="307.5" font-size="12.5" fill="#16233a" text-anchor="start" font-weight="700">id</text>
+<text x="1212" y="307.5" font-size="11" fill="#55637a" text-anchor="end" font-weight="400">bigint</text>
+<text x="1000" y="329.5" font-size="10" fill="#1f3a5f" text-anchor="start" font-weight="700">FK</text>
+<text x="1026" y="329.5" font-size="12.5" fill="#16233a" text-anchor="start" font-weight="400">team_id</text>
+<text x="1212" y="329.5" font-size="11" fill="#55637a" text-anchor="end" font-weight="400">bigint</text>
+<text x="1026" y="351.5" font-size="12.5" fill="#16233a" text-anchor="start" font-weight="400">kind</text>
+<text x="1212" y="351.5" font-size="11" fill="#55637a" text-anchor="end" font-weight="400">varchar 16</text>
+<text x="1000" y="373.5" font-size="10" fill="#1f3a5f" text-anchor="start" font-weight="700">FK</text>
+<text x="1026" y="373.5" font-size="12.5" fill="#16233a" text-anchor="start" font-weight="400">employee_id</text>
+<text x="1212" y="373.5" font-size="11" fill="#55637a" text-anchor="end" font-weight="400">bigint null</text>
+<text x="1000" y="395.5" font-size="10" fill="#1f3a5f" text-anchor="start" font-weight="700">FK</text>
+<text x="1026" y="395.5" font-size="12.5" fill="#16233a" text-anchor="start" font-weight="400">other_employee_id</text>
+<text x="1212" y="395.5" font-size="11" fill="#55637a" text-anchor="end" font-weight="400">bigint null</text>
+<text x="1000" y="417.5" font-size="10" fill="#1f3a5f" text-anchor="start" font-weight="700">FK</text>
+<text x="1026" y="417.5" font-size="12.5" fill="#16233a" text-anchor="start" font-weight="400">shift_type_id</text>
+<text x="1212" y="417.5" font-size="11" fill="#55637a" text-anchor="end" font-weight="400">bigint null</text>
+<text x="1026" y="439.5" font-size="12.5" fill="#16233a" text-anchor="start" font-weight="400">weekday</text>
+<text x="1212" y="439.5" font-size="11" fill="#55637a" text-anchor="end" font-weight="400">tinyint null</text>
+<text x="1026" y="461.5" font-size="12.5" fill="#16233a" text-anchor="start" font-weight="400">limit</text>
+<text x="1212" y="461.5" font-size="11" fill="#55637a" text-anchor="end" font-weight="400">tinyint null</text>
+<rect x="990" y="508" width="232" height="254" rx="2" fill="#fff" stroke="#16233a" stroke-width="1.2" />
+<path d="M990 508h232v30h-232z" fill="#16233a"/>
+<text x="1000" y="528" font-size="13.5" fill="#fff" text-anchor="start" font-weight="700">shifts_requests</text>
+<text x="1000" y="553.5" font-size="10" fill="#1f3a5f" text-anchor="start" font-weight="700">PK</text>
+<text x="1026" y="553.5" font-size="12.5" fill="#16233a" text-anchor="start" font-weight="700">id</text>
+<text x="1212" y="553.5" font-size="11" fill="#55637a" text-anchor="end" font-weight="400">bigint</text>
+<text x="1000" y="575.5" font-size="10" fill="#1f3a5f" text-anchor="start" font-weight="700">FK</text>
+<text x="1026" y="575.5" font-size="12.5" fill="#16233a" text-anchor="start" font-weight="400">team_id</text>
+<text x="1212" y="575.5" font-size="11" fill="#55637a" text-anchor="end" font-weight="400">bigint</text>
+<text x="1000" y="597.5" font-size="10" fill="#1f3a5f" text-anchor="start" font-weight="700">FK</text>
+<text x="1026" y="597.5" font-size="12.5" fill="#16233a" text-anchor="start" font-weight="400">employee_id</text>
+<text x="1212" y="597.5" font-size="11" fill="#55637a" text-anchor="end" font-weight="400">bigint</text>
+<text x="1000" y="619.5" font-size="10" fill="#1f3a5f" text-anchor="start" font-weight="700">FK</text>
+<text x="1026" y="619.5" font-size="12.5" fill="#16233a" text-anchor="start" font-weight="400">colleague_id</text>
+<text x="1212" y="619.5" font-size="11" fill="#55637a" text-anchor="end" font-weight="400">bigint null</text>
+<text x="1026" y="641.5" font-size="12.5" fill="#16233a" text-anchor="start" font-weight="400">kind</text>
+<text x="1212" y="641.5" font-size="11" fill="#55637a" text-anchor="end" font-weight="400">varchar 12</text>
+<text x="1026" y="663.5" font-size="12.5" fill="#16233a" text-anchor="start" font-weight="400">status</text>
+<text x="1212" y="663.5" font-size="11" fill="#55637a" text-anchor="end" font-weight="400">varchar 12</text>
+<text x="1026" y="685.5" font-size="12.5" fill="#16233a" text-anchor="start" font-weight="400">starts_on, ends_on</text>
+<text x="1212" y="685.5" font-size="11" fill="#55637a" text-anchor="end" font-weight="400">date</text>
+<text x="1026" y="707.5" font-size="12.5" fill="#16233a" text-anchor="start" font-weight="400">colleague_date</text>
+<text x="1212" y="707.5" font-size="11" fill="#55637a" text-anchor="end" font-weight="400">date null</text>
+<text x="1026" y="729.5" font-size="12.5" fill="#16233a" text-anchor="start" font-weight="400">note</text>
+<text x="1212" y="729.5" font-size="11" fill="#55637a" text-anchor="end" font-weight="400">varchar 200 null</text>
+<text x="1026" y="751.5" font-size="12.5" fill="#16233a" text-anchor="start" font-weight="400">decided_at</text>
+<text x="1212" y="751.5" font-size="11" fill="#55637a" text-anchor="end" font-weight="400">timestamp null</text>
+<text x="30" y="430" font-size="12.5" fill="#16233a" text-anchor="start" font-weight="700">Reading the diagram</text>
+<text x="30" y="452" font-size="12" fill="#55637a" text-anchor="start" font-weight="400">Bar: exactly one. Fork: many.</text>
+<text x="30" y="471" font-size="12" fill="#55637a" text-anchor="start" font-weight="400">Circle: the link may be empty.</text>
+<text x="30" y="490" font-size="12" fill="#55637a" text-anchor="start" font-weight="400">PK primary key, FK foreign key,</text>
+<text x="30" y="509" font-size="12" fill="#55637a" text-anchor="start" font-weight="400">UQ unique value.</text>
+<text x="30" y="548" font-size="12.5" fill="#16233a" text-anchor="start" font-weight="700">Rules the database enforces</text>
+<text x="30" y="570" font-size="12" fill="#55637a" text-anchor="start" font-weight="400">One shift per employee per day:</text>
+<text x="30" y="589" font-size="12" fill="#55637a" text-anchor="start" font-weight="400">   unique (employee_id, date)</text>
+<text x="30" y="608" font-size="12" fill="#55637a" text-anchor="start" font-weight="400">One roster per team per month:</text>
+<text x="30" y="627" font-size="12" fill="#55637a" text-anchor="start" font-weight="400">   unique (team_id, month)</text>
+<text x="30" y="646" font-size="12" fill="#55637a" text-anchor="start" font-weight="400">One shift of each kind per team:</text>
+<text x="30" y="665" font-size="12" fill="#55637a" text-anchor="start" font-weight="400">   unique (team_id, kind)</text>
+<text x="30" y="684" font-size="12" fill="#55637a" text-anchor="start" font-weight="400">Deleting a workspace removes</text>
+<text x="30" y="703" font-size="12" fill="#55637a" text-anchor="start" font-weight="400">everything inside it.</text>
+<text x="330" y="548" font-size="12.5" fill="#16233a" text-anchor="start" font-weight="700">Left out for clarity</text>
+<text x="330" y="570" font-size="12" fill="#55637a" text-anchor="start" font-weight="400">Every shifts_ table also has</text>
+<text x="330" y="589" font-size="12" fill="#55637a" text-anchor="start" font-weight="400">visitor_id, created_at and</text>
+<text x="330" y="608" font-size="12" fill="#55637a" text-anchor="start" font-weight="400">updated_at. visitor_id keeps</text>
+<text x="330" y="627" font-size="12" fill="#55637a" text-anchor="start" font-weight="400">workspaces apart.</text>
+<text x="330" y="646" font-size="12" fill="#55637a" text-anchor="start" font-weight="400"></text>
+<text x="330" y="665" font-size="12" fill="#55637a" text-anchor="start" font-weight="400">member_id holds an employee id.</text>
+<text x="330" y="684" font-size="12" fill="#55637a" text-anchor="start" font-weight="400">It is not a foreign key, because</text>
+<text x="330" y="703" font-size="12" fill="#55637a" text-anchor="start" font-weight="400">access passes serve any module.</text>
+</svg>

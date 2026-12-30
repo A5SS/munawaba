@@ -11,17 +11,6 @@
   min-height: min(100svh, 900px);
 }
 
-:host.pinned {
-  height: 340vh;
-}
-
-:host.pinned .stage {
-  position: sticky;
-  height: calc(100lvh - var(--header-height));
-  min-height: 0;
-  inset-block-start: var(--header-height);
-}
-
 app-photo {
   position: absolute;
   inset: 0;
@@ -88,6 +77,19 @@ p {
 
 p[hidden] {
   display: none;
+}
+
+@media (hover: none) and (prefers-reduced-motion: no-preference) {
+  :host {
+    height: 340vh;
+  }
+
+  :host .stage {
+    position: sticky;
+    height: calc(100lvh - var(--header-height));
+    min-height: 0;
+    inset-block-start: var(--header-height);
+  }
 }
 
 @media (max-width: 760px) {

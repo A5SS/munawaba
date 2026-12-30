@@ -24,8 +24,19 @@
 
 <section id="employee" class="employee">
   <picture>
-    <source media="(max-width: 760px)" [srcset]="dawn() + '-small.webp'" />
-    <img [src]="dawn() + '.webp'" [alt]="home.phoneImage" loading="lazy" />
+    <source
+      media="(max-width: 760px)"
+      [srcset]="dawn() + '-small.webp'"
+      width="900"
+      height="1296"
+    />
+    <img
+      [src]="dawn() + '.webp'"
+      [alt]="home.phoneImage"
+      width="2304"
+      height="1296"
+      loading="lazy"
+    />
   </picture>
   <div class="page">
     <div>

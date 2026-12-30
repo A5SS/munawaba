@@ -2,7 +2,23 @@
 
 Monthly shift rosters. A supervisor builds the month in one step, edits it by hand and publishes it. An employee sees their own shifts on the phone, asks for leave, withdraws or swaps. Arabic by default, with a full English version.
 
+![A warning appears before a shift that breaks a rule is chosen](public/screens/en/edit.webp)
+
 All names and data in the demo are made up.
+
+## Design
+
+The [design document](docs/design.md) covers the scope, the use cases, the data model, how a month is built, and the reason behind each main decision.
+
+| Drawing                                            | Shows                                           |
+| -------------------------------------------------- | ----------------------------------------------- |
+| [Use cases](docs/diagrams/use-cases.svg)           | What each role can do                           |
+| [User flow](docs/diagrams/user-flow.svg)           | One month, from building to an approved request |
+| [Request states](docs/diagrams/request-states.svg) | How a request ends                              |
+| [Data model](docs/diagrams/data-model.svg)         | Tables, keys and relations                      |
+| [Architecture](docs/diagrams/architecture.svg)     | Browser, API and data                           |
+
+![Entity relationship diagram](docs/diagrams/data-model.svg)
 
 ## Run it
 

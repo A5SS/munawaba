@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1240 690" width="1240" height="690" role="img" aria-label="User flow of the supervisor and the employee through one month" font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0 10 5 0 10z" fill="#55637a"/></marker></defs>
+<rect width="100%" height="100%" fill="#fff"/>
+<text x="30" y="34" font-size="17" fill="#16233a" text-anchor="start" font-weight="700">One month, two roles</text>
+<rect x="30" y="60" width="1180" height="290" rx="2" fill="#f8fafc" stroke="#8593a8" stroke-width="1" />
+<path d="M30 60h34v290h-34z" fill="#16233a"/>
+<text transform="translate(52 205.0) rotate(-90)" font-size="13" font-weight="700" fill="#fff" text-anchor="middle">Supervisor</text>
+<rect x="30" y="370" width="1180" height="290" rx="2" fill="#fff" stroke="#8593a8" stroke-width="1" />
+<path d="M30 370h34v290h-34z" fill="#1f3a5f"/>
+<text transform="translate(52 515.0) rotate(-90)" font-size="13" font-weight="700" fill="#fff" text-anchor="middle">Employee</text>
+<rect x="90" y="120" width="150" height="54" rx="2" fill="#fff" stroke="#1f3a5f" stroke-width="1.3" />
+<text x="165.0" y="144" font-size="13" fill="#16233a" text-anchor="middle" font-weight="700">Open the roster</text>
+<text x="165.0" y="161" font-size="11" fill="#55637a" text-anchor="middle" font-weight="400">demo team ready</text>
+<rect x="280" y="120" width="150" height="54" rx="2" fill="#fff" stroke="#1f3a5f" stroke-width="1.3" />
+<text x="355.0" y="144" font-size="13" fill="#16233a" text-anchor="middle" font-weight="700">Build the month</text>
+<text x="355.0" y="161" font-size="11" fill="#55637a" text-anchor="middle" font-weight="400">cells fill in order</text>
+<path d="M530 103l72 44-72 44-72-44z" fill="#e3e9f1" stroke="#1f3a5f" stroke-width="1.3"/>
+<text x="530" y="146" font-size="12.5" fill="#16233a" text-anchor="middle" font-weight="700">Anything</text>
+<text x="530" y="162" font-size="12.5" fill="#16233a" text-anchor="middle" font-weight="700">to change?</text>
+<rect x="650" y="120" width="150" height="54" rx="2" fill="#fff" stroke="#1f3a5f" stroke-width="1.3" />
+<text x="725.0" y="144" font-size="13" fill="#16233a" text-anchor="middle" font-weight="700">Edit a cell</text>
+<text x="725.0" y="161" font-size="11" fill="#55637a" text-anchor="middle" font-weight="400">warned before choosing</text>
+<rect x="650" y="250" width="150" height="54" rx="2" fill="#16233a" stroke="#1f3a5f" stroke-width="1.3" />
+<text x="725.0" y="274" font-size="13" fill="#fff" text-anchor="middle" font-weight="700">Publish</text>
+<text x="725.0" y="291" font-size="11" fill="#c3d0e0" text-anchor="middle" font-weight="400">employees see it</text>
+<rect x="850" y="250" width="150" height="54" rx="2" fill="#fff" stroke="#1f3a5f" stroke-width="1.3" />
+<text x="925.0" y="274" font-size="13" fill="#16233a" text-anchor="middle" font-weight="700">Request arrives</text>
+<text x="925.0" y="291" font-size="11" fill="#55637a" text-anchor="middle" font-weight="400">with suggestions</text>
+<path d="M1100 233l72 44-72 44-72-44z" fill="#e3e9f1" stroke="#1f3a5f" stroke-width="1.3"/>
+<text x="1100" y="276" font-size="12.5" fill="#16233a" text-anchor="middle" font-weight="700">Approve?</text>
+<text x="1100" y="292" font-size="12.5" fill="#16233a" text-anchor="middle" font-weight="700"></text>
+<rect x="90" y="430" width="150" height="54" rx="2" fill="#fff" stroke="#1f3a5f" stroke-width="1.3" />
+<text x="165.0" y="454" font-size="13" fill="#16233a" text-anchor="middle" font-weight="700">Open my schedule</text>
+<text x="165.0" y="471" font-size="11" fill="#55637a" text-anchor="middle" font-weight="400">next shift first</text>
+<rect x="650" y="430" width="150" height="54" rx="2" fill="#fff" stroke="#1f3a5f" stroke-width="1.3" />
+<text x="725.0" y="454" font-size="13" fill="#16233a" text-anchor="middle" font-weight="700">See the month</text>
+<text x="725.0" y="471" font-size="11" fill="#55637a" text-anchor="middle" font-weight="400">calendar and list</text>
+<rect x="850" y="430" width="150" height="54" rx="2" fill="#fff" stroke="#1f3a5f" stroke-width="1.3" />
+<text x="925.0" y="454" font-size="13" fill="#16233a" text-anchor="middle" font-weight="700">Ask</text>
+<text x="925.0" y="471" font-size="11" fill="#55637a" text-anchor="middle" font-weight="400">leave, withdraw, swap</text>
+<rect x="1025" y="560" width="150" height="54" rx="2" fill="#1f3a5f" stroke="#1f3a5f" stroke-width="1.3" />
+<text x="1100.0" y="584" font-size="13" fill="#fff" text-anchor="middle" font-weight="700">Schedule changes</text>
+<text x="1100.0" y="601" font-size="11" fill="#c3d0e0" text-anchor="middle" font-weight="400">on both phones</text>
+<rect x="850" y="560" width="150" height="54" rx="2" fill="#fff" stroke="#1f3a5f" stroke-width="1.3" />
+<text x="925.0" y="584" font-size="13" fill="#16233a" text-anchor="middle" font-weight="700">Request declined</text>
+<text x="925.0" y="601" font-size="11" fill="#55637a" text-anchor="middle" font-weight="400">shift stays</text>
+<path d="M240 147H278" fill="none" stroke="#55637a" stroke-width="1.5" marker-end="url(#a)"/>
+<path d="M430 147H456" fill="none" stroke="#55637a" stroke-width="1.5" marker-end="url(#a)"/>
+<path d="M602 147H648" fill="none" stroke="#55637a" stroke-width="1.5" marker-end="url(#a)"/>
+<text x="612" y="139" font-size="11.5" fill="#55637a" text-anchor="start" font-weight="400">yes</text>
+<path d="M725 120V84H530V101" fill="none" stroke="#55637a" stroke-width="1.5" marker-end="url(#a)"/>
+<text x="590" y="78" font-size="11.5" fill="#55637a" text-anchor="start" font-weight="400">checked again</text>
+<path d="M530 191V277H648" fill="none" stroke="#55637a" stroke-width="1.5" marker-end="url(#a)"/>
+<text x="540" y="216" font-size="11.5" fill="#55637a" text-anchor="start" font-weight="400">no</text>
+<path d="M725 304V428" fill="none" stroke="#55637a" stroke-width="1.5" marker-end="url(#a)"/>
+<text x="733" y="362" font-size="11.5" fill="#55637a" text-anchor="start" font-weight="400">roster is live</text>
+<path d="M240 457H648" fill="none" stroke="#55637a" stroke-width="1.5" marker-end="url(#a)"/>
+<path d="M800 457H848" fill="none" stroke="#55637a" stroke-width="1.5" marker-end="url(#a)"/>
+<path d="M925 430V306" fill="none" stroke="#55637a" stroke-width="1.5" marker-end="url(#a)"/>
+<path d="M1000 277H1026" fill="none" stroke="#55637a" stroke-width="1.5" marker-end="url(#a)"/>
+<path d="M1100 321V558" fill="none" stroke="#55637a" stroke-width="1.5" marker-end="url(#a)"/>
+<text x="1108" y="345" font-size="11.5" fill="#55637a" text-anchor="start" font-weight="400">yes</text>
+<path d="M1060 297V520H925V558" fill="none" stroke="#55637a" stroke-width="1.5" marker-end="url(#a)"/>
+<text x="1034" y="345" font-size="11.5" fill="#55637a" text-anchor="start" font-weight="400">no</text>
+</svg>

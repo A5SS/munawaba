@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1160 560" width="1160" height="560" role="img" aria-label="System architecture: Angular front end, Laravel API and MySQL" font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0 10 5 0 10z" fill="#55637a"/></marker></defs>
+<rect width="100%" height="100%" fill="#fff"/>
+<text x="30" y="34" font-size="17" fill="#16233a" text-anchor="start" font-weight="700">Munawaba architecture</text>
+<rect x="30" y="60" width="300" height="440" rx="2" fill="#f8fafc" stroke="#16233a" stroke-width="1.3" />
+<text x="48" y="86" font-size="14" fill="#16233a" text-anchor="start" font-weight="700">Browser</text>
+<text x="48" y="104" font-size="11.5" fill="#55637a" text-anchor="start" font-weight="400">Angular, served as static files</text>
+<rect x="430" y="60" width="450" height="440" rx="2" fill="#f8fafc" stroke="#16233a" stroke-width="1.3" />
+<text x="448" y="86" font-size="14" fill="#16233a" text-anchor="start" font-weight="700">API</text>
+<text x="448" y="104" font-size="11.5" fill="#55637a" text-anchor="start" font-weight="400">Laravel, one module per project</text>
+<rect x="960" y="60" width="170" height="440" rx="2" fill="#f8fafc" stroke="#16233a" stroke-width="1.3" />
+<text x="978" y="86" font-size="14" fill="#16233a" text-anchor="start" font-weight="700">Data</text>
+<text x="978" y="104" font-size="11.5" fill="#55637a" text-anchor="start" font-weight="400">MySQL in production</text>
+<rect x="50" y="130" width="260" height="54" rx="2" fill="#fff" stroke="#1f3a5f" stroke-width="1.3" />
+<text x="180.0" y="154.0" font-size="13" fill="#16233a" text-anchor="middle" font-weight="700">Supervisor</text>
+<text x="180.0" y="171.0" font-size="11" fill="#55637a" text-anchor="middle" font-weight="400">roster, panels, export</text>
+<rect x="50" y="205" width="260" height="54" rx="2" fill="#fff" stroke="#1f3a5f" stroke-width="1.3" />
+<text x="180.0" y="229.0" font-size="13" fill="#16233a" text-anchor="middle" font-weight="700">Employee</text>
+<text x="180.0" y="246.0" font-size="11" fill="#55637a" text-anchor="middle" font-weight="400">calendar, requests</text>
+<rect x="50" y="280" width="260" height="54" rx="2" fill="#fff" stroke="#1f3a5f" stroke-width="1.3" />
+<text x="180.0" y="304.0" font-size="13" fill="#16233a" text-anchor="middle" font-weight="700">Stores</text>
+<text x="180.0" y="321.0" font-size="11" fill="#55637a" text-anchor="middle" font-weight="400">signals, one per screen</text>
+<rect x="50" y="355" width="260" height="54" rx="2" fill="#1f3a5f" stroke="#1f3a5f" stroke-width="1.3" />
+<text x="180.0" y="379.0" font-size="13" fill="#fff" text-anchor="middle" font-weight="700">API client and session</text>
+<text x="180.0" y="396.0" font-size="11" fill="#c3d0e0" text-anchor="middle" font-weight="400">token kept in this browser</text>
+<rect x="450" y="355" width="195" height="54" rx="2" fill="#1f3a5f" stroke="#1f3a5f" stroke-width="1.3" />
+<text x="547.5" y="379.0" font-size="13" fill="#fff" text-anchor="middle" font-weight="700">Access</text>
+<text x="547.5" y="396.0" font-size="11" fill="#c3d0e0" text-anchor="middle" font-weight="400">token, role, rate limits</text>
+<rect x="665" y="355" width="195" height="54" rx="2" fill="#fff" stroke="#1f3a5f" stroke-width="1.3" />
+<text x="762.5" y="379.0" font-size="13" fill="#16233a" text-anchor="middle" font-weight="700">Controllers</text>
+<text x="762.5" y="396.0" font-size="11" fill="#55637a" text-anchor="middle" font-weight="400">validate and answer</text>
+<rect x="665" y="250" width="195" height="54" rx="2" fill="#fff" stroke="#1f3a5f" stroke-width="1.3" />
+<text x="762.5" y="274.0" font-size="13" fill="#16233a" text-anchor="middle" font-weight="700">Rosters and requests</text>
+<text x="762.5" y="291.0" font-size="11" fill="#55637a" text-anchor="middle" font-weight="400">transactions, locks</text>
+<rect x="450" y="250" width="195" height="54" rx="2" fill="#16233a" stroke="#1f3a5f" stroke-width="1.3" />
+<text x="547.5" y="274.0" font-size="13" fill="#fff" text-anchor="middle" font-weight="700">Planning</text>
+<text x="547.5" y="291.0" font-size="11" fill="#c3d0e0" text-anchor="middle" font-weight="400">plain PHP, no framework</text>
+<rect x="450" y="145" width="195" height="54" rx="2" fill="#fff" stroke="#1f3a5f" stroke-width="1.3" />
+<text x="547.5" y="169.0" font-size="13" fill="#16233a" text-anchor="middle" font-weight="700">Written rules</text>
+<text x="547.5" y="186.0" font-size="11" fill="#55637a" text-anchor="middle" font-weight="400">optional language model</text>
+<rect x="665" y="145" width="195" height="54" rx="2" fill="#fff" stroke="#1f3a5f" stroke-width="1.3" />
+<text x="762.5" y="169.0" font-size="13" fill="#16233a" text-anchor="middle" font-weight="700">Excel export</text>
+<text x="762.5" y="186.0" font-size="11" fill="#55637a" text-anchor="middle" font-weight="400">both languages</text>
+<rect x="975" y="250" width="140" height="54" rx="2" fill="#fff" stroke="#1f3a5f" stroke-width="1.3" />
+<text x="1045.0" y="274.0" font-size="13" fill="#16233a" text-anchor="middle" font-weight="700">Workspaces</text>
+<text x="1045.0" y="291.0" font-size="11" fill="#55637a" text-anchor="middle" font-weight="400">one per visitor</text>
+<rect x="975" y="355" width="140" height="54" rx="2" fill="#fff" stroke="#1f3a5f" stroke-width="1.3" />
+<text x="1045.0" y="379.0" font-size="13" fill="#16233a" text-anchor="middle" font-weight="700">Cleanup</text>
+<text x="1045.0" y="396.0" font-size="11" fill="#55637a" text-anchor="middle" font-weight="400">every hour</text>
+<path d="M180 259V278" fill="none" stroke="#55637a" stroke-width="1.5" marker-end="url(#a)"/>
+<path d="M180 334V353" fill="none" stroke="#55637a" stroke-width="1.5" marker-end="url(#a)"/>
+<path d="M50 157H40V307H48" fill="none" stroke="#55637a" stroke-width="1.5" marker-end="url(#a)"/>
+<path d="M310 382H448" fill="none" stroke="#55637a" stroke-width="1.5" marker-end="url(#a)"/>
+<text x="338" y="374" font-size="11.5" fill="#55637a" text-anchor="start" font-weight="400">HTTPS, JSON</text>
+<path d="M645 382H663" fill="none" stroke="#55637a" stroke-width="1.5" marker-end="url(#a)"/>
+<path d="M762 355V306" fill="none" stroke="#55637a" stroke-width="1.5" marker-end="url(#a)"/>
+<path d="M665 277H647" fill="none" stroke="#55637a" stroke-width="1.5" marker-end="url(#a)"/>
+<path d="M860 277H973" fill="none" stroke="#55637a" stroke-width="1.5" marker-end="url(#a)"/>
+<path d="M762 250V201" fill="none" stroke="#55637a" stroke-width="1.5" marker-end="url(#a)"/>
+<path d="M700 355V330H655V172H647" fill="none" stroke="#55637a" stroke-width="1.5" marker-end="url(#a)"/>
+<path d="M1045 355V306" fill="none" stroke="#55637a" stroke-width="1.5" marker-end="url(#a)"/>
+<text x="50" y="455" font-size="11.5" fill="#55637a" text-anchor="start" font-weight="400">Checks a version number every few</text>
+<text x="50" y="472" font-size="11.5" fill="#55637a" text-anchor="start" font-weight="400">seconds and reloads when it changes.</text>
+<text x="450" y="455" font-size="11.5" fill="#55637a" text-anchor="start" font-weight="400">Planning knows nothing about HTTP or the database, so its rules</text>
+<text x="450" y="472" font-size="11.5" fill="#55637a" text-anchor="start" font-weight="400">are tested alone. Drafts from written rules wait for approval.</text>
+</svg>

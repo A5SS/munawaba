@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 780" width="1120" height="780" role="img" aria-label="Use case diagram: supervisor, employee, visitor and the labour rules" font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0 10 5 0 10z" fill="#55637a"/></marker></defs>
+<rect width="100%" height="100%" fill="#fff"/>
+<text x="30" y="34" font-size="17" fill="#16233a" text-anchor="start" font-weight="700">Munawaba use cases</text>
+<rect x="230" y="60" width="660" height="700" rx="2" fill="#f8fafc" stroke="#16233a" stroke-width="1.4" />
+<text x="250" y="86" font-size="14" fill="#16233a" text-anchor="start" font-weight="700">Munawaba</text>
+<path d="M112 300L268 130" fill="none" stroke="#8593a8" stroke-width="1.3" />
+<path d="M112 300L268 196" fill="none" stroke="#8593a8" stroke-width="1.3" />
+<path d="M112 300L268 262" fill="none" stroke="#8593a8" stroke-width="1.3" />
+<path d="M112 300L268 328" fill="none" stroke="#8593a8" stroke-width="1.3" />
+<path d="M112 300L268 394" fill="none" stroke="#8593a8" stroke-width="1.3" />
+<path d="M112 300L268 460" fill="none" stroke="#8593a8" stroke-width="1.3" />
+<path d="M112 300L268 526" fill="none" stroke="#8593a8" stroke-width="1.3" />
+<ellipse cx="390" cy="130" rx="122" ry="25" fill="#fff" stroke="#1f3a5f" stroke-width="1.4"/>
+<text x="390" y="134.5" font-size="13" fill="#16233a" text-anchor="middle" font-weight="400">Set up staff and shifts</text>
+<ellipse cx="390" cy="196" rx="122" ry="25" fill="#fff" stroke="#1f3a5f" stroke-width="1.4"/>
+<text x="390" y="200.5" font-size="13" fill="#16233a" text-anchor="middle" font-weight="400">Add a team rule</text>
+<ellipse cx="390" cy="262" rx="122" ry="25" fill="#fff" stroke="#1f3a5f" stroke-width="1.4"/>
+<text x="390" y="266.5" font-size="13" fill="#16233a" text-anchor="middle" font-weight="400">Build the month</text>
+<ellipse cx="390" cy="328" rx="122" ry="25" fill="#fff" stroke="#1f3a5f" stroke-width="1.4"/>
+<text x="390" y="332.5" font-size="13" fill="#16233a" text-anchor="middle" font-weight="400">Edit a cell</text>
+<ellipse cx="390" cy="394" rx="122" ry="25" fill="#fff" stroke="#1f3a5f" stroke-width="1.4"/>
+<text x="390" y="398.5" font-size="13" fill="#16233a" text-anchor="middle" font-weight="400">Publish the roster</text>
+<ellipse cx="390" cy="460" rx="122" ry="25" fill="#fff" stroke="#1f3a5f" stroke-width="1.4"/>
+<text x="390" y="464.5" font-size="13" fill="#16233a" text-anchor="middle" font-weight="400">Print or export</text>
+<ellipse cx="390" cy="526" rx="122" ry="25" fill="#fff" stroke="#1f3a5f" stroke-width="1.4"/>
+<text x="390" y="530.5" font-size="13" fill="#16233a" text-anchor="middle" font-weight="400">Decide on a request</text>
+<path d="M1008 500L852 394" fill="none" stroke="#8593a8" stroke-width="1.3" />
+<path d="M1008 500L852 460" fill="none" stroke="#8593a8" stroke-width="1.3" />
+<path d="M1008 500L852 526" fill="none" stroke="#8593a8" stroke-width="1.3" />
+<path d="M1008 500L852 592" fill="none" stroke="#8593a8" stroke-width="1.3" />
+<path d="M1008 500L852 658" fill="none" stroke="#8593a8" stroke-width="1.3" />
+<ellipse cx="730" cy="394" rx="122" ry="25" fill="#fff" stroke="#1f3a5f" stroke-width="1.4"/>
+<text x="730" y="398.5" font-size="13" fill="#16233a" text-anchor="middle" font-weight="400">See my schedule</text>
+<ellipse cx="730" cy="460" rx="122" ry="25" fill="#fff" stroke="#1f3a5f" stroke-width="1.4"/>
+<text x="730" y="464.5" font-size="13" fill="#16233a" text-anchor="middle" font-weight="400">Ask for leave</text>
+<ellipse cx="730" cy="526" rx="122" ry="25" fill="#fff" stroke="#1f3a5f" stroke-width="1.4"/>
+<text x="730" y="530.5" font-size="13" fill="#16233a" text-anchor="middle" font-weight="400">Withdraw from a shift</text>
+<ellipse cx="730" cy="592" rx="122" ry="25" fill="#fff" stroke="#1f3a5f" stroke-width="1.4"/>
+<text x="730" y="596.5" font-size="13" fill="#16233a" text-anchor="middle" font-weight="400">Swap with a colleague</text>
+<ellipse cx="730" cy="658" rx="122" ry="25" fill="#fff" stroke="#1f3a5f" stroke-width="1.4"/>
+<text x="730" y="662.5" font-size="13" fill="#16233a" text-anchor="middle" font-weight="400">Cancel my request</text>
+<ellipse cx="730" cy="196" rx="122" ry="25" fill="#fff" stroke="#1f3a5f" stroke-width="1.4"/>
+<text x="730" y="200.5" font-size="13" fill="#16233a" text-anchor="middle" font-weight="400">Check rules and rest</text>
+<ellipse cx="730" cy="262" rx="122" ry="25" fill="#fff" stroke="#1f3a5f" stroke-width="1.4"/>
+<text x="730" y="266.5" font-size="13" fill="#16233a" text-anchor="middle" font-weight="400">Name the rule broken</text>
+<ellipse cx="390" cy="626" rx="122" ry="25" fill="#fff" stroke="#1f3a5f" stroke-width="1.4"/>
+<text x="390" y="630.5" font-size="13" fill="#16233a" text-anchor="middle" font-weight="400">Suggest a replacement</text>
+<ellipse cx="560" cy="718" rx="140" ry="25" fill="#fff" stroke="#1f3a5f" stroke-width="1.4"/>
+<text x="560" y="722.5" font-size="13" fill="#16233a" text-anchor="middle" font-weight="400">Open a private demo team</text>
+<path d="M511 258L612 204" fill="none" stroke="#8593a8" stroke-width="1.3" stroke-dasharray="6 5" marker-end="url(#a)"/>
+<text x="574" y="216" font-size="11.5" fill="#55637a" text-anchor="middle" font-weight="400">include</text>
+<path d="M510 322L622 210" fill="none" stroke="#8593a8" stroke-width="1.3" stroke-dasharray="6 5" marker-end="url(#a)"/>
+<text x="592" y="272" font-size="11.5" fill="#55637a" text-anchor="middle" font-weight="400">include</text>
+<path d="M730 237L730 223" fill="none" stroke="#8593a8" stroke-width="1.3" stroke-dasharray="6 5" marker-end="url(#a)"/>
+<text x="0" y="0" font-size="11.5" fill="#55637a" text-anchor="middle" font-weight="400"></text>
+<text x="742" y="233" font-size="11.5" fill="#55637a" text-anchor="start" font-weight="400">extend</text>
+<path d="M390 551L390 600" fill="none" stroke="#8593a8" stroke-width="1.3" stroke-dasharray="6 5" marker-end="url(#a)"/>
+<text x="416" y="580" font-size="11.5" fill="#55637a" text-anchor="middle" font-weight="400">include</text>
+<path d="M112 640L422 712" fill="none" stroke="#8593a8" stroke-width="1.3" />
+<g stroke="#16233a" stroke-width="2" fill="none"><circle cx="90" cy="280" r="13" fill="#fff"/><path d="M90 293v34M70 306h40M90 327l-16 26M90 327l16 26"/></g>
+<text x="90" y="374" font-size="14" fill="#16233a" text-anchor="middle" font-weight="700">Supervisor</text>
+<text x="90" y="392" font-size="11.5" fill="#55637a" text-anchor="middle" font-weight="400">builds and approves</text>
+<g stroke="#16233a" stroke-width="2" fill="none"><circle cx="1030" cy="480" r="13" fill="#fff"/><path d="M1030 493v34M1010 506h40M1030 527l-16 26M1030 527l16 26"/></g>
+<text x="1030" y="574" font-size="14" fill="#16233a" text-anchor="middle" font-weight="700">Employee</text>
+<text x="1030" y="592" font-size="11.5" fill="#55637a" text-anchor="middle" font-weight="400">reads and asks</text>
+<g stroke="#16233a" stroke-width="2" fill="none"><circle cx="90" cy="600" r="13" fill="#fff"/><path d="M90 613v34M70 626h40M90 647l-16 26M90 647l16 26"/></g>
+<text x="90" y="694" font-size="14" fill="#16233a" text-anchor="middle" font-weight="700">Visitor</text>
+<text x="90" y="712" font-size="11.5" fill="#55637a" text-anchor="middle" font-weight="400">tries both roles</text>
+</svg>

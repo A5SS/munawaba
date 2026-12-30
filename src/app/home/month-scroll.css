@@ -11,30 +11,9 @@
   padding: var(--space-8) var(--gutter);
 }
 
-:host.moving {
-  height: 420vh;
-}
-
-:host.moving .stage {
-  position: sticky;
-  height: calc(100svh - var(--header-height));
-  padding-block: var(--space-5);
-  inset-block-start: var(--header-height);
-}
-
 .captions {
   display: grid;
   gap: var(--space-5);
-}
-
-:host.moving .captions > div {
-  grid-area: 1 / 1;
-  opacity: 0;
-  transition: opacity 260ms;
-}
-
-:host.moving .captions > .shown {
-  opacity: 1;
 }
 
 .captions > div {
@@ -77,18 +56,41 @@ p {
   font-weight: 700;
 }
 
-:host.moving .totals {
-  opacity: 0;
-  transition: opacity 300ms;
-}
+@media (prefers-reduced-motion: no-preference) {
+  :host {
+    height: 420vh;
+  }
 
-:host.moving[data-part='1'] .totals,
-:host.moving[data-part='2'] .totals {
-  opacity: 1;
+  :host .stage {
+    position: sticky;
+    height: calc(100svh - var(--header-height));
+    padding-block: var(--space-5);
+    inset-block-start: var(--header-height);
+  }
+
+  :host .captions > div {
+    grid-area: 1 / 1;
+    opacity: 0;
+    transition: opacity 260ms;
+  }
+
+  :host .captions > .shown {
+    opacity: 1;
+  }
+
+  :host .totals {
+    opacity: 0;
+    transition: opacity 300ms;
+  }
+
+  :host[data-part='1'] .totals,
+  :host[data-part='2'] .totals {
+    opacity: 1;
+  }
 }
 
 @media (max-height: 700px) {
-  :host.moving .stage {
+  :host .stage {
     gap: var(--space-4);
     padding-block: var(--space-3);
   }

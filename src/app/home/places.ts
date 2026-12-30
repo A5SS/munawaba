@@ -44,7 +44,6 @@ import { followPinned } from './pinned';
     </div>
   `,
   styleUrl: './places.css',
-  host: { '[class.pinned]': 'pinned()' },
 })
 export class Places {
   protected readonly language = inject(Language);
@@ -60,7 +59,7 @@ export class Places {
     const destroyRef = inject(DestroyRef);
 
     afterNextRender(() => {
-      if (prefersStillness() || matchMedia('(hover: hover)').matches) {
+      if (prefersStillness() || !matchMedia('(hover: none)').matches) {
         return;
       }
 
