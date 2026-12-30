@@ -15,7 +15,7 @@
   "scripts": {
     "start": "ng serve --port 4600",
     "build": "ng build",
-    "build:pages": "ng build --base-href /munawaba/ --deploy-url /munawaba/ && cp dist/munawaba/browser/index.csr.html dist/munawaba/browser/404.html",
+    "build:pages": "ng build --base-href /munawaba/ --deploy-url /munawaba/ && cd dist/munawaba/browser && tee 404.html roster.html my-schedule.html < index.csr.html > /dev/null",
     "test": "ng test --watch=false",
     "lint": "ng lint",
     "format": "prettier --write src"
