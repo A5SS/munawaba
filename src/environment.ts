@@ -1,3 +1,3 @@
 export const environment = {
-  apiUrl: 'http://localhost:8000/shifts',
+  apiUrl: 'https://textured-darkslategray-goose-00.hostingersite.com/shifts',
 };

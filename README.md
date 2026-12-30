@@ -2,6 +2,8 @@
 
 Monthly shift rosters. A supervisor builds the month in one step, edits it by hand and publishes it. An employee sees their own shifts on the phone, asks for leave, withdraws or swaps. Arabic by default, with a full English version.
 
+**Try it: [a5ss.github.io/munawaba](https://a5ss.github.io/munawaba/)**
+
 ![A warning appears before a shift that breaks a rule is chosen](public/screens/en/edit.webp)
 
 All names and data in the demo are made up.
@@ -22,7 +24,7 @@ The [design document](docs/design.md) covers the scope, the use cases, the data 
 
 ## Run it
 
-Needs Node 22.22, 24.15 or 26 and the [projects-api](../projects-api) server running on `http://localhost:8000`.
+Needs Node 22.22, 24.15 or 26. The API is a separate Laravel project that is not part of this repository. `npm start` expects it on `http://localhost:8000`.
 
 ```bash
 npm install && npm start
@@ -49,6 +51,6 @@ npm run build
 
 The roster is built on the server. The grid replays the steps the algorithm really took, in order, and skips the replay when the visitor prefers reduced motion. Both roles poll a small version number, so an approved change appears on the other screen within a few seconds.
 
-Set the API address in `src/environment.ts` before a production build.
+The API address is in `src/environment.ts` for production and `src/environment.development.ts` for `npm start`.
 
 © 2026 Abdullah Al-Omrani. All rights reserved. Almarai is used under the SIL Open Font License.
