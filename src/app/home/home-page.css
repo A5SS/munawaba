@@ -1,152 +1,154 @@
 h2 {
-  font-size: clamp(1.625rem, 1.2rem + 1.7vw, 2.5rem);
-}
-
-h3 {
-  margin-block-end: var(--space-1);
-  font-size: var(--text-l);
+  font-size: clamp(2rem, 1.2rem + 3vw, 3.75rem);
+  line-height: 1.28;
 }
 
 .block {
-  padding-block: var(--space-9);
+  padding-block: clamp(72px, 11vw, 160px);
 }
 
-.shaded {
-  background: var(--ground);
-}
-
-header {
+.paper {
   display: grid;
-  grid-template-columns: 6fr 6fr;
-  align-items: end;
-  gap: var(--space-3) var(--space-8);
-  margin-block-end: var(--space-7);
+  grid-template-columns: 5fr 7fr;
+  align-items: stretch;
 }
 
-header p,
-.request > p {
+.paper > div {
+  align-self: center;
+  justify-self: end;
+  width: 100%;
+  max-width: calc(var(--page) * 5 / 12 + var(--gutter));
+  padding: var(--space-8) var(--gutter);
+  padding-inline-end: var(--space-8);
+}
+
+.paper app-photo {
+  min-height: 720px;
+}
+
+.paper p,
+.opening p {
+  margin-block-start: var(--space-4);
   color: var(--muted);
   font-size: var(--text-l);
 }
 
-.doors {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: var(--space-3);
+app-product-tour {
+  margin-block-start: var(--space-6);
 }
 
-.doors .button,
+.employee,
+.closing {
+  position: relative;
+  display: grid;
+  overflow: hidden;
+  background: #0a0f1c;
+  color: var(--paper);
+}
+
+.employee picture,
+.closing app-photo {
+  position: absolute;
+  inset: 0;
+}
+
+.employee img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.employee .page {
+  position: relative;
+  display: grid;
+  min-height: min(56vw, 1000px);
+  align-content: center;
+}
+
+.employee .page > div {
+  justify-self: end;
+  width: 40%;
+}
+
+.employee p {
+  margin-block: var(--space-4) var(--space-6);
+  font-size: var(--text-l);
+}
+
+.employee .button,
 .closing .button {
-  min-height: 52px;
+  min-height: 54px;
   padding-inline: var(--space-6);
   font-size: var(--text-m);
 }
 
-.button.light {
-  border-color: var(--paper);
-}
-
-.button.outline {
-  border-color: var(--steel);
-  background: transparent;
-  color: var(--paper);
-}
-
-.button.outline:hover {
-  background: var(--navy);
-}
-
-ol {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  margin-block-start: var(--space-7);
-}
-
-ol li {
-  padding-inline-end: var(--space-6);
-}
-
-ol span {
-  display: flex;
-  align-items: center;
-  gap: var(--space-3);
-  margin-block-end: var(--space-4);
-  font-size: var(--text-2xl);
-  font-weight: 700;
-  line-height: 1;
-}
-
-ol span::after {
-  flex: 1;
-  height: 1px;
-  margin-inline-end: calc(-1 * var(--space-6) + var(--space-3));
-  background: var(--line-strong);
-  content: '';
-}
-
-ol li:last-child span::after {
-  display: none;
-}
-
-li p,
-dd {
-  color: var(--muted);
+.opening {
+  max-width: 46rem;
+  margin-block-end: var(--space-7);
 }
 
 .questions {
   display: grid;
   grid-template-columns: 5fr 7fr;
   gap: var(--space-5) var(--space-8);
+  padding-block-start: 0;
+}
+
+.closing app-photo::after {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(transparent 20%, rgb(9 14 30 / 88%));
+  content: '';
+}
+
+.closing .page {
+  position: relative;
+  display: grid;
+  min-height: min(92svh, 860px);
+  align-content: end;
+  justify-items: start;
+  gap: var(--space-5);
+  padding-block-end: var(--space-8);
+}
+
+.closing h2 {
+  font-size: clamp(2.5rem, 1rem + 6vw, 6.5rem);
+  line-height: 1.22;
 }
 
 @media (max-width: 960px) {
-  .block {
-    padding-block: var(--space-8);
-  }
-
-  header,
+  .paper,
   .questions {
     grid-template-columns: 1fr;
   }
 
-  header {
-    margin-block-end: var(--space-6);
+  .paper > div {
+    max-width: none;
+    padding: var(--space-8) var(--gutter) var(--space-7);
   }
 
-  ol {
-    grid-template-columns: 1fr 1fr;
-    gap: var(--space-6) 0;
-  }
-
-  ol li:nth-child(2) span::after {
-    display: none;
+  .paper app-photo {
+    min-height: 0;
+    aspect-ratio: 4 / 3;
   }
 }
 
-@media (max-width: 600px) {
-  .block {
-    padding-block: var(--space-7);
+@media (max-width: 760px) {
+  .employee picture {
+    position: static;
   }
 
-  ol {
-    grid-template-columns: 1fr;
-    gap: var(--space-5);
-    margin-block-start: var(--space-5);
+  .employee img {
+    height: auto;
   }
 
-  ol li {
-    display: grid;
-    grid-template-columns: 2.75rem 1fr;
-    padding: 0;
+  .employee .page {
+    min-height: 0;
+    padding-block: var(--space-6) var(--space-8);
   }
 
-  ol span {
-    grid-row: span 2;
-    align-items: start;
-  }
-
-  ol span::after {
-    display: none;
+  .employee .page > div {
+    width: auto;
   }
 }

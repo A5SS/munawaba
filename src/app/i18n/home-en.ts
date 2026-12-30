@@ -1,24 +1,58 @@
 import type { homeAr } from './home-ar';
 
 export const homeEn: typeof homeAr = {
-  title: 'The shift roster is ready before the month begins',
-  lead: 'Munawaba shares shifts fairly across your team, suggests a replacement when someone withdraws, and puts the roster on every employee’s phone.',
+  title: ['Three shifts a day.', 'One fair roster.'],
+  lead: 'Munawaba builds the whole month, finds a replacement when someone withdraws, and puts the roster on every employee’s phone.',
   trySupervisor: 'Enter as supervisor',
   tryEmployee: 'Enter as employee',
-  noSignUp: 'A ready team to try. No sign-up.',
-  replay: 'Play again',
-  replayNote: 'A full month for a demo team of 14.',
+  shiftsLabel: 'Today’s shifts in the demo team',
+  shiftNames: { morning: 'Morning', evening: 'Evening', night: 'Night' } as Record<string, string>,
+  hours: (from: string, to: string) => `${from} – ${to}`,
+  now: 'Now',
 
-  paperTitle: 'A paper roster struggles with the first withdrawal',
+  paperTitle: 'One cell changes and the whole roster suffers',
   paperText:
-    'One cell changes and everything follows. Who can cover? Have they rested? How many nights have they worked this month? Then everyone needs a message with the new version.',
-  paperAnswer:
-    'Munawaba keeps track of the rules and answers these questions before you approve any change.',
+    'Who can cover? Have they rested? How many nights have they worked? Then a message to everyone with the new version. Munawaba answers all of it before you approve the change.',
   paperImage: 'A paper shift roster on a supervisor’s desk with cells crossed out and corrected',
 
+  month: [
+    [
+      'Scroll, and the month fills in',
+      'Fourteen employees, three shifts every day, and rest counted before and after each one.',
+    ],
+    [
+      'Five nights at most',
+      'Everyone works four or five. Only Reem has none, because the supervisor set it that way.',
+    ],
+    ['Weekends for everyone', 'Five Friday and Saturday shifts each, with no exceptions.'],
+  ],
+
+  coverTitle: 'Badr withdrew from Wednesday night. Who covers?',
+  coverLead: 'You are the supervisor now. Pick a name from the team.',
+  coverAnswers: {
+    best: [
+      'Yasser is the best fit',
+      'Free, well rested, and with the fewest nights of those available. Munawaba suggests this name first.',
+    ],
+    more: [
+      'Hind can cover',
+      'Free and well rested, but others have worked fewer nights this month.',
+    ],
+    rest: [
+      'Khalid would not rest',
+      'The night ends at 07:00 and the next shift starts eight hours later. This team’s limit is 11 hours.',
+    ],
+    exempt: [
+      'Reem does not work nights',
+      'The rule is saved in the team settings, so Munawaba never suggests Reem for a night.',
+    ],
+    busy: [
+      'Fahad works that day',
+      'There is already a shift on Wednesday, and nobody gets two in one day.',
+    ],
+  },
+
   sectorsTitle: 'For workplaces that never close',
-  sectorsLead:
-    'Any team that works mornings, evenings and nights needs a clear roster that treats everyone fairly.',
   sectors: [
     [
       'Hospitals',
@@ -29,20 +63,7 @@ export const homeEn: typeof homeAr = {
     ['Security', 'No night shift is left short without the supervisor seeing why.'],
   ],
 
-  balanceTitle: 'Fairness you can see',
-  balanceLead:
-    'Night and weekend shifts for each employee in the month shown at the top of this page. The gap between most and least is one shift.',
-  balanceExempt: 'No nights',
-
-  requestTitle: 'Someone withdrew? The replacement is in front of you',
-  requestLead:
-    'The request arrives with the people who can cover and the reason for each. Approve once: two schedules change and the rest stay as they are.',
-  requestImage: 'Supervisor screen with a withdrawal request and suggested replacements',
-  changedImage:
-    'The replacement’s phone showing that their schedule changed, with the new shift marked',
-
   tourTitle: 'Everything a supervisor needs',
-  tourLead: 'The roster stays in the middle and each tool opens beside it.',
   tour: [
     {
       name: 'Editing',
@@ -80,17 +101,11 @@ export const homeEn: typeof homeAr = {
     },
   ],
 
-  employeeTitle: 'The next shift in every employee’s pocket',
+  employeeTitle: 'Wake up knowing when you work',
   employeeLead:
-    'They open the phone and know when they work and when they rest, and ask for what they need without calls or messages.',
-  employeeCan: [
-    ['Schedule', 'The next shift and its time, then the rest of the month.'],
-    ['Leave', 'Pick the days and follow the supervisor’s reply in the same place.'],
-    ['Withdraw', 'Pick the shift and add a reason if needed.'],
-    ['Swap', 'Pick a colleague and one of their shifts, then the supervisor approves.'],
-  ],
+    'The next shift is the first thing they see. The same screen is where they ask for leave, withdraw or swap with a colleague.',
   phoneImage:
-    'A phone on a staff room bench showing an employee schedule, beside a uniform shirt and keys',
+    'A phone on a bedside table before sunrise showing an employee’s schedule and next shift',
 
   rulesTitle: 'Labour Law counted in every shift',
   rulesLead:
@@ -113,14 +128,6 @@ export const homeEn: typeof homeAr = {
   lawNote: 'Text read on 30 December 2026. This tool helps with planning and is not legal advice.',
   lawLink: 'Law text at the Bureau of Experts (Arabic)',
 
-  stepsTitle: 'Four steps to a published roster',
-  steps: [
-    ['Set up the team', 'Add employees, shift times and the staffing for weekdays and weekends.'],
-    ['Build the month', 'Press “Build roster” and watch the cells fill in.'],
-    ['Review and publish', 'Change what you like, then publish so every employee can see it.'],
-    ['Handle requests', 'Answer leave, withdrawals and swaps from one list.'],
-  ],
-
   questionsTitle: 'Common questions',
   questions: [
     [
@@ -141,6 +148,5 @@ export const homeEn: typeof homeAr = {
     ],
   ],
 
-  closingTitle: 'Build your next month now',
-  closingLead: 'Enter with a ready team, press “Build roster” and watch the month fill in.',
+  closingTitle: 'Next month starts here',
 };

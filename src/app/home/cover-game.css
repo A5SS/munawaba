@@ -1,0 +1,145 @@
+:host {
+  display: grid;
+  grid-template-columns: 5fr 7fr;
+  align-items: center;
+  gap: var(--space-6) var(--space-8);
+}
+
+h2 {
+  font-size: clamp(2rem, 1.2rem + 3vw, 3.75rem);
+  line-height: 1.28;
+}
+
+.words > p {
+  margin-block-start: var(--space-4);
+  color: var(--muted);
+  font-size: var(--text-l);
+}
+
+.verdict {
+  min-height: 9.5rem;
+  margin-block-start: var(--space-6);
+}
+
+.verdict strong {
+  font-size: var(--text-xl);
+}
+
+.good strong {
+  color: var(--good);
+}
+
+.bad strong {
+  color: var(--alert);
+}
+
+.board {
+  display: grid;
+}
+
+.line {
+  display: grid;
+  grid-template-columns: 9rem repeat(5, 1fr);
+  align-items: center;
+  gap: var(--space-1);
+  min-height: 72px;
+  padding: 0 var(--space-3);
+  border: 0;
+  border-block-end: 1px solid var(--line);
+  background: none;
+  text-align: start;
+}
+
+.days {
+  min-height: 40px;
+  color: var(--muted);
+  font-size: var(--text-s);
+  text-align: center;
+}
+
+.days .open {
+  color: var(--ink);
+  font-weight: 700;
+}
+
+.absent {
+  color: var(--muted);
+}
+
+button.line {
+  font-weight: 700;
+  transition: background-color 120ms;
+}
+
+button.line:hover {
+  background: var(--ground);
+}
+
+button.line[aria-pressed='true'] {
+  background: var(--mist);
+}
+
+i {
+  display: grid;
+  height: 48px;
+  place-items: center;
+  font-size: var(--text-s);
+  font-style: normal;
+  font-weight: 400;
+}
+
+.morning {
+  background: #a9c7f0;
+  color: var(--ink);
+}
+
+.evening {
+  background: #ef9159;
+  color: var(--ink);
+}
+
+.night {
+  background: #2f4a9c;
+  color: var(--paper);
+}
+
+.absent .open {
+  border: 2px dashed var(--alert);
+  background: none;
+}
+
+@media (max-width: 960px) {
+  :host {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .words {
+    display: contents;
+  }
+
+  .words > * {
+    margin: 0;
+  }
+
+  .verdict {
+    order: 2;
+  }
+}
+
+@media (max-width: 600px) {
+  .line {
+    grid-template-columns: 5.5rem repeat(5, minmax(0, 1fr));
+    min-height: 60px;
+    padding-inline: var(--space-1);
+    font-size: var(--text-s);
+  }
+
+  .days {
+    font-size: 0.6875rem;
+  }
+
+  i {
+    height: 44px;
+    font-size: 0.6875rem;
+  }
+}

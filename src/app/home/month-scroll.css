@@ -1,0 +1,154 @@
+:host {
+  --filled: 2;
+
+  display: block;
+  background: #0c1530;
+  color: var(--paper);
+}
+
+.stage {
+  display: grid;
+  align-content: center;
+  gap: clamp(20px, 4vh, 48px);
+  padding: var(--space-8) var(--gutter);
+}
+
+:host.moving {
+  height: 420vh;
+}
+
+:host.moving .stage {
+  position: sticky;
+  height: calc(100svh - var(--header-height));
+  padding-block: var(--space-5);
+  inset-block-start: var(--header-height);
+}
+
+.captions {
+  display: grid;
+  gap: var(--space-5);
+}
+
+:host.moving .captions > div {
+  grid-area: 1 / 1;
+  opacity: 0;
+  transition: opacity 260ms;
+}
+
+:host.moving .captions > .shown {
+  opacity: 1;
+}
+
+.captions > div {
+  display: grid;
+  grid-template-columns: 7fr 5fr;
+  align-items: end;
+  gap: var(--space-3) var(--space-7);
+}
+
+h2 {
+  font-size: clamp(2rem, 1rem + 4vw, 4.5rem);
+  line-height: 1.25;
+}
+
+p {
+  color: #c4cfe4;
+  font-size: var(--text-l);
+}
+
+.grid {
+  display: grid;
+  gap: clamp(2px, 0.4vw, 5px);
+}
+
+.row {
+  display: grid;
+  grid-template-columns: 8.5rem repeat(31, 1fr) 2.5rem;
+  align-items: center;
+  gap: clamp(1px, 0.3vw, 4px);
+}
+
+.name {
+  overflow: hidden;
+  font-size: var(--text-s);
+  white-space: nowrap;
+}
+
+i {
+  height: clamp(14px, 3.1vh, 34px);
+  background: #18244a;
+}
+
+i::before {
+  display: block;
+  height: 100%;
+  opacity: calc((var(--filled) - var(--at)) * 30);
+  transition: background-color 300ms;
+  content: '';
+}
+
+.morning::before {
+  background: #a9c7f0;
+}
+
+.evening::before {
+  background: #ef9159;
+}
+
+.night::before {
+  background: #4d6fd0;
+}
+
+:host[data-part='1'] i:is(.morning, .evening)::before,
+:host[data-part='2'] i:not(.weekend)::before {
+  background: #202e59;
+}
+
+b {
+  opacity: 0;
+  font-size: var(--text-l);
+  line-height: 1;
+  text-align: end;
+  transition: opacity 300ms;
+}
+
+:host:not(.moving) b,
+:host[data-part='1'] b,
+:host[data-part='2'] b {
+  opacity: 1;
+}
+
+@media (max-height: 700px) {
+  :host.moving .stage {
+    gap: var(--space-4);
+    padding-block: var(--space-3);
+  }
+}
+
+@media (max-width: 760px) {
+  .captions > div {
+    grid-template-columns: 1fr;
+    align-content: end;
+  }
+
+  p {
+    min-height: 5.1em;
+    font-size: var(--text-m);
+  }
+
+  .row {
+    grid-template-columns: 5.4rem repeat(31, 1fr) 1rem;
+  }
+
+  .name {
+    font-size: var(--text-xs);
+  }
+
+  i {
+    height: clamp(12px, 2.7vh, 26px);
+  }
+
+  b {
+    font-size: var(--text-s);
+  }
+}

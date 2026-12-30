@@ -18,6 +18,7 @@
   border-block: 3px solid transparent;
   background: none;
   color: var(--muted);
+  font-size: var(--text-l);
   font-weight: 700;
 }
 
@@ -36,9 +37,7 @@
 
 .panel {
   display: grid;
-  grid-template-columns: 4fr 9fr;
-  align-items: start;
-  gap: var(--space-7);
+  gap: var(--space-6);
   padding-block-start: var(--space-6);
 }
 
@@ -46,14 +45,18 @@ h3 {
   font-size: var(--text-xl);
 }
 
+.words {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: var(--space-4) var(--space-7);
+}
+
 .words p {
-  margin-block: var(--space-3) var(--space-5);
   color: var(--muted);
 }
 
 li {
-  padding-block: var(--space-3);
-  border-block-start: 1px solid var(--line);
+  padding-block: var(--space-2);
   font-size: var(--text-s);
 }
 
@@ -65,8 +68,11 @@ img {
 }
 
 @media (max-width: 960px) {
-  .panel {
+  .words {
     grid-template-columns: 1fr;
+  }
+
+  .panel {
     gap: var(--space-5);
     padding-block-start: var(--space-5);
   }

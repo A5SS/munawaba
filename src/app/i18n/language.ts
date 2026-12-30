@@ -56,6 +56,10 @@ export class Language {
     return this.format(date, { weekday: 'long', day: 'numeric', month: 'long' });
   }
 
+  weekday(date: string): string {
+    return this.format(date, { weekday: 'long' });
+  }
+
   shortDay(date: string): string {
     return this.format(date, { day: 'numeric', month: 'long' });
   }

@@ -64,7 +64,11 @@ const isHome = (url: string) => /^\/?([?#]|$)/.test(url);
     </div>
   `,
   styleUrl: './site-header.css',
-  host: { '(keydown.escape)': 'open.set(false)' },
+  host: {
+    '[class.clear]': 'onHome() && atTop() && !open()',
+    '(keydown.escape)': 'open.set(false)',
+    '(window:scroll)': 'atTop.set(isAtTop())',
+  },
 })
 export class SiteHeader {
   protected readonly language = inject(Language);
@@ -72,6 +76,7 @@ export class SiteHeader {
 
   protected readonly sections = SECTIONS;
   protected readonly open = signal(false);
+  protected readonly atTop = signal(true);
   protected readonly onHome = toSignal(
     this.router.events.pipe(
       filter((event) => event instanceof NavigationEnd),
@@ -79,4 +84,8 @@ export class SiteHeader {
     ),
     { initialValue: isHome(inject(Location).path()) },
   );
+
+  protected isAtTop(): boolean {
+    return scrollY < 40;
+  }
 }

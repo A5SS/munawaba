@@ -4,6 +4,26 @@
   inset-block-start: 0;
   border-block-end: 1px solid var(--line);
   background: var(--paper);
+  transition: background-color 200ms;
+}
+
+:host.clear {
+  --logo-morning: #fff;
+  --logo-evening: #c9d6ea;
+  --logo-night: #8fa8cf;
+
+  border-color: transparent;
+  background: transparent;
+}
+
+:host.clear :is(.brand, nav a, .link-button) {
+  color: var(--paper);
+}
+
+:host.clear .button {
+  border-color: var(--paper);
+  background: transparent;
+  color: var(--paper);
 }
 
 .bar {
