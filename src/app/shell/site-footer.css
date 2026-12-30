@@ -1,0 +1,52 @@
+:host {
+  --logo-night: var(--paper);
+
+  background: var(--ink);
+  color: var(--mist);
+  font-size: var(--text-s);
+}
+
+a {
+  color: inherit;
+}
+
+.about {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: var(--space-4) var(--space-6);
+  padding-block: var(--space-6);
+}
+
+app-logo {
+  color: var(--paper);
+}
+
+nav {
+  display: flex;
+  gap: var(--space-5);
+}
+
+.rights {
+  border-block-start: 1px solid #34435c;
+}
+
+.rights p {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--space-2) var(--space-5);
+  padding-block: var(--space-4);
+}
+
+@media (max-width: 760px) {
+  .about {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media print {
+  :host {
+    display: none;
+  }
+}

@@ -1,0 +1,41 @@
+@let text = language.text().requests;
+<app-panel [heading]="text.title" (closed)="closed.emit()">
+  @if (store.pending().length === 0) {
+    <p class="none">{{ text.none }}</p>
+  }
+  <ul>
+    @for (request of store.pending(); track request.id) {
+      <li>
+        <p class="who">
+          <strong>{{ nameOf(request.employee_id) }}</strong>
+          <span>{{ text.kind[request.kind] }}</span>
+        </p>
+        <p>{{ summary(request) }}</p>
+        @if (request.note) {
+          <p class="note">{{ request.note }}</p>
+        }
+        @if (open() === request.id) {
+          <app-request-review [request]="request" />
+        } @else {
+          <button type="button" class="link-button" (click)="open.set(request.id)">
+            {{ text.review }}
+          </button>
+        }
+      </li>
+    }
+  </ul>
+  @if (decided().length > 0) {
+    <h3>{{ text.decided }}</h3>
+    <ul class="decided">
+      @for (request of decided(); track request.id) {
+        <li>
+          <p class="who">
+            <strong>{{ nameOf(request.employee_id) }}</strong>
+            <span [class]="request.status">{{ text.status[request.status] }}</span>
+          </p>
+          <p>{{ text.kind[request.kind] }}، {{ summary(request) }}</p>
+        </li>
+      }
+    </ul>
+  }
+</app-panel>

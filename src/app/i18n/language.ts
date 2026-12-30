@@ -1,0 +1,76 @@
+import { computed, DOCUMENT, effect, inject, PLATFORM_ID, Service, signal } from '@angular/core';
+import { isPlatformBrowser } from '@angular/common';
+import { Title } from '@angular/platform-browser';
+
+import { parseDate } from '../core/calendar';
+import { Breach, Employee } from '../core/models';
+import { ar, Dictionary } from './ar';
+import { en } from './en';
+
+export type LanguageCode = 'ar' | 'en';
+
+const STORAGE_KEY = 'munawaba-language';
+const DICTIONARIES: Record<LanguageCode, Dictionary> = { ar, en };
+const LOCALES: Record<LanguageCode, string> = {
+  ar: 'ar-SA-u-ca-gregory-nu-latn',
+  en: 'en-GB',
+};
+
+@Service()
+export class Language {
+  private readonly document = inject(DOCUMENT);
+  private readonly title = inject(Title);
+  private readonly inBrowser = isPlatformBrowser(inject(PLATFORM_ID));
+
+  readonly code = signal<LanguageCode>('ar');
+  readonly text = computed(() => DICTIONARIES[this.code()]);
+
+  constructor() {
+    effect(() => {
+      this.document.documentElement.lang = this.code();
+      this.document.documentElement.dir = this.code() === 'ar' ? 'rtl' : 'ltr';
+      this.title.setTitle(this.text().brand);
+    });
+  }
+
+  restore(): void {
+    if (this.inBrowser && localStorage.getItem(STORAGE_KEY) === 'en') {
+      this.code.set('en');
+    }
+  }
+
+  toggle(): void {
+    this.code.update((code) => (code === 'ar' ? 'en' : 'ar'));
+    localStorage.setItem(STORAGE_KEY, this.code());
+  }
+
+  nameOf(employee: Employee | undefined): string {
+    return (this.code() === 'ar' ? employee?.name : employee?.name_en) ?? '';
+  }
+
+  month(month: string): string {
+    return this.format(`${month}-01`, { month: 'long', year: 'numeric' });
+  }
+
+  day(date: string): string {
+    return this.format(date, { weekday: 'long', day: 'numeric', month: 'long' });
+  }
+
+  shortDay(date: string): string {
+    return this.format(date, { day: 'numeric', month: 'long' });
+  }
+
+  period(from: string, to: string): string {
+    return from === to ? this.day(from) : `${this.shortDay(from)} – ${this.shortDay(to)}`;
+  }
+
+  breach(breach: Breach): string {
+    return this.text().breach[breach.code]?.(breach.details) ?? breach.code;
+  }
+
+  private format(date: string, options: Intl.DateTimeFormatOptions): string {
+    return new Intl.DateTimeFormat(LOCALES[this.code()], { ...options, timeZone: 'UTC' }).format(
+      parseDate(date),
+    );
+  }
+}

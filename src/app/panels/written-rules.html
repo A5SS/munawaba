@@ -1,0 +1,51 @@
+@let text = language.text();
+<h3>{{ text.team.written }}</h3>
+@if (store.team()?.ai; as ai) {
+  @if (ai.available) {
+    <form (submit)="read($event, words.value)">
+      <label class="field">
+        <span>{{ text.team.writtenHint }}</span>
+        <textarea #words required minlength="5" maxlength="600"></textarea>
+      </label>
+      <button type="submit" class="button" [disabled]="reading() || ai.remaining === 0">
+        {{ reading() ? text.team.writtenReading : text.team.writtenSubmit }}
+      </button>
+      <p class="note">{{ text.team.writtenRemaining(ai.remaining) }}</p>
+    </form>
+  } @else {
+    <p class="note">{{ text.team.writtenUnavailable }}</p>
+  }
+}
+<div role="status">
+  @if (problem(); as code) {
+    <p class="warning">{{ text.problem[code] ?? text.problem['unexpected'] }}</p>
+  }
+  @if (drafts(); as list) {
+    @if (list.length > 0) {
+      <h4>{{ text.team.writtenReview }}</h4>
+      <ul class="rows">
+        @for (draft of list; track draft) {
+          <li>
+            <span>{{ ruleText.describe(draft) }}</span>
+            <button type="button" class="link-button" (click)="accept(draft)">
+              {{ text.team.writtenAccept }}
+            </button>
+            <button type="button" class="link-button" (click)="ignore(draft)">
+              {{ text.team.writtenIgnore }}
+            </button>
+          </li>
+        }
+      </ul>
+    } @else if (unclear().length === 0) {
+      <p class="note">{{ text.team.writtenNone }}</p>
+    }
+    @if (unclear().length > 0) {
+      <h4>{{ text.team.writtenUnclear }}</h4>
+      <ul>
+        @for (part of unclear(); track $index) {
+          <li class="note">{{ part }}</li>
+        }
+      </ul>
+    }
+  }
+</div>

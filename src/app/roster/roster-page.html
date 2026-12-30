@@ -1,0 +1,202 @@
+@let text = language.text();
+@let roster = store.roster();
+@let team = store.team();
+<div class="toolbar">
+  <div class="month">
+    <button
+      type="button"
+      class="button icon-only"
+      [attr.aria-label]="text.roster.previousMonth"
+      [disabled]="!store.hasPrevious() || store.busy()"
+      (click)="store.moveMonth(-1)"
+    >
+      <svg lucideChevronLeft class="flip" size="18"></svg>
+    </button>
+    <h1>
+      <span class="visually-hidden">{{ text.roster.title }}</span>
+      {{ language.month(store.month()) }}
+    </h1>
+    <button
+      type="button"
+      class="button icon-only"
+      [attr.aria-label]="text.roster.nextMonth"
+      [disabled]="!store.hasNext() || store.busy()"
+      (click)="store.moveMonth(1)"
+    >
+      <svg lucideChevronRight class="flip" size="18"></svg>
+    </button>
+    @if (roster) {
+      <p class="state" [class.published]="roster.published">
+        {{ roster.published ? text.roster.published : text.roster.draft }}
+      </p>
+    }
+    <p class="demo">{{ text.demo }}</p>
+  </div>
+
+  <div class="actions">
+    @if (store.stage()) {
+      <button type="button" class="button primary" (click)="store.skipReplay()">
+        {{ text.roster.skipReplay }}
+      </button>
+    } @else {
+      <button
+        type="button"
+        class="button"
+        [class.primary]="store.cells().size === 0"
+        [disabled]="!team || store.busy()"
+        (click)="build()"
+      >
+        {{ store.cells().size === 0 ? text.roster.build : text.roster.rebuild }}
+      </button>
+      <button
+        type="button"
+        class="button"
+        [class.primary]="store.cells().size > 0 && !roster?.published"
+        [disabled]="store.cells().size === 0 || store.busy() || roster?.published"
+        (click)="store.publish()"
+      >
+        {{ text.roster.publish }}
+      </button>
+    }
+    <button
+      type="button"
+      class="button toggle"
+      [attr.aria-pressed]="panel() === 'requests'"
+      (click)="togglePanel('requests')"
+    >
+      <svg lucideInbox size="17"></svg>
+      {{ text.roster.requests }}
+      @if (store.pending().length > 0) {
+        <span class="count">{{ store.pending().length }}</span>
+      }
+    </button>
+    <button
+      type="button"
+      class="button toggle"
+      [attr.aria-pressed]="panel() === 'team'"
+      (click)="togglePanel('team')"
+    >
+      <svg lucideUsers size="17"></svg>
+      {{ text.roster.team }}
+    </button>
+    <button
+      type="button"
+      class="button toggle wide-only"
+      [attr.aria-pressed]="employeeView()"
+      (click)="employeeView.set(!employeeView())"
+    >
+      <svg lucideSmartphone size="17"></svg>
+      {{ text.roster.employeeView }}
+    </button>
+    <span class="tools" role="group" [attr.aria-label]="text.roster.more">
+      <button
+        type="button"
+        class="button icon-only"
+        [title]="text.roster.print"
+        [attr.aria-label]="text.roster.print"
+        [disabled]="store.cells().size === 0"
+        (click)="print()"
+      >
+        <svg lucidePrinter size="17"></svg>
+      </button>
+      <button
+        type="button"
+        class="button icon-only"
+        [title]="text.roster.export"
+        [attr.aria-label]="text.roster.export"
+        [disabled]="store.cells().size === 0"
+        (click)="exportWorkbook()"
+      >
+        <svg lucideDownload size="17"></svg>
+      </button>
+      <button
+        type="button"
+        class="button icon-only"
+        [title]="text.roster.clear"
+        [attr.aria-label]="text.roster.clear"
+        [disabled]="store.cells().size === 0 || store.busy()"
+        (click)="confirming.set('clear')"
+      >
+        <svg lucideTrash2 size="17"></svg>
+      </button>
+      <button
+        type="button"
+        class="button icon-only"
+        [title]="text.roster.restart"
+        [attr.aria-label]="text.roster.restart"
+        [disabled]="store.busy()"
+        (click)="confirming.set('restart')"
+      >
+        <svg lucideRotateCcw size="17"></svg>
+      </button>
+    </span>
+  </div>
+</div>
+
+@if (store.problem(); as problem) {
+  <div class="warning problem" role="alert">
+    <p>{{ text.problem[problem.code] ?? text.problem['unexpected'] }}</p>
+    @if (!team || problem.code === 'session_ended') {
+      <button type="button" class="link-button" (click)="store.load()">{{ text.retry }}</button>
+    }
+  </div>
+}
+
+<div class="workspace">
+  @if (team && roster) {
+    @if (employeeView() && watchedEmployee(); as employeeId) {
+      <aside class="employee" [attr.aria-label]="text.roster.employeeView">
+        <app-my-schedule
+          [employeeId]="employeeId"
+          [month]="store.month()"
+          (employeeChange)="watched.set($event)"
+        />
+      </aside>
+    }
+
+    <section class="sheet" [attr.aria-label]="text.roster.title">
+      <h2 class="print-title">{{ text.brand }}، {{ language.month(store.month()) }}</h2>
+      <app-roster-status />
+      <app-roster-grid
+        [editable]="true"
+        [month]="store.month()"
+        [employees]="team.employees"
+        [shiftTypes]="team.shift_types"
+        [cells]="store.cells()"
+        [tallies]="store.tallies()"
+        [roster]="roster"
+        [fresh]="store.fresh()"
+        [settled]="store.stage() === null"
+        (picked)="edit($event)"
+      />
+      <p class="hint">{{ text.roster.keyboard }}</p>
+    </section>
+
+    @switch (panel()) {
+      @case ('requests') {
+        <app-requests-panel class="panel" (closed)="panel.set(null)" />
+      }
+      @case ('team') {
+        <app-team-panel class="panel" (closed)="panel.set(null)" />
+      }
+    }
+  } @else if (!store.problem()) {
+    <p class="loading" role="status">{{ text.loading }}</p>
+  }
+</div>
+
+@if (editing(); as position) {
+  <app-cell-editor [position]="position" (closed)="editing.set(null)" />
+}
+
+@if (confirmation(); as question) {
+  <app-dialog #dialog [heading]="question.heading" (closed)="confirming.set(null)">
+    <p>{{ question.body }}</p>
+    <div class="answers">
+      <button type="button" class="button primary" (click)="confirm(dialog)">
+        {{ text.roster.continue }}
+      </button>
+      <button type="button" class="button" (click)="dialog.close()">{{ text.cancel }}</button>
+    </div>
+  </app-dialog>
+}

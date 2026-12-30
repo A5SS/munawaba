@@ -1,0 +1,141 @@
+@let text = language.text();
+@let schedule = store.schedule();
+<header>
+  <h2>{{ text.mine.title }}</h2>
+  @if (schedule) {
+    <label>
+      <span>{{ text.mine.viewingAs }}</span>
+      <select #person (change)="employeeChange.emit(+person.value)">
+        @for (employee of schedule.employees; track employee.id) {
+          <option [value]="employee.id" [selected]="employee.id === employeeId()">
+            {{ language.nameOf(employee) }}
+          </option>
+        }
+      </select>
+    </label>
+  }
+</header>
+
+<div role="status">
+  @if (store.fresh().size > 0) {
+    <p class="news">{{ text.mine.changed }}</p>
+  } @else if (store.sent()) {
+    <p class="news">{{ text.mine.sent }}</p>
+  }
+</div>
+
+@if (store.problem(); as problem) {
+  <div class="warning" role="alert">
+    <p>{{ text.problem[problem.code] ?? text.problem['unexpected'] }}</p>
+    @if (!schedule) {
+      <button type="button" class="link-button" (click)="store.refresh()">{{ text.retry }}</button>
+    }
+  </div>
+}
+
+@if (schedule && !schedule.published) {
+  <div class="unpublished">
+    <p>{{ text.mine.unpublished }}</p>
+    <button type="button" class="button primary" [disabled]="preparing()" (click)="prepareRoster()">
+      {{ text.mine.prepare }}
+    </button>
+  </div>
+} @else if (schedule) {
+  <section class="next" [class]="next() ? typeOf(next())?.kind : ''">
+    @if (next(); as shift) {
+      <p>{{ text.mine.next }}</p>
+      <h3>{{ language.day(shift.date) }}</h3>
+      <p class="hours">
+        <span>{{ text.shift[typeOf(shift)!.kind] }}</span>
+        <bdi dir="ltr">{{ hoursOf(shift) }}</bdi>
+      </p>
+    } @else {
+      <h3>{{ text.mine.noNext }}</h3>
+    }
+  </section>
+
+  <div class="summary">
+    <p>{{ text.mine.totals(store.shifts().length, nights()) }}</p>
+    <button type="button" class="link-button" (click)="form.set({ kind: 'leave' })">
+      {{ text.mine.requestLeave }}
+    </button>
+  </div>
+
+  <ol>
+    @for (day of days(); track day.date) {
+      <li [class.fresh]="day.fresh" [class.free]="!day.shift">
+        <span class="date">
+          <b>{{ day.number }}</b>
+          {{ text.weekday[day.weekday] }}
+        </span>
+        @if (day.shift; as shift) {
+          <span class="shift">
+            <span class="swatch" [class]="day.kind"></span>
+            {{ text.shift[day.kind!] }}
+            <bdi dir="ltr">{{ hoursOf(shift) }}</bdi>
+          </span>
+          @if (day.pending) {
+            <span class="waiting">{{ text.mine.waiting }}</span>
+          } @else {
+            <span class="actions">
+              <button
+                type="button"
+                class="link-button"
+                [attr.aria-label]="text.mine.withdraw + ' ' + language.day(day.date)"
+                (click)="form.set({ kind: 'withdraw', shift })"
+              >
+                {{ text.mine.withdraw }}
+              </button>
+              <button
+                type="button"
+                class="link-button"
+                [attr.aria-label]="text.mine.swap + ' ' + language.day(day.date)"
+                (click)="form.set({ kind: 'swap', shift })"
+              >
+                {{ text.mine.swap }}
+              </button>
+            </span>
+          }
+        } @else {
+          <span>{{ day.leave ? text.leave : text.off }}</span>
+        }
+      </li>
+    }
+  </ol>
+
+  <section class="requests">
+    <h3>{{ text.mine.myRequests }}</h3>
+    @for (request of schedule.requests; track request.id) {
+      <div>
+        <p>
+          <strong>{{ text.requests.kind[request.kind] }}</strong>
+          <span [class]="request.status">{{ text.requests.status[request.status] }}</span>
+        </p>
+        <p>{{ summary(request) }}</p>
+        @if (request.status === 'pending') {
+          <button
+            type="button"
+            class="link-button"
+            [disabled]="store.busy()"
+            (click)="store.cancel(request.id)"
+          >
+            {{ text.mine.cancelRequest }}
+          </button>
+        }
+      </div>
+    } @empty {
+      <p class="none">{{ text.mine.noRequests }}</p>
+    }
+  </section>
+} @else if (!store.problem()) {
+  <p class="none">{{ text.loading }}</p>
+}
+
+@if (form(); as open) {
+  <app-request-form
+    [kind]="open.kind"
+    [shift]="open.shift"
+    [month]="month()"
+    (closed)="form.set(null)"
+  />
+}

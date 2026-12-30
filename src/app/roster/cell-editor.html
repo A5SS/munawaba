@@ -1,0 +1,39 @@
+@let text = language.text();
+<app-dialog [heading]="heading()" (closed)="closed.emit()">
+  <ul>
+    @for (type of store.team()?.shift_types; track type.id) {
+      @let breaches = breachesOf(type);
+      <li [class.current]="current()?.shiftTypeId === type.id">
+        <button
+          type="button"
+          class="choice"
+          [disabled]="choices.isLoading()"
+          [attr.aria-pressed]="current()?.shiftTypeId === type.id"
+          (click)="choose(type)"
+        >
+          <span class="swatch" [class]="type.kind">{{ text.shiftLetter[type.kind] }}</span>
+          <span class="shift">{{ text.shift[type.kind] }}</span>
+          <span class="verdict">
+            @if (choices.hasValue() && breaches.length === 0) {
+              {{ text.cell.allowed }}
+            }
+          </span>
+        </button>
+        @if (breaches.length > 0) {
+          <app-breach-list [breaches]="breaches" />
+          @if (selected() === type.id) {
+            <button type="button" class="button" (click)="assign(type.id)">
+              {{ text.cell.anyway }}
+            </button>
+          }
+        }
+      </li>
+    }
+  </ul>
+  @if (current(); as cell) {
+    @if (cell.locked) {
+      <p class="note">{{ text.cell.locked }}</p>
+    }
+    <button type="button" class="button" (click)="assign(null)">{{ text.cell.clear }}</button>
+  }
+</app-dialog>

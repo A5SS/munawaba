@@ -1,0 +1,50 @@
+@let text = language.text();
+<form #form (submit)="save($event, form)">
+  <div class="pair">
+    <label class="field">
+      <span>{{ text.team.name }}</span>
+      <input
+        name="name"
+        required
+        minlength="2"
+        maxlength="60"
+        autocomplete="off"
+        [value]="editing()?.name ?? ''"
+      />
+    </label>
+    <label class="field">
+      <span>{{ text.team.nameEnglish }}</span>
+      <input name="name_en" maxlength="60" autocomplete="off" [value]="editing()?.name_en ?? ''" />
+    </label>
+  </div>
+  <button type="submit" class="button" [disabled]="store.busy()">
+    {{ editing() ? text.save : text.team.addEmployee }}
+  </button>
+</form>
+<ul class="rows">
+  @for (employee of store.team()?.employees; track employee.id) {
+    @let name = language.nameOf(employee);
+    <li>
+      <span>{{ name }}</span>
+      <span>
+        <button
+          type="button"
+          class="button icon-only"
+          [attr.aria-label]="text.team.renameEmployee(name)"
+          (click)="editing.set(employee)"
+        >
+          <svg lucidePencil size="15"></svg>
+        </button>
+        <button
+          type="button"
+          class="button icon-only"
+          [attr.aria-label]="text.team.removeEmployee(name)"
+          [disabled]="store.busy()"
+          (click)="remove(employee)"
+        >
+          <svg lucideTrash2 size="15"></svg>
+        </button>
+      </span>
+    </li>
+  }
+</ul>

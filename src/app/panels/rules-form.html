@@ -1,0 +1,89 @@
+@let text = language.text();
+@let team = store.team();
+<h3>{{ text.team.rules }}</h3>
+<ul class="rows">
+  @for (rule of team?.rules; track rule.id) {
+    <li>
+      <span>{{ ruleText.describe(rule) }}</span>
+      <button
+        type="button"
+        class="button icon-only"
+        [attr.aria-label]="text.remove"
+        [disabled]="store.busy()"
+        (click)="remove(rule.id)"
+      >
+        <svg lucideX size="16"></svg>
+      </button>
+    </li>
+  } @empty {
+    <li class="note">{{ text.team.noRules }}</li>
+  }
+</ul>
+<form #form (submit)="add($event, form)">
+  <label class="field">
+    <span>{{ text.team.ruleKind }}</span>
+    <select #kindSelect (change)="kind.set(kinds[kindSelect.selectedIndex])">
+      @for (option of kinds; track option) {
+        <option [value]="option" [selected]="kind() === option">
+          {{ text.team.ruleKinds[option] }}
+        </option>
+      }
+    </select>
+  </label>
+  <div class="pair">
+    <label class="field">
+      <span>{{ text.roster.employee }}</span>
+      <select name="employee_id" [required]="kind() !== 'monthly_nights'">
+        @if (kind() === 'monthly_nights') {
+          <option value="">{{ text.team.everyone }}</option>
+        }
+        @for (employee of team?.employees; track employee.id) {
+          <option [value]="employee.id">{{ language.nameOf(employee) }}</option>
+        }
+      </select>
+    </label>
+    @switch (kind()) {
+      @case ('monthly_nights') {
+        <label class="field">
+          <span>{{ text.team.limit }}</span>
+          <input type="number" name="limit" min="0" max="31" value="6" required />
+        </label>
+      }
+      @case ('avoid_shift') {
+        <label class="field">
+          <span>{{ text.team.shift }}</span>
+          <select name="shift_type_id">
+            @for (type of team?.shift_types; track type.id) {
+              <option [value]="type.id" [selected]="type.kind === 'night'">
+                {{ text.shift[type.kind] }}
+              </option>
+            }
+          </select>
+        </label>
+      }
+      @case ('weekday_off') {
+        <label class="field">
+          <span>{{ text.team.day }}</span>
+          <select name="weekday">
+            @for (day of text.weekday; track $index) {
+              <option [value]="$index">{{ day }}</option>
+            }
+          </select>
+        </label>
+      }
+      @case ('keep_apart') {
+        <label class="field">
+          <span>{{ text.team.otherEmployee }}</span>
+          <select name="other_employee_id">
+            @for (employee of team?.employees; track employee.id) {
+              <option [value]="employee.id" [selected]="$index === 1">
+                {{ language.nameOf(employee) }}
+              </option>
+            }
+          </select>
+        </label>
+      }
+    }
+  </div>
+  <button type="submit" class="button" [disabled]="store.busy()">{{ text.team.addRule }}</button>
+</form>

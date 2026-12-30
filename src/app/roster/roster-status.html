@@ -1,0 +1,48 @@
+@let text = language.text();
+@if (store.stage(); as stage) {
+  <p class="line" role="status">{{ text.roster.stage[stage] }}</p>
+} @else if (store.cells().size === 0) {
+  <p class="line">{{ text.roster.empty }}</p>
+} @else {
+  <div class="line">
+    @if (shortages().length === 0 && breaches().length === 0) {
+      <p class="good">{{ text.roster.complete }}</p>
+    }
+    @if (shortages().length > 0) {
+      <details>
+        <summary>{{ text.roster.shortages(shortages().length) }}</summary>
+        <ul class="list">
+          @for (shortage of shortages(); track shortage.title) {
+            <li>
+              <strong>{{ shortage.title }}</strong>
+              <span>{{ shortage.obstacles.join('، ') }}</span>
+            </li>
+          }
+        </ul>
+      </details>
+    }
+    @if (breaches().length > 0) {
+      <details>
+        <summary>{{ text.roster.breaches(breaches().length) }}</summary>
+        <ul class="list">
+          @for (cell of breaches(); track cell.title) {
+            <li>
+              <strong>{{ cell.title }}</strong>
+              <app-breach-list [breaches]="cell.breaches" />
+            </li>
+          }
+        </ul>
+      </details>
+    }
+    <p class="gaps">
+      <span>{{ text.roster.fairness }}</span>
+      <strong>{{ text.roster.fairnessNights(gaps().nights) }}</strong>
+      <strong>{{ text.roster.fairnessWeekends(gaps().weekends) }}</strong>
+    </p>
+    @if (store.lastBuild(); as build) {
+      <p class="result" role="status">
+        {{ text.roster.result(build.steps.length, build.milliseconds) }}
+      </p>
+    }
+  </div>
+}

@@ -1,0 +1,81 @@
+@let text = language.text();
+<app-dialog [heading]="heading()" (closed)="closed.emit()">
+  <form #form (submit)="submit($event, form)">
+    @if (shift(); as own) {
+      <p class="own">{{ describe(own) }}</p>
+    }
+    @switch (kind()) {
+      @case ('leave') {
+        <div class="dates">
+          <label class="field">
+            <span>{{ text.mine.from }}</span>
+            <input
+              #start
+              type="date"
+              name="starts_on"
+              required
+              [min]="range().from"
+              [max]="range().to"
+              [value]="leaveStart() ?? range().from"
+              (change)="leaveStart.set(start.value)"
+            />
+          </label>
+          <label class="field">
+            <span>{{ text.mine.to }}</span>
+            <input
+              type="date"
+              name="ends_on"
+              required
+              [min]="leaveStart() ?? range().from"
+              [value]="leaveStart() ?? range().from"
+            />
+          </label>
+        </div>
+      }
+      @case ('withdraw') {
+        <p class="note">{{ text.mine.withdrawNote }}</p>
+      }
+      @case ('swap') {
+        <label class="field">
+          <span>{{ text.mine.colleague }}</span>
+          <select #colleague required (change)="colleagueId.set(+colleague.value || null)">
+            <option value="">{{ text.mine.chooseColleague }}</option>
+            @for (employee of colleagues(); track employee.id) {
+              <option [value]="employee.id">{{ language.nameOf(employee) }}</option>
+            }
+          </select>
+        </label>
+        @if (colleagueId()) {
+          @if (offers().length > 0) {
+            <label class="field">
+              <span>{{ text.mine.colleagueShift }}</span>
+              <select name="colleague_date" required>
+                @for (offer of offers(); track offer.date) {
+                  <option [value]="offer.date">{{ describe(offer) }}</option>
+                }
+              </select>
+            </label>
+          } @else {
+            <p class="note">{{ text.mine.noSwap }}</p>
+          }
+        }
+      }
+    }
+    <label class="field">
+      <span>{{ text.mine.note }}</span>
+      <input name="note" maxlength="200" autocomplete="off" />
+    </label>
+    @if (store.problem(); as problem) {
+      <p class="warning" role="alert">
+        {{ text.problem[problem.code] ?? text.problem['unexpected'] }}
+      </p>
+    }
+    <button
+      type="submit"
+      class="button primary"
+      [disabled]="store.busy() || (kind() === 'swap' && offers().length === 0)"
+    >
+      {{ text.mine.send }}
+    </button>
+  </form>
+</app-dialog>

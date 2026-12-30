@@ -1,0 +1,45 @@
+:root {
+  --ink: #16233a;
+  --navy: #1f3a5f;
+  --navy-deep: #172c49;
+  --steel: #9db2cc;
+  --mist: #e3e9f1;
+  --ground: #f4f6f8;
+  --paper: #fff;
+  --line: #d3dae3;
+  --line-strong: #8593a8;
+  --muted: #55637a;
+  --alert: #a4262c;
+  --alert-soft: #faeceb;
+  --good: #1f6b4a;
+  --good-soft: #e7f2ec;
+
+  --morning: var(--mist);
+  --evening: var(--steel);
+  --night: var(--ink);
+
+  --text-xs: 0.75rem;
+  --text-s: 0.875rem;
+  --text-m: 1rem;
+  --text-l: 1.125rem;
+  --text-xl: 1.5rem;
+  --text-2xl: 2rem;
+  --text-3xl: clamp(2rem, 1.35rem + 2.6vw, 3.25rem);
+
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --space-8: 72px;
+  --space-9: 104px;
+
+  --radius: 2px;
+  --page: 1280px;
+  --gutter: clamp(16px, 4vw, 40px);
+  --header-height: 64px;
+  --control-height: 40px;
+  --panel-width: 372px;
+}

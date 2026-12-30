@@ -1,0 +1,96 @@
+@let text = language.text().requests;
+@if (proposal.error()) {
+  <p class="warning">{{ language.text().problem['no_such_shift'] }}</p>
+} @else if (proposal.hasValue()) {
+  @switch (request().kind) {
+    @case ('withdraw') {
+      @if (withdrawal(); as duty) {
+        @if (duty.options.length > 0) {
+          <fieldset>
+            <legend>{{ text.candidates }}</legend>
+            @for (option of duty.options; track option.employee_id) {
+              <label>
+                <input
+                  type="radio"
+                  name="replacement-{{ request().id }}"
+                  [value]="option.employee_id"
+                  [checked]="chosen() === option.employee_id"
+                  (change)="chosen.set(option.employee_id)"
+                />
+                <span>
+                  <strong>{{ nameOf(option.employee_id) }}</strong>
+                  @for (reason of option.reasons; track reason.code) {
+                    <span class="reason">{{ reasonText(reason) }}</span>
+                  }
+                </span>
+              </label>
+            }
+          </fieldset>
+          <p class="note">{{ text.untouched(changedShifts()) }}</p>
+        } @else {
+          <p class="warning">{{ text.noCandidate }}: {{ obstacles(duty) }}</p>
+        }
+      }
+    }
+    @case ('leave') {
+      @if (duties().length === 0) {
+        <p class="note">{{ text.noDuties }}</p>
+      } @else {
+        <h3>{{ text.coverage }}</h3>
+        <ul>
+          @for (duty of duties(); track duty.date) {
+            <li>
+              <span>{{ language.day(duty.date) }}، {{ shiftOf(duty) }}</span>
+              @if (duty.options[0]; as option) {
+                <strong>{{ coverOf(option) }}</strong>
+              } @else {
+                <span class="short">{{ text.noCandidate }}: {{ obstacles(duty) }}</span>
+              }
+            </li>
+          }
+        </ul>
+      }
+    }
+    @case ('swap') {
+      @for (cell of breaches(); track cell.employee_id) {
+        <p>{{ nameOf(cell.employee_id) }}، {{ language.day(cell.date) }}</p>
+        <app-breach-list [breaches]="cell.breaches" />
+      } @empty {
+        <p class="note">{{ text.swapClear }}</p>
+      }
+    }
+  }
+}
+
+<div class="answers">
+  @switch (request().kind) {
+    @case ('withdraw') {
+      <button
+        type="button"
+        class="button primary"
+        [disabled]="!proposal.hasValue() || store.busy()"
+        (click)="approveWithdrawal()"
+      >
+        {{ chosen() === undefined ? text.approveOpen : text.approveWith }}
+      </button>
+    }
+    @default {
+      <button
+        type="button"
+        class="button primary"
+        [disabled]="!proposal.hasValue() || store.busy()"
+        (click)="decide({ approve: true, accept_breaches: breaches().length > 0 })"
+      >
+        {{ breaches().length > 0 ? text.approveAnyway : text.approve }}
+      </button>
+    }
+  }
+  <button
+    type="button"
+    class="button"
+    [disabled]="store.busy()"
+    (click)="decide({ approve: false })"
+  >
+    {{ text.decline }}
+  </button>
+</div>

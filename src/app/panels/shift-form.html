@@ -1,0 +1,79 @@
+@let text = language.text();
+<h3>{{ text.shift[type().kind] }}</h3>
+<form #form (submit)="save($event, form)">
+  <h4>{{ text.team.needed }}</h4>
+  <div class="pair">
+    <label class="field">
+      <span>{{ text.team.weekdays }}</span>
+      <input
+        type="number"
+        name="needed_on_weekdays"
+        min="0"
+        max="20"
+        required
+        [value]="type().needed_on_weekdays"
+      />
+    </label>
+    <label class="field">
+      <span>{{ text.team.weekends }}</span>
+      <input
+        type="number"
+        name="needed_on_weekends"
+        min="0"
+        max="20"
+        required
+        [value]="type().needed_on_weekends"
+      />
+    </label>
+  </div>
+  <h4>{{ text.team.normalHours }}</h4>
+  <div class="triple">
+    <label class="field">
+      <span>{{ text.team.start }}</span>
+      <input type="time" name="starts_at" required [value]="type().starts_at" />
+    </label>
+    <label class="field">
+      <span>{{ text.team.end }}</span>
+      <input type="time" name="ends_at" required [value]="type().ends_at" />
+    </label>
+    <label class="field">
+      <span>{{ text.team.break }}</span>
+      <input
+        type="number"
+        name="break_minutes"
+        min="0"
+        max="240"
+        step="5"
+        required
+        [value]="type().break_minutes"
+      />
+    </label>
+  </div>
+  <h4>{{ text.team.ramadanHours }}</h4>
+  <div class="triple">
+    <label class="field">
+      <span>{{ text.team.start }}</span>
+      <input type="time" name="ramadan_starts_at" required [value]="type().ramadan_starts_at" />
+    </label>
+    <label class="field">
+      <span>{{ text.team.end }}</span>
+      <input type="time" name="ramadan_ends_at" required [value]="type().ramadan_ends_at" />
+    </label>
+    <label class="field">
+      <span>{{ text.team.break }}</span>
+      <input
+        type="number"
+        name="ramadan_break_minutes"
+        min="0"
+        max="240"
+        step="5"
+        required
+        [value]="type().ramadan_break_minutes"
+      />
+    </label>
+  </div>
+  @if (breaches().length > 0) {
+    <app-breach-list [breaches]="breaches()" />
+  }
+  <button type="submit" class="button" [disabled]="store.busy()">{{ text.save }}</button>
+</form>

@@ -1,0 +1,47 @@
+li {
+  padding-block: var(--space-4);
+  border-block-start: 1px solid var(--line);
+  font-size: var(--text-s);
+}
+
+.who {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+.who strong {
+  font-size: var(--text-m);
+}
+
+.none,
+.note,
+.decided p:last-child {
+  color: var(--muted);
+}
+
+.none {
+  padding-block-end: var(--space-4);
+  font-size: var(--text-s);
+}
+
+h3 {
+  margin-block: var(--space-5) var(--space-2);
+  font-size: var(--text-m);
+}
+
+.approved {
+  color: var(--good);
+}
+
+.declined {
+  color: var(--alert);
+}
+
+.decided li {
+  padding-block: var(--space-2);
+}
+
+.decided .who strong {
+  font-size: inherit;
+}

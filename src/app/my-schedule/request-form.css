@@ -1,0 +1,19 @@
+form {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.own {
+  font-weight: 700;
+}
+
+.dates {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-3);
+}
+
+.note {
+  color: var(--muted);
+  font-size: var(--text-s);
+}
