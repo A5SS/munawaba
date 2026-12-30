@@ -5,6 +5,7 @@
 
   position: relative;
   display: block;
+  min-width: 0;
 }
 
 .scroll {
@@ -184,7 +185,35 @@ tfoot .short {
   font-weight: 700;
 }
 
-@media screen and (max-width: 600px) {
+@media screen and (min-width: 761px) and (max-width: 1180px) {
+  :host {
+    --name-width: 116px;
+  }
+
+  table {
+    min-width: 0;
+  }
+
+  .name {
+    padding-inline: var(--space-2);
+    font-size: var(--text-xs);
+  }
+
+  .total {
+    width: 38px;
+  }
+
+  thead .total {
+    font-size: 0.5625rem;
+  }
+
+  td,
+  .number {
+    font-size: var(--text-xs);
+  }
+}
+
+@media screen and (max-width: 760px) {
   :host {
     --cell-height: clamp(24px, calc((100svh - 424px) / 14), 40px);
     --name-width: 92px;

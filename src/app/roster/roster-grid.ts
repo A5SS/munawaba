@@ -150,7 +150,7 @@ export class RosterGrid {
   protected pick(employeeId: number, date: string, row: number, column: number): void {
     this.active.set({ row, column });
 
-    if (this.part() === null && matchMedia('(max-width: 600px)').matches) {
+    if (this.part() === null && matchMedia('(max-width: 760px)').matches) {
       this.part.set(this.days()[column].part);
       return;
     }
