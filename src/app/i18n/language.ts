@@ -18,6 +18,7 @@ const LOCALES: Record<LanguageCode, string> = {
 
 @Service()
 export class Language {
+  private readonly formatters = new Map<string, Intl.DateTimeFormat>();
   private readonly document = inject(DOCUMENT);
   private readonly title = inject(Title);
   private readonly inBrowser = isPlatformBrowser(inject(PLATFORM_ID));
@@ -77,8 +78,14 @@ export class Language {
   }
 
   private format(date: string, options: Intl.DateTimeFormatOptions): string {
-    return new Intl.DateTimeFormat(LOCALES[this.code()], { ...options, timeZone: 'UTC' }).format(
-      parseDate(date),
-    );
+    const key = `${this.code()} ${Object.keys(options)} ${Object.values(options)}`;
+    let formatter = this.formatters.get(key);
+
+    if (!formatter) {
+      formatter = new Intl.DateTimeFormat(LOCALES[this.code()], { ...options, timeZone: 'UTC' });
+      this.formatters.set(key, formatter);
+    }
+
+    return formatter.format(parseDate(date));
   }
 }

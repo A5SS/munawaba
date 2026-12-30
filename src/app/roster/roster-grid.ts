@@ -55,6 +55,7 @@ export class RosterGrid {
   protected readonly days = computed(() =>
     monthDays(this.month()).map((day, index) => ({
       ...day,
+      label: this.language.day(day.date),
       ramadan: this.isRamadan(day),
       part: Math.floor(index / PART_LENGTH),
       opensPart: index % PART_LENGTH === 0,
@@ -139,12 +140,7 @@ export class RosterGrid {
     const state = cell.kind ? text.shift[cell.kind] : cell.leave ? text.leave : text.off;
     const warnings = this.warnings(cell.breach);
 
-    return this.language.list(
-      this.language.nameOf(employee),
-      this.language.day(cell.day.date),
-      state,
-      warnings,
-    );
+    return this.language.list(this.language.nameOf(employee), cell.day.label, state, warnings);
   }
 
   protected pick(employeeId: number, date: string, row: number, column: number): void {

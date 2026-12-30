@@ -33,7 +33,7 @@
             [class.ramadan]="day.ramadan"
             [attr.data-date]="day.date"
           >
-            <span class="visually-hidden">{{ language.day(day.date) }}</span>
+            <span class="visually-hidden">{{ day.label }}</span>
             <span aria-hidden="true" class="weekday">{{ text.weekdayLetter[day.weekday] }}</span>
             <span aria-hidden="true" class="number">{{ day.number }}</span>
           </th>
