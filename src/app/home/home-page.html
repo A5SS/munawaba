@@ -1,45 +1,98 @@
 @let home = language.text().home;
 <section class="hero">
+  <app-photo name="hospital" [eager]="true" />
   <div class="page">
     <h1>{{ home.title }}</h1>
-    <div>
-      <p class="lead">{{ home.lead }}</p>
-      <p class="doors">
-        <a class="button light" routerLink="/roster">{{ home.trySupervisor }}</a>
-        <a class="button outline" routerLink="/my-schedule">{{ home.tryEmployee }}</a>
-      </p>
-      <p class="hint">{{ home.noSignUp }}</p>
+    <p>{{ home.lead }}</p>
+    <div class="doors">
+      <a class="button light" routerLink="/roster">{{ home.trySupervisor }}</a>
+      <a class="button outline" routerLink="/my-schedule">{{ home.tryEmployee }}</a>
     </div>
+    <small>{{ home.noSignUp }}</small>
   </div>
 </section>
 <div class="page">
   <app-roster-replay />
 </div>
 
-<section id="tour" class="page block">
-  <header>
-    <h2>{{ home.tourTitle }}</h2>
-    <p>{{ home.tourLead }}</p>
-  </header>
-  <app-product-tour />
-</section>
-
-<section id="steps" class="shaded">
-  <div class="page block">
-    <h2>{{ home.stepsTitle }}</h2>
-    <ol>
-      @for (step of home.steps; track $index) {
-        <li>
-          <span aria-hidden="true">{{ $index + 1 }}</span>
-          <h3>{{ step[0] }}</h3>
-          <p>{{ step[1] }}</p>
-        </li>
-      }
-    </ol>
+<section class="page block paper">
+  <app-photo name="desk" [alt]="home.paperImage" sizes="(max-width: 960px) 100vw, 58vw" />
+  <div>
+    <h2>{{ home.paperTitle }}</h2>
+    <p>{{ home.paperText }}</p>
+    <p class="answer">{{ home.paperAnswer }}</p>
   </div>
 </section>
 
-<section id="employee" class="page block employee">
+<section id="sectors" class="page sectors">
+  <header>
+    <h2>{{ home.sectorsTitle }}</h2>
+    <p>{{ home.sectorsLead }}</p>
+  </header>
+  <ul>
+    @for (sector of home.sectors; track $index) {
+      <li>
+        <app-photo [name]="sectorPhotos[$index]" sizes="(max-width: 700px) 100vw, 60vw" />
+        <h3>{{ sector[0] }}</h3>
+        <p>{{ sector[1] }}</p>
+      </li>
+    }
+  </ul>
+</section>
+
+<section class="balance">
+  <div class="page block">
+    <header>
+      <h2>{{ home.balanceTitle }}</h2>
+      <p>{{ home.balanceLead }}</p>
+    </header>
+    <app-balance-chart />
+  </div>
+</section>
+
+<section class="page block request">
+  <h2>{{ home.requestTitle }}</h2>
+  <p>{{ home.requestLead }}</p>
+  <div class="scene">
+    <picture>
+      <source
+        media="(max-width: 700px)"
+        [srcset]="screens() + '/requests-phone.webp'"
+        width="780"
+        height="960"
+      />
+      <img
+        class="desktop"
+        [src]="screens() + '/requests.webp'"
+        [alt]="home.requestImage"
+        width="2360"
+        height="1580"
+        loading="lazy"
+      />
+    </picture>
+    <img
+      class="mobile"
+      [src]="screens() + '/changed.webp'"
+      [alt]="home.changedImage"
+      width="780"
+      height="1800"
+      loading="lazy"
+    />
+  </div>
+</section>
+
+<section id="tour" class="shaded">
+  <div class="page block">
+    <header>
+      <h2>{{ home.tourTitle }}</h2>
+      <p>{{ home.tourLead }}</p>
+    </header>
+    <app-product-tour />
+  </div>
+</section>
+
+<section id="employee" class="employee">
+  <app-photo [name]="'phone-' + language.code()" [alt]="home.phoneImage" />
   <div>
     <h2>{{ home.employeeTitle }}</h2>
     <p>{{ home.employeeLead }}</p>
@@ -53,22 +106,19 @@
     </dl>
     <a class="button" routerLink="/my-schedule">{{ home.tryEmployee }}</a>
   </div>
-  <div class="phones">
-    <img
-      [src]="screens() + '/schedule.webp'"
-      [alt]="home.scheduleImage"
-      width="780"
-      height="1520"
-      loading="lazy"
-    />
-    <img
-      [src]="screens() + '/form.webp'"
-      [alt]="home.formImage"
-      width="780"
-      height="1520"
-      loading="lazy"
-    />
-  </div>
+</section>
+
+<section class="page block">
+  <h2>{{ home.stepsTitle }}</h2>
+  <ol>
+    @for (step of home.steps; track $index) {
+      <li>
+        <span aria-hidden="true">{{ $index + 1 }}</span>
+        <h3>{{ step[0] }}</h3>
+        <p>{{ step[1] }}</p>
+      </li>
+    }
+  </ol>
 </section>
 
 <section id="rules" class="shaded">
@@ -81,39 +131,18 @@
   </div>
 </section>
 
-<section id="questions" class="page block split">
+<section id="questions" class="page block questions">
   <h2>{{ home.questionsTitle }}</h2>
   <app-question-list />
 </section>
 
-<section class="page built">
-  <div class="split">
-    <h2>{{ home.builtTitle }}</h2>
-    <div>
-      <p>{{ home.builtLead }}</p>
-      <ul>
-        @for (tool of tools; track tool.name) {
-          <li>
-            <svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true">
-              <path [attr.d]="tool.icon" />
-            </svg>
-            <bdi>{{ tool.name }}</bdi>
-          </li>
-        }
-      </ul>
-    </div>
-  </div>
-</section>
-
 <section class="closing">
+  <app-photo name="corridor" />
   <div class="page">
     <div>
       <h2>{{ home.closingTitle }}</h2>
       <p>{{ home.closingLead }}</p>
+      <a class="button primary" routerLink="/roster">{{ home.trySupervisor }}</a>
     </div>
-    <p class="doors">
-      <a class="button light" routerLink="/roster">{{ home.trySupervisor }}</a>
-      <a class="button outline" routerLink="/my-schedule">{{ home.tryEmployee }}</a>
-    </p>
   </div>
 </section>

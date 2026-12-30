@@ -1,89 +1,98 @@
 import type { homeAr } from './home-ar';
 
 export const homeEn: typeof homeAr = {
-  title: 'A monthly shift roster that is fair and clear to everyone',
-  lead: 'Munawaba is a system for shift supervisors. It builds the month around working hours and rest rules, suggests a replacement when someone withdraws, and brings every change to the employee’s phone.',
+  title: 'The shift roster is ready before the month begins',
+  lead: 'Munawaba shares shifts fairly across your team, suggests a replacement when someone withdraws, and puts the roster on every employee’s phone.',
   trySupervisor: 'Enter as supervisor',
   tryEmployee: 'Enter as employee',
-  noSignUp: 'You get a ready team. No sign-up.',
+  noSignUp: 'A ready team to try. No sign-up.',
   replay: 'Play again',
-  replayNote: 'A replay of the actual algorithm steps for a demo team of 14.',
+  replayNote: 'A full month for a demo team of 14.',
 
-  tourTitle: 'The supervisor’s work on one screen',
-  tourLead: 'The roster stays in the middle. Requests, rules and team details open beside it.',
+  paperTitle: 'A paper roster struggles with the first withdrawal',
+  paperText:
+    'One cell changes and everything follows. Who can cover? Have they rested? How many nights have they worked this month? Then everyone needs a message with the new version.',
+  paperAnswer:
+    'Munawaba keeps track of the rules and answers these questions before you approve any change.',
+  paperImage: 'A paper shift roster on a supervisor’s desk with cells crossed out and corrected',
+
+  sectorsTitle: 'For workplaces that never close',
+  sectorsLead:
+    'Any team that works mornings, evenings and nights needs a clear roster that treats everyone fairly.',
+  sectors: [
+    [
+      'Hospitals',
+      'Round-the-clock cover for each ward, with nights shared evenly across the staff.',
+    ],
+    ['Hotels', 'Different staffing for weekdays and weekends, to match the front desk.'],
+    ['Factories', 'Enough rest between shifts, and a warning before any shift that cuts into it.'],
+    ['Security', 'No night shift is left short without the supervisor seeing why.'],
+  ],
+
+  balanceTitle: 'Fairness you can see',
+  balanceLead:
+    'Night and weekend shifts for each employee in the month shown at the top of this page. The gap between most and least is one shift.',
+  balanceExempt: 'No nights',
+
+  requestTitle: 'Someone withdrew? The replacement is in front of you',
+  requestLead:
+    'The request arrives with the people who can cover and the reason for each. Approve once: two schedules change and the rest stay as they are.',
+  requestImage: 'Supervisor screen with a withdrawal request and suggested replacements',
+  changedImage:
+    'The replacement’s phone showing that their schedule changed, with the new shift marked',
+
+  tourTitle: 'Everything a supervisor needs',
+  tourLead: 'The roster stays in the middle and each tool opens beside it.',
   tour: [
     {
-      name: 'Building',
-      title: 'A full month in one step',
-      text: 'Building starts with the hardest cells, then exchanges shifts until nights and weekends are close to even.',
-      points: [
-        'The gap between most and least is shown above the roster',
-        'Every short cell is listed with the reason',
-        'Manual edits stay in place when you rebuild',
-      ],
-      image: 'A full month after building, with the balance summary above it',
-    },
-    {
       name: 'Editing',
-      title: 'Warnings appear before you choose',
+      title: 'A warning before you choose',
       text: 'Open any cell to see what each shift would mean for the employee. You decide, with the reason in front of you.',
       points: [
-        'Legal rules appear with their article number',
-        'Team rules appear with the limit you set',
-        'You can move and edit from the keyboard',
+        'Article number with every legal limit',
+        'Your edits stay in place when you rebuild',
       ],
       image: 'Cell editor with a warning that names the broken rule',
     },
     {
-      name: 'Requests',
-      title: 'A withdrawal arrives with a replacement',
-      text: 'The system suggests who can cover without breaking a rule and says why. Approval changes as little of the roster as possible.',
-      points: [
-        'Withdrawals, leave and swaps in one list',
-        'The employee schedule opens beside the roster',
-        'Approval updates both screens within seconds',
-      ],
-      image: 'A withdrawal with suggested replacements beside the roster',
-    },
-    {
       name: 'Rules',
       title: 'Your team’s rules as they are',
-      text: 'Set shift times and staffing, then add what is particular to the team, such as no nights for one employee or a fixed day off.',
+      text: 'Exempt someone from nights, fix a day off for another, or set the most nights anyone works in a month.',
       points: [
-        'Separate shift times for Ramadan',
-        'Shift times that break the law are not saved',
+        'A rule for everyone or one employee',
         'Staffing can differ between weekdays and weekends',
       ],
       image: 'Rules panel with working limits and team rules',
     },
+    {
+      name: 'Ramadan',
+      title: 'Ramadan on its own hours',
+      text: 'Turn on Ramadan hours and shift times and working limits change on those days only.',
+      points: ['Suggested dates from the Umm al-Qura calendar', 'Separate times for each shift'],
+      image: 'Rules panel with Ramadan hours turned on and dated',
+    },
+    {
+      name: 'Printing',
+      title: 'One copy for the wall, one for the files',
+      text: 'Print the month on a single page, or export it to Excel for anyone who needs it.',
+      points: ['Landscape A4 page', 'Night and weekend totals for each employee'],
+      image: 'The month ready to print on one page',
+    },
   ],
 
-  stepsTitle: 'From a new team to a published roster',
-  steps: [
-    ['Set up the team', 'Add employees, shift times and the staffing for weekdays and weekends.'],
-    [
-      'Build the month',
-      'Press “Build roster” and watch the cells fill in the order the algorithm used.',
-    ],
-    ['Review and publish', 'Change what you like, then publish so every employee can see it.'],
-    [
-      'Handle requests',
-      'Approve leave and withdrawals, and print the roster or export it to Excel.',
-    ],
-  ],
-
-  employeeTitle: 'Employees see their next shift on their phone',
-  employeeLead: 'One screen, designed for phones first, showing only what concerns the employee.',
+  employeeTitle: 'The next shift in every employee’s pocket',
+  employeeLead:
+    'They open the phone and know when they work and when they rest, and ask for what they need without calls or messages.',
   employeeCan: [
-    ['My schedule', 'The next shift and its time, then the rest of the month.'],
+    ['Schedule', 'The next shift and its time, then the rest of the month.'],
     ['Leave', 'Pick the days and follow the supervisor’s reply in the same place.'],
     ['Withdraw', 'Pick the shift and add a reason if needed.'],
     ['Swap', 'Pick a colleague and one of their shifts, then the supervisor approves.'],
   ],
-  scheduleImage: 'Employee schedule on a phone with the next shift and the rest of the month',
-  formImage: 'Withdrawal form on a phone',
+  phoneImage:
+    'A phone on a staff room bench showing an employee schedule, beside a uniform shirt and keys',
 
-  rulesTitle: 'The rules and where each one comes from',
+  rulesTitle: 'Labour Law counted in every shift',
   rulesLead:
     'Legal limits come from the Labour Law text published by the Bureau of Experts at the Council of Ministers. Everything else is a team setting.',
   rulesHead: ['Rule', 'Limit', 'Source'],
@@ -104,6 +113,14 @@ export const homeEn: typeof homeAr = {
   lawNote: 'Text read on 30 December 2026. This tool helps with planning and is not legal advice.',
   lawLink: 'Law text at the Bureau of Experts (Arabic)',
 
+  stepsTitle: 'Four steps to a published roster',
+  steps: [
+    ['Set up the team', 'Add employees, shift times and the staffing for weekdays and weekends.'],
+    ['Build the month', 'Press “Build roster” and watch the cells fill in.'],
+    ['Review and publish', 'Change what you like, then publish so every employee can see it.'],
+    ['Handle requests', 'Answer leave, withdrawals and swaps from one list.'],
+  ],
+
   questionsTitle: 'Common questions',
   questions: [
     [
@@ -119,20 +136,11 @@ export const homeEn: typeof homeAr = {
       'The system does not break rules to fill the roster. It spreads the shortage over the month and lists each short cell with its reason.',
     ],
     [
-      'Does AI build the roster?',
-      'No. The roster comes from a fixed algorithm that gives the same result for the same seed. A language model only turns a written rule into a draft for the supervisor to review, and everything else works without it.',
-    ],
-    [
       'How does it handle Ramadan?',
       'It suggests the dates from the Umm al-Qura calendar and uses Ramadan times and limits on those days. Check the dates against the official announcement.',
     ],
   ],
 
-  builtTitle: 'Technology',
-  builtLead:
-    'A separate front end and API, a roster algorithm that does not depend on the framework, and tests that cover the rules and visitor isolation.',
-
-  closingTitle: 'Try it with a ready team',
-  closingLead:
-    'Start as the supervisor, then open the employee screen beside the roster and watch a change arrive.',
+  closingTitle: 'Build your next month now',
+  closingLead: 'Enter with a ready team, press “Build roster” and watch the month fill in.',
 };

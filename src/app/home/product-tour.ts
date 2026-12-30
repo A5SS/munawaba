@@ -2,7 +2,7 @@ import { Component, computed, ElementRef, inject, signal, viewChildren } from '@
 
 import { Language } from '../i18n/language';
 
-const SCREENS = ['build', 'edit', 'requests', 'rules'];
+const SCREENS = ['edit', 'rules', 'ramadan', 'print'];
 
 @Component({
   selector: 'app-product-tour',

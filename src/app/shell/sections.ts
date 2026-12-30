@@ -1,1 +1,1 @@
-export const SECTIONS = ['tour', 'steps', 'employee', 'rules', 'questions'] as const;
+export const SECTIONS = ['sectors', 'tour', 'employee', 'rules', 'questions'] as const;

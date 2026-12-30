@@ -8,12 +8,12 @@ import {
   signal,
 } from '@angular/core';
 
-import { BuildStage, ShiftType, Step } from '../core/models';
+import { BuildStage } from '../core/models';
 import { Language } from '../i18n/language';
-import { CellMap, tallies, withChanges } from '../roster/cells';
+import { CellMap, tallies } from '../roster/cells';
 import { playSteps, prefersStillness } from '../roster/replay';
 import { RosterGrid } from '../roster/roster-grid';
-import sample from './sample-roster.json';
+import { EMPLOYEES, FINISHED, MONTH, SHIFT_TYPES, STEPS } from './sample';
 
 @Component({
   selector: 'app-roster-replay',
@@ -46,16 +46,11 @@ export class RosterReplay {
   private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
   private readonly stopped = new AbortController();
 
-  protected readonly month = sample.month;
-  protected readonly employees = sample.employees;
-  protected readonly shiftTypes = sample.shift_types as ShiftType[];
-  private readonly steps = sample.steps as Step[];
-  private readonly finished = withChanges(
-    new Map(),
-    this.steps.flatMap((step) => step.changes),
-  );
+  protected readonly month = MONTH;
+  protected readonly employees = EMPLOYEES;
+  protected readonly shiftTypes = SHIFT_TYPES;
 
-  protected readonly cells = signal<CellMap>(this.finished);
+  protected readonly cells = signal<CellMap>(FINISHED);
   protected readonly touched = signal<ReadonlySet<string>>(new Set());
   protected readonly stage = signal<BuildStage | null>(null);
   protected readonly tallies = computed(() => tallies(this.cells(), this.shiftTypes));
@@ -87,7 +82,7 @@ export class RosterReplay {
   protected async play(): Promise<void> {
     await playSteps(
       new Map(),
-      this.steps,
+      STEPS,
       ({ cells, stage, touched }) => {
         this.cells.set(cells);
         this.stage.set(stage);
