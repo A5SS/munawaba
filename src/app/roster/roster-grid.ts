@@ -1,4 +1,14 @@
-import { Component, computed, ElementRef, inject, input, output, signal } from '@angular/core';
+import {
+  afterNextRender,
+  Component,
+  computed,
+  ElementRef,
+  inject,
+  Injector,
+  input,
+  output,
+  signal,
+} from '@angular/core';
 
 import { monthDays, MonthDay } from '../core/calendar';
 import { CellBreaches, Employee, Roster, ShiftType } from '../core/models';
@@ -10,17 +20,22 @@ export interface CellPosition {
   date: string;
 }
 
+const PART_LENGTH = 7;
 const NO_TALLY: Tally = { shifts: 0, nights: 0, weekends: 0 };
 
 @Component({
   selector: 'app-roster-grid',
   templateUrl: './roster-grid.html',
   styleUrl: './roster-grid.css',
-  host: { '(keydown)': 'move($event)' },
+  host: {
+    '(keydown)': 'move($event)',
+    '[attr.data-part]': "part() ?? 'month'",
+  },
 })
 export class RosterGrid {
   protected readonly language = inject(Language);
   private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
+  private readonly injector = inject(Injector);
 
   readonly month = input.required<string>();
   readonly employees = input.required<readonly Employee[]>();
@@ -34,11 +49,26 @@ export class RosterGrid {
   readonly settled = input(true);
   readonly picked = output<CellPosition>();
 
+  protected readonly part = signal<number | null>(null);
   protected readonly active = signal({ row: 0, column: 0 });
 
   protected readonly days = computed(() =>
-    monthDays(this.month()).map((day) => ({ ...day, ramadan: this.isRamadan(day) })),
+    monthDays(this.month()).map((day, index) => ({
+      ...day,
+      ramadan: this.isRamadan(day),
+      part: Math.floor(index / PART_LENGTH),
+      opensPart: index % PART_LENGTH === 0,
+    })),
   );
+
+  protected readonly parts = computed(() => {
+    const count = this.days().length;
+
+    return Array.from({ length: Math.ceil(count / PART_LENGTH) }, (_, index) => ({
+      from: index * PART_LENGTH + 1,
+      to: Math.min(count, (index + 1) * PART_LENGTH),
+    }));
+  });
 
   private readonly kinds = computed(
     () => new Map(this.shiftTypes().map((type) => [type.id, type.kind])),
@@ -92,6 +122,10 @@ export class RosterGrid {
   });
 
   reveal(date: string): void {
+    if (this.part() !== null) {
+      this.part.set(this.days().find((day) => day.date === date)?.part ?? null);
+    }
+
     this.host.nativeElement
       .querySelector(`[data-date="${date}"]`)
       ?.scrollIntoView({ block: 'nearest', inline: 'center', behavior: 'smooth' });
@@ -115,6 +149,12 @@ export class RosterGrid {
 
   protected pick(employeeId: number, date: string, row: number, column: number): void {
     this.active.set({ row, column });
+
+    if (this.part() === null && matchMedia('(max-width: 600px)').matches) {
+      this.part.set(this.days()[column].part);
+      return;
+    }
+
     this.picked.emit({ employeeId, date });
   }
 
@@ -129,7 +169,7 @@ export class RosterGrid {
     };
     const step = steps[event.key];
 
-    if (!step) {
+    if (!step || !(event.target as HTMLElement).closest('td')) {
       return;
     }
 
@@ -140,9 +180,18 @@ export class RosterGrid {
       column: clamp(column + step[1], this.days().length),
     };
     this.active.set(next);
-    this.host.nativeElement
-      .querySelector<HTMLElement>(`[data-cell="${next.row}-${next.column}"]`)
-      ?.focus();
+
+    if (this.part() !== null) {
+      this.part.set(this.days()[next.column].part);
+    }
+
+    afterNextRender(
+      () =>
+        this.host.nativeElement
+          .querySelector<HTMLElement>(`[data-cell="${next.row}-${next.column}"]`)
+          ?.focus(),
+      { injector: this.injector },
+    );
   }
 
   private warnings(cell: CellBreaches | undefined): string {

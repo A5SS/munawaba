@@ -38,6 +38,9 @@
 }
 
 .brand {
+  display: flex;
+  align-self: stretch;
+  align-items: center;
   color: var(--ink);
   text-decoration: none;
 }

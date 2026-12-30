@@ -61,9 +61,17 @@
     </button>
   </div>
 
+  <app-month-glance
+    [month]="month()"
+    [shifts]="store.shifts()"
+    [shiftTypes]="schedule.shift_types"
+    [fresh]="store.fresh()"
+    (picked)="show($event)"
+  />
+
   <ol>
     @for (day of days(); track day.date) {
-      <li [class.fresh]="day.fresh" [class.free]="!day.shift">
+      <li [attr.data-date]="day.date" [class.fresh]="day.fresh" [class.free]="!day.shift">
         <span class="date">
           <b>{{ day.number }}</b>
           {{ text.weekday[day.weekday] }}

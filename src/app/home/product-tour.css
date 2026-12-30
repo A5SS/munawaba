@@ -78,6 +78,12 @@ img {
   }
 }
 
+@media (max-width: 700px) {
+  picture {
+    order: -1;
+  }
+}
+
 @media (max-width: 480px) {
   [role='tablist'] {
     justify-content: space-between;

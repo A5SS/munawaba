@@ -49,6 +49,12 @@ const FEWEST_NIGHTS = 4;
             <i [class]="cell.kind" [class.open]="cell.open">{{ cell.name }}</i>
           }
         </button>
+        @if (picked() === person.id && answer(); as answer) {
+          <div class="reply" aria-hidden="true" [class.good]="passes()" [class.bad]="!passes()">
+            <strong>{{ answer[0] }}</strong>
+            <p>{{ answer[1] }}</p>
+          </div>
+        }
       }
     </div>
   `,

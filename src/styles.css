@@ -24,6 +24,14 @@ body {
   font-variant-numeric: tabular-nums;
 }
 
+body:has(app-home-page) {
+  background: #24365f;
+}
+
+main {
+  background: var(--paper);
+}
+
 h1,
 h2,
 h3,
@@ -64,6 +72,8 @@ textarea {
 
 button {
   cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
 }
 
 button:disabled {
@@ -198,6 +208,10 @@ svg {
 @media (max-width: 600px) {
   :root {
     --control-height: 44px;
+  }
+
+  .link-button {
+    min-height: 44px;
   }
 
   .field :is(input, select, textarea) {

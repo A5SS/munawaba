@@ -88,48 +88,52 @@
       <svg lucideSmartphone size="17"></svg>
       {{ text.roster.employeeView }}
     </button>
-    <span class="tools" role="group" [attr.aria-label]="text.roster.more">
-      <button
-        type="button"
-        class="button icon-only"
-        [title]="text.roster.print"
-        [attr.aria-label]="text.roster.print"
-        [disabled]="store.cells().size === 0"
-        (click)="print()"
-      >
-        <svg lucidePrinter size="17"></svg>
-      </button>
-      <button
-        type="button"
-        class="button icon-only"
-        [title]="text.roster.export"
-        [attr.aria-label]="text.roster.export"
-        [disabled]="store.cells().size === 0"
-        (click)="exportWorkbook()"
-      >
-        <svg lucideDownload size="17"></svg>
-      </button>
-      <button
-        type="button"
-        class="button icon-only"
-        [title]="text.roster.clear"
-        [attr.aria-label]="text.roster.clear"
-        [disabled]="store.cells().size === 0 || store.busy()"
-        (click)="confirming.set('clear')"
-      >
-        <svg lucideTrash2 size="17"></svg>
-      </button>
-      <button
-        type="button"
-        class="button icon-only"
-        [title]="text.roster.restart"
-        [attr.aria-label]="text.roster.restart"
-        [disabled]="store.busy()"
-        (click)="confirming.set('restart')"
-      >
-        <svg lucideRotateCcw size="17"></svg>
-      </button>
-    </span>
+  </div>
+  <div class="tools" role="group" [attr.aria-label]="text.roster.more">
+    <button
+      type="button"
+      class="button icon-only"
+      [title]="text.roster.print"
+      [attr.aria-label]="text.roster.print"
+      [disabled]="store.cells().size === 0"
+      (click)="print()"
+    >
+      <svg lucidePrinter size="17"></svg>
+      <span class="label">{{ text.roster.print }}</span>
+    </button>
+    <button
+      type="button"
+      class="button icon-only"
+      [title]="text.roster.export"
+      [attr.aria-label]="text.roster.export"
+      [disabled]="store.cells().size === 0"
+      (click)="exportWorkbook()"
+    >
+      <svg lucideDownload size="17"></svg>
+      <span class="label">{{ text.roster.export }}</span>
+    </button>
+    <button
+      type="button"
+      class="button icon-only"
+      [title]="text.roster.clear"
+      [attr.aria-label]="text.roster.clear"
+      [disabled]="store.cells().size === 0 || store.busy()"
+      (click)="confirming.set('clear')"
+    >
+      <svg lucideTrash2 size="17"></svg>
+      <span class="label">{{ text.roster.clear }}</span>
+    </button>
+    <button
+      type="button"
+      class="button icon-only"
+      [title]="text.roster.restart"
+      [attr.aria-label]="text.roster.restart"
+      [disabled]="store.busy()"
+      (click)="confirming.set('restart')"
+    >
+      <svg lucideRotateCcw size="17"></svg>
+      <span class="label">{{ text.roster.restart }}</span>
+    </button>
   </div>
 </div>
 

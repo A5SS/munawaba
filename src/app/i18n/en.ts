@@ -41,6 +41,8 @@ export const en: Dictionary = {
   roster: {
     title: 'Shift roster',
     previousMonth: 'Previous month',
+    wholeMonth: 'Month',
+    shownDays: 'Days shown',
     nextMonth: 'Next month',
     build: 'Build roster',
     rebuild: 'Rebuild',

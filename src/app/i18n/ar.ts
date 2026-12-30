@@ -40,6 +40,8 @@ export const ar = {
   roster: {
     title: 'جدول المناوبات',
     previousMonth: 'الشهر السابق',
+    wholeMonth: 'الشهر',
+    shownDays: 'الأيام المعروضة',
     nextMonth: 'الشهر التالي',
     build: 'رتّب',
     rebuild: 'أعد الترتيب',

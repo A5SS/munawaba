@@ -5,8 +5,15 @@
 
   position: relative;
   display: block;
+}
+
+.scroll {
   overflow-x: auto;
   overscroll-behavior-x: contain;
+}
+
+.parts {
+  display: none;
 }
 
 table {
@@ -177,15 +184,112 @@ tfoot .short {
   font-weight: 700;
 }
 
-@media (max-width: 600px) {
+@media screen and (max-width: 600px) {
   :host {
-    --cell-width: 36px;
-    --cell-height: 40px;
-    --name-width: 116px;
+    --cell-height: clamp(24px, calc((100svh - 424px) / 14), 40px);
+    --name-width: 92px;
+  }
+
+  :host-context([dir='ltr']) {
+    --name-width: 112px;
+  }
+
+  :host-context([dir='ltr']) .total {
+    width: 39px;
+  }
+
+  :host:not([data-part='month']) {
+    --cell-height: 46px;
+  }
+
+  .parts {
+    display: grid;
+    grid-template-columns: 1.15fr repeat(5, 1fr);
+    border-block: 1px solid var(--line);
+    background: var(--paper);
+  }
+
+  .parts button {
+    min-height: 44px;
+    padding: 0;
+    border: 0;
+    border-block: 3px solid transparent;
+    background: none;
+    color: var(--muted);
+    font-size: var(--text-s);
+    font-weight: 700;
+    white-space: nowrap;
+  }
+
+  .parts button[aria-pressed='true'] {
+    border-block-end-color: var(--navy);
+    color: var(--ink);
+  }
+
+  .scroll {
+    overflow: hidden;
+  }
+
+  table {
+    min-width: 0;
   }
 
   .name {
+    padding-inline: var(--space-3) var(--space-1);
     font-size: var(--text-xs);
+  }
+
+  :host[data-part='0'] [data-in]:not([data-in='0']),
+  :host[data-part='1'] [data-in]:not([data-in='1']),
+  :host[data-part='2'] [data-in]:not([data-in='2']),
+  :host[data-part='3'] [data-in]:not([data-in='3']),
+  :host[data-part='4'] [data-in]:not([data-in='4']) {
+    display: none;
+  }
+
+  .total {
+    width: 35px;
+  }
+
+  thead .total {
+    font-size: 0.5625rem;
+    font-weight: 400;
+  }
+
+  :host[data-part='month'] {
+    .letter,
+    .weekday,
+    .number {
+      display: none;
+    }
+
+    .opens-part {
+      position: relative;
+    }
+
+    .opens-part .number {
+      position: absolute;
+      display: block;
+      inset-block-end: 6px;
+      inset-inline-start: 1px;
+      font-size: 0.6875rem;
+    }
+
+    .week-start {
+      border-inline-start: 0;
+    }
+
+    tfoot :is(th, td) {
+      height: 22px;
+    }
+
+    tfoot .name {
+      overflow: visible;
+    }
+  }
+
+  :host:not([data-part='month']) .total {
+    display: none;
   }
 }
 

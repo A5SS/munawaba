@@ -1,6 +1,4 @@
 :host {
-  --filled: 2;
-
   display: block;
   background: #0c1530;
   color: var(--paper);
@@ -57,64 +55,35 @@ p {
 }
 
 .grid {
+  --row: clamp(18px, 3.6svh, 40px);
+
   display: grid;
-  gap: clamp(2px, 0.4vw, 5px);
+  grid-template-columns: 8.5rem 1fr 2rem;
+  gap: var(--space-2);
 }
 
-.row {
-  display: grid;
-  grid-template-columns: 8.5rem repeat(31, 1fr) 2.5rem;
+.grid li {
+  display: flex;
+  height: var(--row);
   align-items: center;
-  gap: clamp(1px, 0.3vw, 4px);
-}
-
-.name {
   overflow: hidden;
   font-size: var(--text-s);
   white-space: nowrap;
 }
 
-i {
-  height: clamp(14px, 3.1vh, 34px);
-  background: #18244a;
-}
-
-i::before {
-  display: block;
-  height: 100%;
-  opacity: calc((var(--filled) - var(--at)) * 30);
-  transition: background-color 300ms;
-  content: '';
-}
-
-.morning::before {
-  background: #a9c7f0;
-}
-
-.evening::before {
-  background: #ef9159;
-}
-
-.night::before {
-  background: #4d6fd0;
-}
-
-:host[data-part='1'] i:is(.morning, .evening)::before,
-:host[data-part='2'] i:not(.weekend)::before {
-  background: #202e59;
-}
-
-b {
-  opacity: 0;
+.totals li {
+  justify-content: end;
   font-size: var(--text-l);
-  line-height: 1;
-  text-align: end;
+  font-weight: 700;
+}
+
+:host.moving .totals {
+  opacity: 0;
   transition: opacity 300ms;
 }
 
-:host:not(.moving) b,
-:host[data-part='1'] b,
-:host[data-part='2'] b {
+:host.moving[data-part='1'] .totals,
+:host.moving[data-part='2'] .totals {
   opacity: 1;
 }
 
@@ -136,19 +105,15 @@ b {
     font-size: var(--text-m);
   }
 
-  .row {
-    grid-template-columns: 5.4rem repeat(31, 1fr) 1rem;
+  .grid {
+    grid-template-columns: auto 1fr 0.75rem;
   }
 
-  .name {
+  .grid li {
     font-size: var(--text-xs);
   }
 
-  i {
-    height: clamp(12px, 2.7vh, 26px);
-  }
-
-  b {
+  .totals li {
     font-size: var(--text-s);
   }
 }

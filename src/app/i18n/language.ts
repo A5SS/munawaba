@@ -57,7 +57,7 @@ export class Language {
   }
 
   weekday(date: string): string {
-    return this.format(date, { weekday: 'long' });
+    return this.format(date, { weekday: 'short' });
   }
 
   shortDay(date: string): string {

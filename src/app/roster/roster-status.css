@@ -28,6 +28,26 @@
   color: var(--muted);
 }
 
+@media (max-width: 600px) {
+  :host {
+    font-size: var(--text-xs);
+  }
+
+  .line {
+    gap: 0 var(--space-3);
+    min-height: 0;
+  }
+
+  .result,
+  .gaps span {
+    display: none;
+  }
+
+  summary {
+    padding-block: var(--space-2);
+  }
+}
+
 summary {
   color: var(--alert);
   font-weight: 700;

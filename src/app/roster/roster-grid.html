@@ -1,88 +1,105 @@
 @let text = language.text();
-<table [attr.role]="editable() ? 'grid' : null">
-  <caption class="visually-hidden">
-    {{
-      text.roster.title
-    }}
-    {{
-      language.month(month())
-    }}
-  </caption>
-  <thead>
-    <tr>
-      <th scope="col" class="name">{{ text.roster.employee }}</th>
-      @for (day of days(); track day.date) {
-        <th
-          scope="col"
-          class="day"
-          [class.weekend]="day.weekend"
-          [class.week-start]="day.weekday === 0 && !$first"
-          [class.ramadan]="day.ramadan"
-          [attr.data-date]="day.date"
-        >
-          <span class="visually-hidden">{{ language.day(day.date) }}</span>
-          <span aria-hidden="true" class="weekday">{{ text.weekdayLetter[day.weekday] }}</span>
-          <span aria-hidden="true">{{ day.number }}</span>
+<div class="parts" role="group" [attr.aria-label]="text.roster.shownDays">
+  <button type="button" [attr.aria-pressed]="part() === null" (click)="part.set(null)">
+    {{ text.roster.wholeMonth }}
+  </button>
+  @for (stretch of parts(); track $index) {
+    <button type="button" [attr.aria-pressed]="part() === $index" (click)="part.set($index)">
+      <bdi>{{ stretch.from }}–{{ stretch.to }}</bdi>
+    </button>
+  }
+</div>
+<div class="scroll">
+  <table [attr.role]="editable() ? 'grid' : null">
+    <caption class="visually-hidden">
+      {{
+        text.roster.title
+      }}
+      {{
+        language.month(month())
+      }}
+    </caption>
+    <thead>
+      <tr>
+        <th scope="col" class="name">{{ text.roster.employee }}</th>
+        @for (day of days(); track day.date) {
+          <th
+            scope="col"
+            class="day"
+            [class.opens-part]="day.opensPart"
+            [attr.data-in]="day.part"
+            [class.weekend]="day.weekend"
+            [class.week-start]="day.weekday === 0 && !$first"
+            [class.ramadan]="day.ramadan"
+            [attr.data-date]="day.date"
+          >
+            <span class="visually-hidden">{{ language.day(day.date) }}</span>
+            <span aria-hidden="true" class="weekday">{{ text.weekdayLetter[day.weekday] }}</span>
+            <span aria-hidden="true" class="number">{{ day.number }}</span>
+          </th>
+        }
+        <th scope="col" class="total" [title]="text.roster.nightsHint">{{ text.roster.nights }}</th>
+        <th scope="col" class="total" [title]="text.roster.weekendsHint">
+          {{ text.roster.weekends }}
         </th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (row of rows(); track row.employee.id; let rowIndex = $index) {
+        <tr>
+          <th scope="row" class="name">{{ language.nameOf(row.employee) }}</th>
+          @for (cell of row.cells; track cell.day.date; let column = $index) {
+            <td
+              [class]="cell.kind ?? ''"
+              [attr.data-in]="cell.day.part"
+              [class.weekend]="cell.day.weekend"
+              [class.week-start]="cell.day.weekday === 0 && !$first"
+              [class.leave]="cell.leave && !cell.kind"
+              [class.breach]="cell.breach"
+              [class.fresh]="cell.fresh"
+            >
+              @if (editable()) {
+                <button
+                  type="button"
+                  [tabindex]="active().row === rowIndex && active().column === column ? 0 : -1"
+                  [attr.data-cell]="rowIndex + '-' + column"
+                  [attr.aria-label]="describe(row.employee, cell)"
+                  [title]="cell.breach || cell.leave ? describe(row.employee, cell) : ''"
+                  (click)="pick(row.employee.id, cell.day.date, rowIndex, column)"
+                >
+                  <span class="letter">{{ cell.kind ? text.shiftLetter[cell.kind] : '' }}</span>
+                </button>
+              } @else {
+                <span class="letter">{{ cell.kind ? text.shiftLetter[cell.kind] : '' }}</span>
+              }
+            </td>
+          }
+          <td class="total">{{ row.tally.nights }}</td>
+          <td class="total">{{ row.tally.weekends }}</td>
+        </tr>
       }
-      <th scope="col" class="total" [title]="text.roster.nightsHint">{{ text.roster.nights }}</th>
-      <th scope="col" class="total" [title]="text.roster.weekendsHint">
-        {{ text.roster.weekends }}
-      </th>
-    </tr>
-  </thead>
-  <tbody>
-    @for (row of rows(); track row.employee.id; let rowIndex = $index) {
-      <tr>
-        <th scope="row" class="name">{{ language.nameOf(row.employee) }}</th>
-        @for (cell of row.cells; track cell.day.date; let column = $index) {
-          <td
-            [class]="cell.kind ?? ''"
-            [class.weekend]="cell.day.weekend"
-            [class.week-start]="cell.day.weekday === 0 && !$first"
-            [class.leave]="cell.leave && !cell.kind"
-            [class.breach]="cell.breach"
-            [class.fresh]="cell.fresh"
-          >
-            @if (editable()) {
-              <button
-                type="button"
-                [tabindex]="active().row === rowIndex && active().column === column ? 0 : -1"
-                [attr.data-cell]="rowIndex + '-' + column"
-                [attr.aria-label]="describe(row.employee, cell)"
-                [title]="cell.breach || cell.leave ? describe(row.employee, cell) : ''"
-                (click)="pick(row.employee.id, cell.day.date, rowIndex, column)"
-              >
-                {{ cell.kind ? text.shiftLetter[cell.kind] : '' }}
-              </button>
-            } @else {
-              {{ cell.kind ? text.shiftLetter[cell.kind] : '' }}
-            }
-          </td>
-        }
-        <td class="total">{{ row.tally.nights }}</td>
-        <td class="total">{{ row.tally.weekends }}</td>
-      </tr>
-    }
-  </tbody>
-  <tfoot>
-    @for (row of staffing(); track row.type.id) {
-      <tr>
-        <th scope="row" class="name">
-          <span class="swatch" [class]="row.type.kind"></span>
-          {{ text.roster.staffed(text.shift[row.type.kind]) }}
-        </th>
-        @for (cell of row.days; track cell.day.date) {
-          <td
-            [class.weekend]="cell.day.weekend"
-            [class.week-start]="cell.day.weekday === 0 && !$first"
-            [class.short]="cell.short"
-          >
-            {{ cell.count }}
-          </td>
-        }
-        <td class="total" colspan="2"></td>
-      </tr>
-    }
-  </tfoot>
-</table>
+    </tbody>
+    <tfoot>
+      @for (row of staffing(); track row.type.id) {
+        <tr>
+          <th scope="row" class="name">
+            <span class="swatch" [class]="row.type.kind"></span>
+            {{ text.roster.staffed(text.shift[row.type.kind]) }}
+          </th>
+          @for (cell of row.days; track cell.day.date) {
+            <td
+              class="count"
+              [attr.data-in]="cell.day.part"
+              [class.weekend]="cell.day.weekend"
+              [class.week-start]="cell.day.weekday === 0 && !$first"
+              [class.short]="cell.short"
+            >
+              <span class="letter">{{ cell.count }}</span>
+            </td>
+          }
+          <td class="total" colspan="2"></td>
+        </tr>
+      }
+    </tfoot>
+  </table>
+</div>

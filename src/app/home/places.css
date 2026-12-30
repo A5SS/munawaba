@@ -1,10 +1,25 @@
 :host {
+  display: block;
+  background: #0b1120;
+  color: var(--paper);
+}
+
+.stage {
   position: relative;
   display: grid;
   overflow: hidden;
   min-height: min(100svh, 900px);
-  background: #0b1120;
-  color: var(--paper);
+}
+
+:host.pinned {
+  height: 340vh;
+}
+
+:host.pinned .stage {
+  position: sticky;
+  height: calc(100lvh - var(--header-height));
+  min-height: 0;
+  inset-block-start: var(--header-height);
 }
 
 app-photo {
@@ -18,7 +33,7 @@ app-photo.shown {
   opacity: 1;
 }
 
-:host::after {
+.stage::after {
   position: absolute;
   inset: 0;
   background: rgb(8 14 30 / 46%);
@@ -77,15 +92,22 @@ p[hidden] {
 
 @media (max-width: 760px) {
   .page {
-    padding-block: var(--space-7);
+    align-content: center;
+    padding-block: var(--space-6) 9rem;
+  }
+
+  button {
+    font-size: clamp(2.75rem, 14.5vw, 4.5rem);
   }
 
   li {
-    grid-template-columns: 1fr;
+    display: block;
   }
 
   p {
-    padding-block: var(--space-1) var(--space-4);
-    font-size: var(--text-m);
+    position: absolute;
+    min-height: 3.6em;
+    inset-block-end: 4.5rem;
+    inset-inline: var(--gutter);
   }
 }

@@ -10,7 +10,7 @@
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: var(--space-3) var(--space-5);
+  gap: var(--space-3) var(--space-2);
   padding: var(--space-3) var(--gutter);
   border-block-end: 1px solid var(--line);
   background: var(--paper);
@@ -27,6 +27,11 @@
 
 .actions {
   flex-wrap: wrap;
+  margin-inline-start: auto;
+}
+
+.label {
+  display: none;
 }
 
 h1 {
@@ -150,14 +155,92 @@ h1 {
   }
 }
 
-@media (max-width: 600px) {
-  .month {
-    flex-wrap: wrap;
-    width: 100%;
+@media screen and (max-width: 600px) {
+  .toolbar {
+    display: contents;
   }
 
-  .toolbar {
-    padding-block: var(--space-2);
+  .month,
+  .actions,
+  .tools {
+    padding-inline: var(--gutter);
+    background: var(--paper);
+  }
+
+  .month {
+    display: grid;
+    grid-template-columns: 44px minmax(0, 1fr) auto auto minmax(0, 1fr) 44px;
+    gap: 0 var(--space-1);
+    padding-block-start: var(--space-2);
+    text-align: center;
+  }
+
+  h1 {
+    grid-column: 2 / 6;
+    line-height: 1.3;
+  }
+
+  .month .button {
+    grid-row: 1 / 3;
+  }
+
+  .month .button:first-child {
+    grid-column: 1;
+  }
+
+  h1 + .button {
+    grid-column: 6;
+  }
+
+  .state,
+  .demo {
+    grid-row: 2;
+    padding: 0;
+    border: 0;
+    font-size: var(--text-xs);
+    white-space: nowrap;
+  }
+
+  .state {
+    grid-column: 3;
+  }
+
+  .demo {
+    grid-column: 4;
+  }
+
+  .actions,
+  .tools {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    margin: 0;
+    padding-block: var(--space-2) var(--space-3);
+  }
+
+  .actions > :only-child,
+  .actions .primary:first-child:nth-last-child(3) {
+    grid-column: 1 / -1;
+  }
+
+  .workspace {
+    flex: none;
+    order: 1;
+  }
+
+  .tools {
+    order: 2;
+    padding-block: var(--space-4) max(var(--space-5), env(safe-area-inset-bottom));
+    background: none;
+  }
+
+  .tools .button {
+    width: auto;
+    padding-inline: var(--space-3);
+    border-color: var(--line-strong);
+  }
+
+  .label {
+    display: inline;
   }
 
   .hint {
@@ -165,11 +248,18 @@ h1 {
   }
 
   .sheet {
-    padding-inline: 0;
+    padding: var(--space-2) 0 0;
   }
 
   app-roster-status {
-    margin-inline: var(--gutter);
+    margin: 0 var(--gutter) var(--space-2);
+  }
+}
+
+@media screen and (max-width: 380px) {
+  .state,
+  .demo {
+    font-size: 0.6875rem;
   }
 }
 

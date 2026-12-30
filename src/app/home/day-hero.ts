@@ -2,10 +2,12 @@ import { afterNextRender, Component, computed, DestroyRef, inject, signal } from
 import { RouterLink } from '@angular/router';
 
 import { Language } from '../i18n/language';
+import { prefersStillness } from '../roster/replay';
 import { Photo } from './photo';
 import { DATES, EMPLOYEES, SHIFT_TYPES, shiftOn } from './sample';
 
 const SHOWN_DATE = DATES[5];
+const TOUR_STEP_MS = 3200;
 
 @Component({
   selector: 'app-day-hero',
@@ -30,7 +32,7 @@ const SHOWN_DATE = DATES[5];
         <button
           type="button"
           [attr.aria-pressed]="shown() === shift.kind"
-          (click)="chosen.set(shift.kind)"
+          (click)="choose(shift.kind)"
           (pointerenter)="preview($event, shift.kind)"
           (pointerleave)="preview($event, null)"
         >
@@ -54,8 +56,10 @@ export class DayHero {
 
   protected readonly clock = signal('');
   protected readonly chosen = signal<string | null>(null);
+  private readonly toured = signal<string | null>(null);
+  private tour = 0;
   protected readonly current = computed(() => this.shiftAt(this.clock()));
-  protected readonly shown = computed(() => this.chosen() ?? this.current());
+  protected readonly shown = computed(() => this.chosen() ?? this.toured() ?? this.current());
   protected readonly shifts = computed(() =>
     SHIFT_TYPES.map((type) => ({
       kind: type.kind,
@@ -76,14 +80,42 @@ export class DayHero {
       const tick = () => this.clock.set(new Date().toTimeString().slice(0, 5));
       const timer = setInterval(tick, 15_000);
       tick();
-      destroyRef.onDestroy(() => clearInterval(timer));
+      this.showWholeDay();
+      destroyRef.onDestroy(() => {
+        clearInterval(timer);
+        clearInterval(this.tour);
+      });
     });
+  }
+
+  protected choose(kind: string): void {
+    clearInterval(this.tour);
+    this.chosen.set(kind);
   }
 
   protected preview(event: PointerEvent, kind: string | null): void {
     if (event.pointerType === 'mouse') {
       this.chosen.set(kind);
     }
+  }
+
+  private showWholeDay(): void {
+    if (prefersStillness() || !matchMedia('(max-width: 760px)').matches) {
+      return;
+    }
+
+    const kinds = SHIFT_TYPES.map((type) => type.kind);
+    const start = kinds.findIndex((kind) => kind === this.current());
+    let step = 0;
+
+    this.tour = window.setInterval(() => {
+      step++;
+      this.toured.set(kinds[(start + step) % kinds.length]);
+
+      if (step === kinds.length) {
+        clearInterval(this.tour);
+      }
+    }, TOUR_STEP_MS);
   }
 
   private shiftAt(time: string): string | null {

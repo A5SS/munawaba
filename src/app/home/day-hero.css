@@ -4,6 +4,7 @@
   flex-direction: column;
   min-height: max(100svh, 700px);
   margin-block-start: calc(-1 * var(--header-height));
+  overflow: hidden;
   background: #101a3a;
   color: var(--paper);
 }
@@ -130,21 +131,46 @@ em {
 }
 
 @media (max-width: 760px) {
-  app-photo {
-    --focus: 50% 100%;
+  :host {
+    --shift: 0.5;
   }
 
-  :host[data-shift='morning'] app-photo {
-    --focus: 96% 100%;
+  :host[data-shift='morning'] {
+    --shift: 0.02;
   }
 
-  :host[data-shift='night'] app-photo {
-    --focus: 4% 100%;
+  :host[data-shift='night'] {
+    --shift: 0.98;
+  }
+
+  app-photo,
+  :host-context([dir='ltr']) app-photo {
+    width: auto;
+    height: 100%;
+    aspect-ratio: 16 / 9;
+    inset: 0 0 auto auto;
+    transform: translateX(calc((100% - 100vw) * var(--shift)));
+    transition: transform 1400ms cubic-bezier(0.45, 0, 0.2, 1);
+  }
+
+  :host-context([dir='ltr']) app-photo {
+    inset: 0 auto auto 0;
+    transform: translateX(calc((100vw - 100%) * var(--shift))) scaleX(-1);
+  }
+
+  h1 {
+    font-size: clamp(1.875rem, 9vw, 3.5rem);
+  }
+
+  .doors {
+    gap: var(--space-2);
   }
 
   .doors .button {
-    flex: 1;
-    padding-inline: var(--space-3);
+    flex: 1 1 0;
+    min-width: 0;
+    padding-inline: var(--space-2);
+    font-size: clamp(0.8125rem, 4vw, 1rem);
   }
 
   .shifts {

@@ -1,6 +1,7 @@
 import {
   Component,
   computed,
+  ElementRef,
   effect,
   inject,
   input,
@@ -13,6 +14,8 @@ import { daysBetween, monthDays, today } from '../core/calendar';
 import { Assignment, RequestKind, ShiftRequest } from '../core/models';
 import { SupervisorApi } from '../core/supervisor-api';
 import { Language } from '../i18n/language';
+import { prefersStillness } from '../roster/replay';
+import { MonthGlance } from './month-glance';
 import { RequestForm } from './request-form';
 import { ScheduleStore } from './schedule-store';
 
@@ -23,7 +26,7 @@ export interface OpenForm {
 
 @Component({
   selector: 'app-my-schedule',
-  imports: [RequestForm],
+  imports: [MonthGlance, RequestForm],
   providers: [ScheduleStore],
   templateUrl: './my-schedule.html',
   styleUrl: './my-schedule.css',
@@ -31,6 +34,7 @@ export interface OpenForm {
 export class MySchedule {
   protected readonly language = inject(Language);
   protected readonly store = inject(ScheduleStore);
+  private readonly host = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
   private readonly supervisor = inject(SupervisorApi);
 
   readonly employeeId = input.required<number>();
@@ -80,6 +84,12 @@ export class MySchedule {
         void this.store.open(employeeId, month);
       });
     });
+  }
+
+  protected show(date: string): void {
+    this.host
+      .querySelector(`li[data-date="${date}"]`)
+      ?.scrollIntoView({ block: 'center', behavior: prefersStillness() ? 'auto' : 'smooth' });
   }
 
   protected typeOf(shift: Assignment) {
