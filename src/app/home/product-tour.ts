@@ -7,7 +7,7 @@ const SCREENS = ['build', 'edit', 'requests', 'rules'];
 @Component({
   selector: 'app-product-tour',
   template: `
-    <div role="tablist" [attr.aria-label]="language.text().nav.tour" (keydown)="move($event)">
+    <div role="tablist" [attr.aria-label]="language.text().nav.tour">
       @for (stop of stops(); track $index) {
         <button
           #tab
@@ -18,6 +18,7 @@ const SCREENS = ['build', 'edit', 'requests', 'rules'];
           aria-controls="tour-panel"
           [tabindex]="current() === $index ? 0 : -1"
           (click)="current.set($index)"
+          (keydown)="move($event)"
         >
           {{ stop.name }}
         </button>

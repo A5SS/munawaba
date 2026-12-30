@@ -3,13 +3,14 @@ import { RouterLink } from '@angular/router';
 
 import { Language } from '../i18n/language';
 import { ProductTour } from './product-tour';
+import { QuestionList } from './question-list';
 import { RosterReplay } from './roster-replay';
 import { RulesTable } from './rules-table';
 import { TOOLS } from './tools';
 
 @Component({
   selector: 'app-home-page',
-  imports: [ProductTour, RosterReplay, RouterLink, RulesTable],
+  imports: [ProductTour, QuestionList, RosterReplay, RouterLink, RulesTable],
   templateUrl: './home-page.html',
   styleUrl: './home-page.css',
 })

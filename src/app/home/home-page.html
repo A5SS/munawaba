@@ -83,14 +83,7 @@
 
 <section id="questions" class="page block split">
   <h2>{{ home.questionsTitle }}</h2>
-  <div class="questions">
-    @for (question of home.questions; track $index) {
-      <details name="questions" [open]="$first">
-        <summary>{{ question[0] }}</summary>
-        <p>{{ question[1] }}</p>
-      </details>
-    }
-  </div>
+  <app-question-list />
 </section>
 
 <section class="page built">
