@@ -224,7 +224,7 @@ tfoot .short {
   }
 
   :host-context([dir='ltr']) .total {
-    width: 39px;
+    width: 44px;
   }
 
   :host:not([data-part='month']) {
