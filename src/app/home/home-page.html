@@ -1,127 +1,126 @@
-@let text = language.text();
-@let home = text.home;
-<section class="intro page">
-  <h1>{{ home.title }}</h1>
-  <div>
-    <p class="lead">{{ home.lead }}</p>
-    <p class="doors">
-      <a class="button primary" routerLink="/roster">{{ home.trySupervisor }}</a>
-      <a class="button" routerLink="/my-schedule">{{ home.tryEmployee }}</a>
-    </p>
-    <p class="note">{{ home.noSignUp }}</p>
+@let home = language.text().home;
+<section class="hero">
+  <div class="page">
+    <h1>{{ home.title }}</h1>
+    <div>
+      <p class="lead">{{ home.lead }}</p>
+      <p class="doors">
+        <a class="button light" routerLink="/roster">{{ home.trySupervisor }}</a>
+        <a class="button outline" routerLink="/my-schedule">{{ home.tryEmployee }}</a>
+      </p>
+      <p class="hint">{{ home.noSignUp }}</p>
+    </div>
+  </div>
+</section>
+<div class="page">
+  <app-roster-replay />
+</div>
+
+<section id="tour" class="page block">
+  <header>
+    <h2>{{ home.tourTitle }}</h2>
+    <p>{{ home.tourLead }}</p>
+  </header>
+  <app-product-tour />
+</section>
+
+<section id="steps" class="shaded">
+  <div class="page block">
+    <h2>{{ home.stepsTitle }}</h2>
+    <ol>
+      @for (step of home.steps; track $index) {
+        <li>
+          <span aria-hidden="true">{{ $index + 1 }}</span>
+          <h3>{{ step[0] }}</h3>
+          <p>{{ step[1] }}</p>
+        </li>
+      }
+    </ol>
   </div>
 </section>
 
-<section class="replay">
-  <app-roster-replay class="page" />
-</section>
-
-<section class="withdraw page">
-  <header>
-    <h2>{{ home.withdrawTitle }}</h2>
-    <p>{{ home.withdrawLead }}</p>
-  </header>
-  <picture>
-    <source
-      media="(max-width: 700px)"
-      [srcset]="screens() + '/request.webp'"
-      width="780"
-      height="950"
-    />
+<section id="employee" class="page block employee">
+  <div>
+    <h2>{{ home.employeeTitle }}</h2>
+    <p>{{ home.employeeLead }}</p>
+    <dl>
+      @for (item of home.employeeCan; track $index) {
+        <div>
+          <dt>{{ item[0] }}</dt>
+          <dd>{{ item[1] }}</dd>
+        </div>
+      }
+    </dl>
+    <a class="button" routerLink="/my-schedule">{{ home.tryEmployee }}</a>
+  </div>
+  <div class="phones">
     <img
-      [src]="screens() + '/withdraw.webp'"
-      [alt]="home.withdrawImage"
-      width="2880"
-      height="1560"
+      [src]="screens() + '/schedule.webp'"
+      [alt]="home.scheduleImage"
+      width="780"
+      height="1520"
       loading="lazy"
     />
-  </picture>
-  <ol>
-    @for (step of home.withdrawSteps; track $index) {
-      <li>
-        <h3>{{ step[0] }}</h3>
-        <p>{{ step[1] }}</p>
-      </li>
-    }
-  </ol>
+    <img
+      [src]="screens() + '/form.webp'"
+      [alt]="home.formImage"
+      width="780"
+      height="1520"
+      loading="lazy"
+    />
+  </div>
 </section>
 
-<section class="rules">
-  <div class="page">
+<section id="rules" class="shaded">
+  <div class="page block">
     <header>
       <h2>{{ home.rulesTitle }}</h2>
       <p>{{ home.rulesLead }}</p>
     </header>
-    <table>
-      <thead>
-        <tr>
-          @for (title of home.rulesHead; track title) {
-            <th scope="col">{{ title }}</th>
-          }
-        </tr>
-      </thead>
-      <tbody>
-        @for (rule of home.lawRules; track rule[0]) {
-          <tr>
-            <th scope="row">{{ rule[0] }}</th>
-            <td>{{ rule[1] }}</td>
-            <td class="article">{{ home.article(rule[2]) }}</td>
-          </tr>
+    <app-rules-table />
+  </div>
+</section>
+
+<section id="questions" class="page block split">
+  <h2>{{ home.questionsTitle }}</h2>
+  <div class="questions">
+    @for (question of home.questions; track $index) {
+      <details name="questions" [open]="$first">
+        <summary>{{ question[0] }}</summary>
+        <p>{{ question[1] }}</p>
+      </details>
+    }
+  </div>
+</section>
+
+<section class="page built">
+  <div class="split">
+    <h2>{{ home.builtTitle }}</h2>
+    <div>
+      <p>{{ home.builtLead }}</p>
+      <ul>
+        @for (tool of tools; track tool.name) {
+          <li>
+            <svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true">
+              <path [attr.d]="tool.icon" />
+            </svg>
+            <bdi>{{ tool.name }}</bdi>
+          </li>
         }
-        @for (rule of home.settingRules; track rule[0]) {
-          <tr>
-            <th scope="row">{{ rule[0] }}</th>
-            <td>{{ rule[1] }}</td>
-            <td class="note">{{ home.setting }}</td>
-          </tr>
-        }
-      </tbody>
-    </table>
-    <p class="note">
-      {{ home.lawNote }}
-      <a [href]="lawUrl" target="_blank" rel="noopener">{{ home.lawLink }}</a>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="closing">
+  <div class="page">
+    <div>
+      <h2>{{ home.closingTitle }}</h2>
+      <p>{{ home.closingLead }}</p>
+    </div>
+    <p class="doors">
+      <a class="button light" routerLink="/roster">{{ home.trySupervisor }}</a>
+      <a class="button outline" routerLink="/my-schedule">{{ home.tryEmployee }}</a>
     </p>
   </div>
-</section>
-
-<section class="employee page">
-  <div>
-    <h2>{{ home.employeeTitle }}</h2>
-    <p>{{ home.employeeLead }}</p>
-    <a class="button" routerLink="/my-schedule">{{ home.tryEmployee }}</a>
-  </div>
-  <img
-    [src]="screens() + '/schedule.webp'"
-    [alt]="home.employeeImage"
-    width="780"
-    height="1240"
-    loading="lazy"
-  />
-</section>
-
-<section class="built page">
-  <h2>{{ home.builtTitle }}</h2>
-  <dl>
-    @for (part of home.builtParts; track part[0]) {
-      <div>
-        <dt>{{ part[0] }}</dt>
-        <dd>{{ part[1] }}</dd>
-      </div>
-    }
-    <div>
-      <dt>{{ home.toolsTitle }}</dt>
-      <dd>
-        <ul>
-          @for (tool of tools; track tool.name) {
-            <li>
-              <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
-                <path [attr.d]="tool.icon" />
-              </svg>
-              <bdi>{{ tool.name }}</bdi>
-            </li>
-          }
-        </ul>
-      </dd>
-    </div>
-  </dl>
 </section>

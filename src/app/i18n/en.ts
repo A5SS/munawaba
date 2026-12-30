@@ -1,10 +1,23 @@
 import type { Dictionary } from './ar';
+import { homeEn } from './home-en';
 import { hours } from './hours';
 
 export const en: Dictionary = {
   brand: 'Munawaba',
   comma: ', ',
-  nav: { label: 'Main', home: 'Home', roster: 'Supervisor', schedule: 'Employee' },
+  nav: {
+    label: 'Main',
+    menu: 'Menu',
+    home: 'Home',
+    roster: 'Supervisor',
+    schedule: 'Employee',
+    tour: 'Product',
+    steps: 'How it works',
+    employee: 'For employees',
+    rules: 'Rules',
+    questions: 'Questions',
+    start: 'Try it',
+  },
   otherLanguage: 'العربية',
   skip: 'Skip to content',
   demo: 'Demo team and names',
@@ -23,69 +36,7 @@ export const en: Dictionary = {
   weekday: ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'],
   weekdayLetter: ['Su', 'Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa'],
 
-  home: {
-    title: 'A month of shifts, shared fairly, with a reason for every change',
-    lead: 'Munawaba builds the monthly team roster around working hours and rest rules, shares nights and weekends evenly, and suggests a replacement when someone withdraws.',
-    trySupervisor: 'Enter as supervisor',
-    tryEmployee: 'Enter as employee',
-    noSignUp: 'You get a ready team. No sign-up.',
-    replay: 'Play again',
-    replayNote: 'A replay of the actual algorithm steps for a demo team of 14.',
-    withdrawTitle: 'When someone withdraws',
-    withdrawLead:
-      'The supervisor receives the request together with the possible replacements. The rest of the roster stays as it is, and both sides see the change once it is approved.',
-    withdrawSteps: [
-      ['The employee withdraws by phone', 'They pick the shift and can add a reason.'],
-      [
-        'The supervisor sees who can cover',
-        'No candidate breaks a rule, and each comes with a reason.',
-      ],
-      ['One approval is enough', 'The shift moves to the replacement and both schedules update.'],
-    ],
-    withdrawImage:
-      'Supervisor screen with a withdrawal and suggested replacements, next to the employee schedule',
-    rulesTitle: 'The rules and where each one comes from',
-    rulesLead:
-      'Legal limits come from the Labour Law text published by the Bureau of Experts at the Council of Ministers, and every warning names its article. Everything else is a team setting.',
-    rulesHead: ['Rule', 'Limit', 'Source'],
-    lawRules: [
-      ['Actual working hours', '8 hours a day or 48 a week', 98],
-      ['Ramadan working hours for Muslims', '6 hours a day or 36 a week', 98],
-      ['Continuous work', '5 hours, then a break of at least 30 minutes', 101],
-      ['Time at the workplace', '12 hours a day', 101],
-      ['Weekly rest', 'At least 24 consecutive hours', 104],
-    ],
-    settingRules: [
-      ['Rest between two shifts', '11 hours, adjustable'],
-      ['Working days in a row', '5 days, adjustable'],
-      ['Nights per employee per month', '6 nights, adjustable'],
-    ],
-    article: (number) => `Article ${number}`,
-    setting: 'Team setting',
-    lawNote:
-      'Text read on 30 December 2026. This tool helps with planning and is not legal advice.',
-    lawLink: 'Law text at the Bureau of Experts (Arabic)',
-    employeeTitle: 'The employee schedule on a phone',
-    employeeLead:
-      'The next shift comes first, then the rest of the month. Leave, withdrawals and swaps are requested from the same place, along with the supervisor’s answer.',
-    employeeImage: 'Employee schedule on a phone with the next shift and the rest of the month',
-    builtTitle: 'How it is built',
-    builtParts: [
-      [
-        'Building the roster',
-        'An algorithm written in PHP starts with the hardest cells, repairs dead ends by moving one shift, then exchanges shifts for as long as the balance improves. The same seed always gives the same roster.',
-      ],
-      [
-        'Written requests',
-        'The supervisor writes a rule in plain words and a language model turns it into a draft to review. The model never builds or edits the roster.',
-      ],
-      [
-        'Privacy',
-        'Every visitor gets an isolated workspace that is deleted two days after it was last used.',
-      ],
-    ],
-    toolsTitle: 'Technologies',
-  },
+  home: homeEn,
 
   roster: {
     title: 'Shift roster',
@@ -335,6 +286,9 @@ export const en: Dictionary = {
   },
 
   footer: {
+    site: 'Site',
+    trial: 'Demo',
+    developer: 'Developer',
     about: 'A personal project for shift rosters. All data is for demonstration.',
     rights: 'All rights reserved',
     author: 'Abdullah Al-Omrani',

@@ -68,7 +68,10 @@ export class RequestForm {
       .schedule()
       ?.shift_types.find((type) => type.id === shift.shift_type_id)?.kind;
 
-    return `${this.language.day(shift.date)}، ${kind ? this.language.text().shift[kind] : ''}`;
+    return this.language.list(
+      this.language.day(shift.date),
+      kind ? this.language.text().shift[kind] : '',
+    );
   }
 
   protected async submit(event: Event, form: HTMLFormElement): Promise<void> {
