@@ -3,6 +3,7 @@
   --cell-height: 32px;
   --name-width: 148px;
 
+  position: relative;
   display: block;
   overflow-x: auto;
   overscroll-behavior-x: contain;

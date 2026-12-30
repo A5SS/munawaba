@@ -95,9 +95,11 @@ export class MySchedule {
       return '';
     }
 
+    const { times } = this.language.text();
+
     return ramadan
-      ? `${type.ramadan_starts_at} – ${type.ramadan_ends_at}`
-      : `${type.starts_at} – ${type.ends_at}`;
+      ? times(type.ramadan_starts_at, type.ramadan_ends_at)
+      : times(type.starts_at, type.ends_at);
   }
 
   protected pendingOn(date: string): boolean {

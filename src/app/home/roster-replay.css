@@ -1,0 +1,30 @@
+:host {
+  display: block;
+}
+
+.bar {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-4);
+  padding-block-end: var(--space-3);
+  font-size: var(--text-s);
+}
+
+.bar p {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--space-4);
+}
+
+.bar span {
+  color: var(--muted);
+}
+
+.link-button {
+  flex: none;
+}
+
+.link-button:disabled {
+  visibility: hidden;
+}

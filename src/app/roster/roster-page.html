@@ -155,7 +155,7 @@
     }
 
     <section class="sheet" [attr.aria-label]="text.roster.title">
-      <h2 class="print-title">{{ text.brand }}، {{ language.month(store.month()) }}</h2>
+      <h2 class="print-title">{{ language.list(text.brand, language.month(store.month())) }}</h2>
       <app-roster-status />
       <app-roster-grid
         [editable]="true"

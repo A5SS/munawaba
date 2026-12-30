@@ -33,7 +33,7 @@
             <strong>{{ nameOf(request.employee_id) }}</strong>
             <span [class]="request.status">{{ text.status[request.status] }}</span>
           </p>
-          <p>{{ text.kind[request.kind] }}، {{ summary(request) }}</p>
+          <p>{{ language.list(text.kind[request.kind], summary(request)) }}</p>
         </li>
       }
     </ul>

@@ -45,6 +45,12 @@ export class ScheduleStore {
         untracked(() => void this.refresh());
       }
     });
+
+    effect(() => {
+      if (this.pulse.connected() && untracked(this.problem)?.code === 'offline') {
+        untracked(() => void this.refresh());
+      }
+    });
   }
 
   open(employeeId: number, month: string): Promise<void> {

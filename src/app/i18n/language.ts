@@ -64,6 +64,10 @@ export class Language {
     return from === to ? this.day(from) : `${this.shortDay(from)} – ${this.shortDay(to)}`;
   }
 
+  list(...parts: string[]): string {
+    return parts.filter(Boolean).join(this.text().comma);
+  }
+
   breach(breach: Breach): string {
     return this.text().breach[breach.code]?.(breach.details) ?? breach.code;
   }

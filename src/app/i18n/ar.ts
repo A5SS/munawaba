@@ -2,6 +2,7 @@ import { hours } from './hours';
 
 export const ar = {
   brand: 'مناوبة',
+  comma: '، ',
   nav: { label: 'التنقل الرئيسي', home: 'الرئيسية', roster: 'المشرف', schedule: 'الموظف' },
   otherLanguage: 'English',
   skip: 'انتقل إلى المحتوى',
@@ -12,7 +13,7 @@ export const ar = {
   remove: 'حذف',
   loading: 'يُحمّل الجدول',
   retry: 'حاول مرة أخرى',
-  hour: 'ساعة',
+  times: (from: string, to: string) => `من ${from} إلى ${to}`,
 
   shift: { morning: 'صباح', evening: 'مساء', night: 'ليل' },
   shiftLetter: { morning: 'ص', evening: 'م', night: 'ل' },
@@ -143,13 +144,13 @@ export const ar = {
     already_working: () => 'لديه مناوبة في اليوم نفسه',
     daily_hours: (d) => `ساعات العمل ${hours(d['worked'])} والحد 8 في اليوم`,
     ramadan_daily_hours: (d) => `ساعات العمل ${hours(d['worked'])} والحد في رمضان 6 في اليوم`,
-    presence: (d) => `البقاء في مكان العمل ${hours(d['presence'])} ساعة والحد 12`,
+    presence: (d) => `ساعات البقاء في مكان العمل ${hours(d['presence'])} والحد 12`,
     missing_break: (d) => `الراحة خلال المناوبة أقل من ${d['required']} دقيقة`,
     weekly_hours: (d) => `ساعات الأسبوع ${hours(d['worked'])} والحد ${hours(d['limit'])}`,
     ramadan_weekly_hours: (d) =>
       `ساعات الأسبوع ${hours(d['worked'])} والحد في رمضان ${hours(d['limit'])}`,
     weekly_rest: () => 'لا تبقى له راحة أسبوعية من 24 ساعة متتالية',
-    short_rest: (d) => `الراحة بين المناوبتين ${hours(d['rest'])} ساعة والحد ${hours(d['limit'])}`,
+    short_rest: (d) => `ساعات الراحة بين المناوبتين ${hours(d['rest'])} والحد ${hours(d['limit'])}`,
     consecutive_days: (d) => `أيام العمل المتتالية ${d['days']} والحد ${d['limit']}`,
     monthly_nights: (d) => `ليالي الشهر ${d['nights']} والحد ${d['limit']}`,
     avoids_shift: () => 'توجد قاعدة تعفيه من هذه المناوبة',
@@ -260,7 +261,7 @@ export const ar = {
     fewest_nights: (d) => `الأقل ليالي بين المتاحين: ${d['count']}`,
     fewest_weekends: (d) => `الأقل في نهايات الأسبوع: ${d['count']}`,
     fewest_shifts: (d) => `الأقل مناوبات هذا الشهر: ${d['count']}`,
-    rested: (d) => `راحة ${hours(d['minutes'])} ساعة قبلها`,
+    rested: (d) => `ساعات الراحة قبلها: ${hours(d['minutes'])}`,
     well_rested: () => 'لم يعمل في اليومين السابقين',
     needs_two_moves: () => 'يحتاج نقل مناوبة ثانية في اليوم نفسه',
   } as Record<string, (details: Record<string, number>) => string>,
@@ -294,7 +295,7 @@ export const ar = {
     sent: 'وصل طلبك إلى المشرف.',
     changed: 'تغيّر جدولك.',
     totals: (shifts: number, nights: number) => `مناوبات الشهر: ${shifts}، منها ليلية: ${nights}`,
-    waiting: 'بانتظار رد المشرف',
+    waiting: 'بانتظار الرد',
   },
 
   problem: {

@@ -16,6 +16,7 @@ const NO_TALLY: Tally = { shifts: 0, nights: 0, weekends: 0 };
   selector: 'app-roster-grid',
   templateUrl: './roster-grid.html',
   styleUrl: './roster-grid.css',
+  host: { '(keydown)': 'move($event)' },
 })
 export class RosterGrid {
   protected readonly language = inject(Language);
@@ -104,9 +105,12 @@ export class RosterGrid {
     const state = cell.kind ? text.shift[cell.kind] : cell.leave ? text.leave : text.off;
     const warnings = this.warnings(cell.breach);
 
-    return [this.language.nameOf(employee), this.language.day(cell.day.date), state, warnings]
-      .filter(Boolean)
-      .join('، ');
+    return this.language.list(
+      this.language.nameOf(employee),
+      this.language.day(cell.day.date),
+      state,
+      warnings,
+    );
   }
 
   protected pick(employeeId: number, date: string, row: number, column: number): void {
@@ -142,7 +146,9 @@ export class RosterGrid {
   }
 
   private warnings(cell: CellBreaches | undefined): string {
-    return cell?.breaches.map((breach) => this.language.breach(breach)).join('، ') ?? '';
+    return this.language.list(
+      ...(cell?.breaches ?? []).map((breach) => this.language.breach(breach)),
+    );
   }
 
   private isRamadan(day: MonthDay): boolean {

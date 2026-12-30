@@ -1,5 +1,5 @@
 @let text = language.text();
-<table [attr.role]="editable() ? 'grid' : null" (keydown)="move($event)">
+<table [attr.role]="editable() ? 'grid' : null">
   <caption class="visually-hidden">
     {{
       text.roster.title

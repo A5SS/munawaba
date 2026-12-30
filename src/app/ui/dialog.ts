@@ -15,12 +15,7 @@ import { Language } from '../i18n/language';
   selector: 'app-dialog',
   imports: [LucideX],
   template: `
-    <dialog
-      #dialog
-      [attr.aria-label]="heading()"
-      (close)="closed.emit()"
-      (click)="closeOutside($event)"
-    >
+    <dialog #dialog closedby="any" [attr.aria-label]="heading()" (close)="closed.emit()">
       <div class="body">
         <header>
           <h2>{{ heading() }}</h2>
@@ -52,11 +47,5 @@ export class Dialog {
 
   close(): void {
     this.dialog().nativeElement.close();
-  }
-
-  protected closeOutside(event: MouseEvent): void {
-    if (event.target === this.dialog().nativeElement) {
-      this.close();
-    }
   }
 }

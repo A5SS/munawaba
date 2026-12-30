@@ -47,7 +47,7 @@
       <h3>{{ language.day(shift.date) }}</h3>
       <p class="hours">
         <span>{{ text.shift[typeOf(shift)!.kind] }}</span>
-        <bdi dir="ltr">{{ hoursOf(shift) }}</bdi>
+        <bdi>{{ hoursOf(shift) }}</bdi>
       </p>
     } @else {
       <h3>{{ text.mine.noNext }}</h3>
@@ -72,7 +72,7 @@
           <span class="shift">
             <span class="swatch" [class]="day.kind"></span>
             {{ text.shift[day.kind!] }}
-            <bdi dir="ltr">{{ hoursOf(shift) }}</bdi>
+            <bdi>{{ hoursOf(shift) }}</bdi>
           </span>
           @if (day.pending) {
             <span class="waiting">{{ text.mine.waiting }}</span>

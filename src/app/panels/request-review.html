@@ -40,7 +40,7 @@
         <ul>
           @for (duty of duties(); track duty.date) {
             <li>
-              <span>{{ language.day(duty.date) }}، {{ shiftOf(duty) }}</span>
+              <span>{{ language.list(language.day(duty.date), shiftOf(duty)) }}</span>
               @if (duty.options[0]; as option) {
                 <strong>{{ coverOf(option) }}</strong>
               } @else {
@@ -53,7 +53,7 @@
     }
     @case ('swap') {
       @for (cell of breaches(); track cell.employee_id) {
-        <p>{{ nameOf(cell.employee_id) }}، {{ language.day(cell.date) }}</p>
+        <p>{{ language.list(nameOf(cell.employee_id), language.day(cell.date)) }}</p>
         <app-breach-list [breaches]="cell.breaches" />
       } @empty {
         <p class="note">{{ text.swapClear }}</p>

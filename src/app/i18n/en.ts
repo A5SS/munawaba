@@ -3,6 +3,7 @@ import { hours } from './hours';
 
 export const en: Dictionary = {
   brand: 'Munawaba',
+  comma: ', ',
   nav: { label: 'Main', home: 'Home', roster: 'Supervisor', schedule: 'Employee' },
   otherLanguage: 'العربية',
   skip: 'Skip to content',
@@ -13,7 +14,7 @@ export const en: Dictionary = {
   remove: 'Remove',
   loading: 'Loading the roster',
   retry: 'Try again',
-  hour: 'h',
+  times: (from, to) => `${from} – ${to}`,
 
   shift: { morning: 'Morning', evening: 'Evening', night: 'Night' },
   shiftLetter: { morning: 'M', evening: 'E', night: 'N' },
@@ -157,7 +158,7 @@ export const en: Dictionary = {
       `${hours(d['worked'])} hours this week, the Ramadan limit is ${hours(d['limit'])}`,
     weekly_rest: () => 'Leaves no weekly rest of 24 consecutive hours',
     short_rest: (d) =>
-      `${hours(d['rest'])} hours of rest between shifts, the limit is ${hours(d['limit'])}`,
+      `Rest between shifts is ${hours(d['rest'])} h, the limit is ${hours(d['limit'])} h`,
     consecutive_days: (d) => `${d['days']} working days in a row, the limit is ${d['limit']}`,
     monthly_nights: (d) => `${d['nights']} nights this month, the limit is ${d['limit']}`,
     avoids_shift: () => 'A rule exempts them from this shift',
@@ -273,7 +274,7 @@ export const en: Dictionary = {
     fewest_nights: (d) => `Fewest nights among those available: ${d['count']}`,
     fewest_weekends: (d) => `Fewest weekend shifts: ${d['count']}`,
     fewest_shifts: (d) => `Fewest shifts this month: ${d['count']}`,
-    rested: (d) => `${hours(d['minutes'])} hours of rest before it`,
+    rested: (d) => `Rest before it: ${hours(d['minutes'])} h`,
     well_rested: () => 'Has not worked in the previous two days',
     needs_two_moves: () => 'Needs a second move on the same day',
   },
@@ -307,7 +308,7 @@ export const en: Dictionary = {
     sent: 'The supervisor has your request.',
     changed: 'Your schedule has changed.',
     totals: (shifts, nights) => `Shifts this month: ${shifts}, nights: ${nights}`,
-    waiting: 'Waiting for the supervisor',
+    waiting: 'Awaiting reply',
   },
 
   problem: {

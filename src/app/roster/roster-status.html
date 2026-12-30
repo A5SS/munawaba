@@ -15,7 +15,7 @@
           @for (shortage of shortages(); track shortage.title) {
             <li>
               <strong>{{ shortage.title }}</strong>
-              <span>{{ shortage.obstacles.join('، ') }}</span>
+              <span>{{ language.list(...shortage.obstacles) }}</span>
             </li>
           }
         </ul>

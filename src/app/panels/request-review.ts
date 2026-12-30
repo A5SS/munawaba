@@ -61,9 +61,11 @@ export class RequestReview {
   }
 
   protected obstacles(duty: AffectedDuty): string {
-    return Object.entries(duty.obstacles)
-      .map(([code, count]) => `${count} ${this.language.text().obstacle[code]}`)
-      .join('، ');
+    return this.language.list(
+      ...Object.entries(duty.obstacles).map(
+        ([code, count]) => `${count} ${this.language.text().obstacle[code]}`,
+      ),
+    );
   }
 
   protected coverOf(option: Replacement): string {

@@ -54,6 +54,12 @@ export class RosterStore {
         untracked(() => void this.refresh());
       }
     });
+
+    effect(() => {
+      if (this.pulse.connected() && untracked(this.problem)?.code === 'offline') {
+        untracked(() => void this.refresh());
+      }
+    });
   }
 
   load(): Promise<boolean> {

@@ -13,6 +13,7 @@ export class Pulse {
   private timer?: ReturnType<typeof setInterval>;
 
   readonly version = this.latest.asReadonly();
+  readonly connected = signal(true);
 
   follow(destroyRef: DestroyRef): void {
     this.listeners++;
@@ -33,8 +34,9 @@ export class Pulse {
 
     try {
       this.latest.set((await this.api.pulse()).version);
+      this.connected.set(true);
     } catch {
-      return;
+      this.connected.set(false);
     }
   }
 }

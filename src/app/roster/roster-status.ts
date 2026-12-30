@@ -15,13 +15,22 @@ export class RosterStatus {
   protected readonly store = inject(RosterStore);
 
   protected readonly gaps = computed(() => {
-    const tallies = (this.store.team()?.employees ?? []).map(
-      ({ id }) => this.store.tallies().get(id) ?? { nights: 0, weekends: 0 },
+    const team = this.store.team();
+    const night = team?.shift_types.find((type) => type.kind === 'night')?.id;
+    const exempt = new Set(
+      team?.rules
+        .filter((rule) => rule.kind === 'avoid_shift' && rule.shift_type_id === night)
+        .map((rule) => rule.employee_id),
     );
+    const employees = team?.employees ?? [];
+    const count = (id: number, measure: 'nights' | 'weekends') =>
+      this.store.tallies().get(id)?.[measure] ?? 0;
 
     return {
-      nights: gap(tallies.map((t) => t.nights)),
-      weekends: gap(tallies.map((t) => t.weekends)),
+      nights: gap(
+        employees.filter(({ id }) => !exempt.has(id)).map(({ id }) => count(id, 'nights')),
+      ),
+      weekends: gap(employees.map(({ id }) => count(id, 'weekends'))),
     };
   });
 

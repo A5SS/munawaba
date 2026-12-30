@@ -1,0 +1,1116 @@
+{
+  "month": "2027-01",
+  "employees": [
+    { "id": 1, "name": "سارة المنصور", "name_en": "Sarah Al-Mansour" },
+    { "id": 2, "name": "فهد الراشد", "name_en": "Fahad Al-Rashed" },
+    { "id": 3, "name": "نورة السالم", "name_en": "Noura Al-Salem" },
+    { "id": 4, "name": "خالد الأحمد", "name_en": "Khalid Al-Ahmad" },
+    { "id": 5, "name": "ريم الناصر", "name_en": "Reem Al-Nasser" },
+    { "id": 6, "name": "ماجد الصالح", "name_en": "Majed Al-Saleh" },
+    { "id": 7, "name": "هند الفارس", "name_en": "Hind Al-Faris" },
+    { "id": 8, "name": "تركي العلي", "name_en": "Turki Al-Ali" },
+    { "id": 9, "name": "لمى الحسن", "name_en": "Lama Al-Hassan" },
+    { "id": 10, "name": "بدر الماجد", "name_en": "Badr Al-Majed" },
+    { "id": 11, "name": "جواهر الخالد", "name_en": "Jawaher Al-Khalid" },
+    { "id": 12, "name": "ياسر الحامد", "name_en": "Yasser Al-Hamed" },
+    { "id": 13, "name": "أمل الراجح", "name_en": "Amal Al-Rajeh" },
+    { "id": 14, "name": "سلمان الهادي", "name_en": "Salman Al-Hadi" }
+  ],
+  "shift_types": [
+    {
+      "id": 1,
+      "kind": "morning",
+      "starts_at": "07:00",
+      "ends_at": "15:00",
+      "break_minutes": 30,
+      "ramadan_starts_at": "10:00",
+      "ramadan_ends_at": "16:00",
+      "ramadan_break_minutes": 30,
+      "needed_on_weekdays": 3,
+      "needed_on_weekends": 2
+    },
+    {
+      "id": 2,
+      "kind": "evening",
+      "starts_at": "15:00",
+      "ends_at": "23:00",
+      "break_minutes": 30,
+      "ramadan_starts_at": "16:00",
+      "ramadan_ends_at": "22:00",
+      "ramadan_break_minutes": 30,
+      "needed_on_weekdays": 3,
+      "needed_on_weekends": 3
+    },
+    {
+      "id": 3,
+      "kind": "night",
+      "starts_at": "23:00",
+      "ends_at": "07:00",
+      "break_minutes": 30,
+      "ramadan_starts_at": "22:00",
+      "ramadan_ends_at": "04:00",
+      "ramadan_break_minutes": 30,
+      "needed_on_weekdays": 2,
+      "needed_on_weekends": 2
+    }
+  ],
+  "steps": [
+    {
+      "stage": "fill",
+      "changes": [{ "employee_id": 9, "date": "2027-01-01", "shift_type_id": 2 }]
+    },
+    {
+      "stage": "fill",
+      "changes": [{ "employee_id": 11, "date": "2027-01-01", "shift_type_id": 3 }]
+    },
+    {
+      "stage": "fill",
+      "changes": [{ "employee_id": 10, "date": "2027-01-01", "shift_type_id": 1 }]
+    },
+    {
+      "stage": "fill",
+      "changes": [{ "employee_id": 6, "date": "2027-01-01", "shift_type_id": 2 }]
+    },
+    {
+      "stage": "fill",
+      "changes": [{ "employee_id": 13, "date": "2027-01-01", "shift_type_id": 3 }]
+    },
+    {
+      "stage": "fill",
+      "changes": [{ "employee_id": 2, "date": "2027-01-01", "shift_type_id": 1 }]
+    },
+    {
+      "stage": "fill",
+      "changes": [{ "employee_id": 5, "date": "2027-01-01", "shift_type_id": 2 }]
+    },
+    {
+      "stage": "fill",
+      "changes": [{ "employee_id": 4, "date": "2027-01-02", "shift_type_id": 1 }]
+    },
+    {
+      "stage": "fill",
+      "changes": [{ "employee_id": 7, "date": "2027-01-02", "shift_type_id": 1 }]
+    },
+    {
+      "stage": "fill",
+      "changes": [{ "employee_id": 1, "date": "2027-01-02", "shift_type_id": 2 }]
+    },
+    {
+      "stage": "fill",
+      "changes": [{ "employee_id": 12, "date": "2027-01-02", "shift_type_id": 2 }]
+    },
+    {
+      "stage": "fill",
+      "changes": [{ "employee_id": 14, "date": "2027-01-02", "shift_type_id": 2 }]
+    },
+    {
+      "stage": "fill",
+      "changes": [{ "employee_id": 8, "date": "2027-01-02", "shift_type_id": 3 }]
+    },
+    {
+      "stage": "fill",
+      "changes": [{ "employee_id": 3, "date": "2027-01-02", "shift_type_id": 3 }]
+    },
+    {
+      "stage": "fill",
+      "changes": [{ "employee_id": 7, "date": "2027-01-03", "shift_type_id": 1 }]
+    },
+    {
+      "stage": "fill",
+      "changes": [{ "employee_id": 4, "date": "2027-01-03", "shift_type_id": 1 }]
+    },
+    {
+      "stage": "fill",
+      "changes": [{ "employee_id": 11, "date": "2027-01-03", "shift_type_id": 1 }]
+    },
+    {
+      "stage": "fill",
+      "changes": [{ "employee_id": 12, "date": "2027-01-03", "shift_type_id": 2 }]
+    },
+    {
+      "stage": "fill",
+      "changes": [{ "employee_id": 14, "date": "2027-01-03", "shift_type_id": 2 }]
+    },
+    {
+      "stage": "fill",
+      "changes": [{ "employee_id": 1, "date": "2027-01-03", "shift_type_id": 2 }]
+    },
+    {
+      "stage": "fill",
+      "changes": [{ "employee_id": 9, "date": "2027-01-03", "shift_type_id": 3 }]
+    },
+    {
+      "stage": "fill",
+      "changes": [{ "employee_id": 2, "date": "2027-01-03", "shift_type_id": 3 }]
+    },
+    {
+      "stage": "fill",
+      "changes": [{ "employee_id": 10, "date": "2027-01-04", "shift_type_id": 1 }]
+    },
+    {
+      "stage": "fill",
+      "changes": [{ "employee_id": 6, "date": "2027-01-04", "shift_type_id": 1 }]
+    },
+    {
+      "stage": "fill",
+      "changes": [{ "employee_id": 13, "date": "2027-01-04", "shift_type_id": 1 }]
+    },
+    {
+      "stage": "fill",
+      "changes": [{ "employee_id": 3, "date": "2027-01-04", "shift_type_id": 2 }]
+    },
+    {
+      "stage": "fill",
+      "changes": [{ "employee_id": 5, "date": "2027-01-04", "shift_type_id": 2 }]
+    },
+    {
+      "stage": "fill",
+      "changes": [{ "employee_id": 8, "date": "2027-01-04", "shift_type_id": 2 }]
+    },
+    {
+      "stage": "fill",
+      "changes": [{ "employee_id": 14, "date": "2027-01-04", "shift_type_id": 3 }]
+    },
+    {
+      "stage": "fill",
+      "changes": [{ "employee_id": 4, "date": "2027-01-04", "shift_type_id": 3 }]
+    },
+    {
+      "stage": "fill",
+      "changes": [{ "employee_id": 6, "date": "2027-01-05", "shift_type_id": 1 }]
+    },
+    {
+      "stage": "fill",
+      "changes": [{ "employee_id": 10, "date": "2027-01-05", "shift_type_id": 1 }]
+    },
+    {
+      "stage": "fill",
+      "changes": [{ "employee_id": 13, "date": "2027-01-05", "shift_type_id": 1 }]
+    },
+    {
+      "stage": "fill",
+      "changes": [{ "employee_id": 3, "date": "2027-01-05", "shift_type_id": 2 }]
+    },
+    {
+      "stage": "fill",
+      "changes": [{ "employee_id": 5, "date": "2027-01-05", "shift_type_id": 2 }]
+    },
+    {
+      "stage": "fill",
+      "changes": [{ "employee_id": 8, "date": "2027-01-05", "shift_type_id": 2 }]
+    },
+    {
+      "stage": "fill",
+      "changes": [{ "employee_id": 12, "date": "2027-01-05", "shift_type_id": 3 }]
+    },
+    {
+      "stage": "fill",
+      "changes": [{ "employee_id": 7, "date": "2027-01-05", "shift_type_id": 3 }]
+    },
+    {
+      "stage": "fill",
+      "changes": [{ "employee_id": 2, "date": "2027-01-06", "shift_type_id": 1 }]
+    },
+    {
+      "stage": "fill",
+      "changes": [{ "employee_id": 1, "date": "2027-01-06", "shift_type_id": 1 }]
+    },
+    {
+      "stage": "fill",
+      "changes": [{ "employee_id": 11, "date": "2027-01-06", "shift_type_id": 1 }]
+    },
+    {
+      "stage": "fill",
+      "changes": [{ "employee_id": 9, "date": "2027-01-06", "shift_type_id": 2 }]
+    },
+    {
+      "stage": "fill",
+      "changes": [{ "employee_id": 3, "date": "2027-01-06", "shift_type_id": 2 }]
+    },
+    {
+      "stage": "fill",
+      "changes": [{ "employee_id": 8, "date": "2027-01-06", "shift_type_id": 2 }]
+    },
+    {
+      "stage": "fill",
+      "changes": [{ "employee_id": 6, "date": "2027-01-06", "shift_type_id": 3 }]
+    },
+    {
+      "stage": "fill",
+      "changes": [{ "employee_id": 10, "date": "2027-01-06", "shift_type_id": 3 }]
+    },
+    {
+      "stage": "fill",
+      "changes": [{ "employee_id": 11, "date": "2027-01-07", "shift_type_id": 1 }]
+    },
+    {
+      "stage": "fill",
+      "changes": [{ "employee_id": 2, "date": "2027-01-07", "shift_type_id": 1 }]
+    },
+    {
+      "stage": "fill",
+      "changes": [{ "employee_id": 1, "date": "2027-01-07", "shift_type_id": 1 }]
+    },
+    {
+      "stage": "fill",
+      "changes": [{ "employee_id": 9, "date": "2027-01-07", "shift_type_id": 2 }]
+    },
+    {
+      "stage": "fill",
+      "changes": [{ "employee_id": 5, "date": "2027-01-07", "shift_type_id": 2 }]
+    },
+    {
+      "stage": "fill",
+      "changes": [{ "employee_id": 4, "date": "2027-01-07", "shift_type_id": 2 }]
+    },
+    {
+      "stage": "fill",
+      "changes": [{ "employee_id": 14, "date": "2027-01-07", "shift_type_id": 3 }]
+    },
+    {
+      "stage": "fill",
+      "changes": [{ "employee_id": 12, "date": "2027-01-07", "shift_type_id": 3 }]
+    },
+    {
+      "stage": "fill",
+      "changes": [{ "employee_id": 7, "date": "2027-01-08", "shift_type_id": 1 }]
+    },
+    {
+      "stage": "fill",
+      "changes": [{ "employee_id": 13, "date": "2027-01-08", "shift_type_id": 1 }]
+    },
+    {
+      "stage": "fill",
+      "changes": [{ "employee_id": 5, "date": "2027-01-08", "shift_type_id": 2 }]
+    },
+    {
+      "stage": "fill",
+      "changes": [{ "employee_id": 4, "date": "2027-01-08", "shift_type_id": 2 }]
+    },
+    {
+      "stage": "fill",
+      "changes": [{ "employee_id": 9, "date": "2027-01-08", "shift_type_id": 2 }]
+    },
+    {
+      "stage": "fill",
+      "changes": [{ "employee_id": 1, "date": "2027-01-08", "shift_type_id": 3 }]
+    },
+    {
+      "stage": "fill",
+      "changes": [{ "employee_id": 3, "date": "2027-01-08", "shift_type_id": 3 }]
+    },
+    {
+      "stage": "fill",
+      "changes": [{ "employee_id": 2, "date": "2027-01-09", "shift_type_id": 1 }]
+    },
+    {
+      "stage": "fill",
+      "changes": [{ "employee_id": 8, "date": "2027-01-09", "shift_type_id": 1 }]
+    },
+    {
+      "stage": "fill",
+      "changes": [{ "employee_id": 12, "date": "2027-01-09", "shift_type_id": 2 }]
+    },
+    {
+      "stage": "fill",
+      "changes": [{ "employee_id": 14, "date": "2027-01-09", "shift_type_id": 2 }]
+    },
+    {
+      "stage": "fill",
+      "changes": [{ "employee_id": 11, "date": "2027-01-09", "shift_type_id": 2 }]
+    },
+    {
+      "stage": "fill",
+      "changes": [{ "employee_id": 10, "date": "2027-01-09", "shift_type_id": 3 }]
+    },
+    {
+      "stage": "fill",
+      "changes": [{ "employee_id": 6, "date": "2027-01-09", "shift_type_id": 3 }]
+    },
+    {
+      "stage": "fill",
+      "changes": [{ "employee_id": 7, "date": "2027-01-10", "shift_type_id": 1 }]
+    },
+    {
+      "stage": "fill",
+      "changes": [{ "employee_id": 13, "date": "2027-01-10", "shift_type_id": 1 }]
+    },
+    {
+      "stage": "fill",
+      "changes": [{ "employee_id": 2, "date": "2027-01-10", "shift_type_id": 1 }]
+    },
+    {
+      "stage": "fill",
+      "changes": [{ "employee_id": 11, "date": "2027-01-10", "shift_type_id": 2 }]
+    },
+    {
+      "stage": "fill",
+      "changes": [{ "employee_id": 14, "date": "2027-01-10", "shift_type_id": 2 }]
+    },
+    {
+      "stage": "fill",
+      "changes": [{ "employee_id": 12, "date": "2027-01-10", "shift_type_id": 2 }]
+    },
+    {
+      "stage": "fill",
+      "changes": [{ "employee_id": 8, "date": "2027-01-10", "shift_type_id": 3 }]
+    },
+    {
+      "stage": "fill",
+      "changes": [{ "employee_id": 4, "date": "2027-01-10", "shift_type_id": 3 }]
+    },
+    {
+      "stage": "fill",
+      "changes": [{ "employee_id": 13, "date": "2027-01-11", "shift_type_id": 1 }]
+    },
+    {
+      "stage": "fill",
+      "changes": [{ "employee_id": 7, "date": "2027-01-11", "shift_type_id": 1 }]
+    },
+    {
+      "stage": "fill",
+      "changes": [{ "employee_id": 5, "date": "2027-01-11", "shift_type_id": 1 }]
+    },
+    {
+      "stage": "fill",
+      "changes": [{ "employee_id": 10, "date": "2027-01-11", "shift_type_id": 2 }]
+    },
+    {
+      "stage": "fill",
+      "changes": [{ "employee_id": 3, "date": "2027-01-11", "shift_type_id": 2 }]
+    },
+    {
+      "stage": "fill",
+      "changes": [{ "employee_id": 1, "date": "2027-01-11", "shift_type_id": 2 }]
+    },
+    {
+      "stage": "fill",
+      "changes": [{ "employee_id": 9, "date": "2027-01-11", "shift_type_id": 3 }]
+    },
+    {
+      "stage": "fill",
+      "changes": [{ "employee_id": 11, "date": "2027-01-11", "shift_type_id": 3 }]
+    },
+    {
+      "stage": "fill",
+      "changes": [{ "employee_id": 6, "date": "2027-01-12", "shift_type_id": 1 }]
+    },
+    {
+      "stage": "fill",
+      "changes": [{ "employee_id": 5, "date": "2027-01-12", "shift_type_id": 1 }]
+    },
+    {
+      "stage": "fill",
+      "changes": [{ "employee_id": 13, "date": "2027-01-12", "shift_type_id": 1 }]
+    },
+    {
+      "stage": "fill",
+      "changes": [{ "employee_id": 10, "date": "2027-01-12", "shift_type_id": 2 }]
+    },
+    {
+      "stage": "fill",
+      "changes": [{ "employee_id": 3, "date": "2027-01-12", "shift_type_id": 2 }]
+    },
+    {
+      "stage": "fill",
+      "changes": [{ "employee_id": 1, "date": "2027-01-12", "shift_type_id": 2 }]
+    },
+    {
+      "stage": "fill",
+      "changes": [{ "employee_id": 2, "date": "2027-01-12", "shift_type_id": 3 }]
+    },
+    {
+      "stage": "fill",
+      "changes": [{ "employee_id": 7, "date": "2027-01-12", "shift_type_id": 3 }]
+    },
+    {
+      "stage": "fill",
+      "changes": [{ "employee_id": 6, "date": "2027-01-13", "shift_type_id": 1 }]
+    },
+    {
+      "stage": "fill",
+      "changes": [{ "employee_id": 4, "date": "2027-01-13", "shift_type_id": 1 }]
+    },
+    {
+      "stage": "fill",
+      "changes": [{ "employee_id": 9, "date": "2027-01-13", "shift_type_id": 1 }]
+    },
+    {
+      "stage": "fill",
+      "changes": [{ "employee_id": 8, "date": "2027-01-13", "shift_type_id": 2 }]
+    },
+    {
+      "stage": "fill",
+      "changes": [{ "employee_id": 14, "date": "2027-01-13", "shift_type_id": 2 }]
+    },
+    {
+      "stage": "fill",
+      "changes": [{ "employee_id": 12, "date": "2027-01-13", "shift_type_id": 2 }]
+    },
+    {
+      "stage": "fill",
+      "changes": [{ "employee_id": 1, "date": "2027-01-13", "shift_type_id": 3 }]
+    },
+    {
+      "stage": "fill",
+      "changes": [{ "employee_id": 13, "date": "2027-01-13", "shift_type_id": 3 }]
+    },
+    {
+      "stage": "fill",
+      "changes": [{ "employee_id": 9, "date": "2027-01-14", "shift_type_id": 1 }]
+    },
+    {
+      "stage": "fill",
+      "changes": [{ "employee_id": 4, "date": "2027-01-14", "shift_type_id": 1 }]
+    },
+    {
+      "stage": "fill",
+      "changes": [{ "employee_id": 6, "date": "2027-01-14", "shift_type_id": 1 }]
+    },
+    {
+      "stage": "fill",
+      "changes": [{ "employee_id": 12, "date": "2027-01-14", "shift_type_id": 2 }]
+    },
+    {
+      "stage": "fill",
+      "changes": [{ "employee_id": 8, "date": "2027-01-14", "shift_type_id": 2 }]
+    },
+    {
+      "stage": "fill",
+      "changes": [{ "employee_id": 14, "date": "2027-01-14", "shift_type_id": 2 }]
+    },
+    {
+      "stage": "fill",
+      "changes": [{ "employee_id": 11, "date": "2027-01-14", "shift_type_id": 3 }]
+    },
+    {
+      "stage": "fill",
+      "changes": [{ "employee_id": 3, "date": "2027-01-14", "shift_type_id": 3 }]
+    },
+    {
+      "stage": "fill",
+      "changes": [{ "employee_id": 2, "date": "2027-01-15", "shift_type_id": 1 }]
+    },
+    {
+      "stage": "fill",
+      "changes": [{ "employee_id": 5, "date": "2027-01-15", "shift_type_id": 1 }]
+    },
+    {
+      "stage": "fill",
+      "changes": [{ "employee_id": 10, "date": "2027-01-15", "shift_type_id": 2 }]
+    },
+    {
+      "stage": "fill",
+      "changes": [{ "employee_id": 7, "date": "2027-01-15", "shift_type_id": 2 }]
+    },
+    {
+      "stage": "fill",
+      "changes": [{ "employee_id": 14, "date": "2027-01-15", "shift_type_id": 2 }]
+    },
+    {
+      "stage": "fill",
+      "changes": [{ "employee_id": 13, "date": "2027-01-15", "shift_type_id": 3 }]
+    },
+    {
+      "stage": "fill",
+      "changes": [{ "employee_id": 1, "date": "2027-01-15", "shift_type_id": 3 }]
+    },
+    {
+      "stage": "fill",
+      "changes": [{ "employee_id": 4, "date": "2027-01-16", "shift_type_id": 1 }]
+    },
+    {
+      "stage": "fill",
+      "changes": [{ "employee_id": 8, "date": "2027-01-16", "shift_type_id": 1 }]
+    },
+    {
+      "stage": "fill",
+      "changes": [{ "employee_id": 6, "date": "2027-01-16", "shift_type_id": 2 }]
+    },
+    {
+      "stage": "fill",
+      "changes": [{ "employee_id": 11, "date": "2027-01-16", "shift_type_id": 2 }]
+    },
+    {
+      "stage": "fill",
+      "changes": [{ "employee_id": 9, "date": "2027-01-16", "shift_type_id": 2 }]
+    },
+    {
+      "stage": "fill",
+      "changes": [{ "employee_id": 12, "date": "2027-01-16", "shift_type_id": 3 }]
+    },
+    {
+      "stage": "fill",
+      "changes": [{ "employee_id": 2, "date": "2027-01-16", "shift_type_id": 3 }]
+    },
+    {
+      "stage": "fill",
+      "changes": [{ "employee_id": 3, "date": "2027-01-17", "shift_type_id": 1 }]
+    },
+    {
+      "stage": "fill",
+      "changes": [{ "employee_id": 7, "date": "2027-01-17", "shift_type_id": 1 }]
+    },
+    {
+      "stage": "fill",
+      "changes": [{ "employee_id": 5, "date": "2027-01-17", "shift_type_id": 1 }]
+    },
+    {
+      "stage": "fill",
+      "changes": [{ "employee_id": 10, "date": "2027-01-17", "shift_type_id": 2 }]
+    },
+    {
+      "stage": "fill",
+      "changes": [{ "employee_id": 9, "date": "2027-01-17", "shift_type_id": 2 }]
+    },
+    {
+      "stage": "fill",
+      "changes": [{ "employee_id": 6, "date": "2027-01-17", "shift_type_id": 2 }]
+    },
+    {
+      "stage": "fill",
+      "changes": [{ "employee_id": 4, "date": "2027-01-17", "shift_type_id": 3 }]
+    },
+    {
+      "stage": "fill",
+      "changes": [{ "employee_id": 8, "date": "2027-01-17", "shift_type_id": 3 }]
+    },
+    {
+      "stage": "fill",
+      "changes": [{ "employee_id": 7, "date": "2027-01-18", "shift_type_id": 1 }]
+    },
+    {
+      "stage": "fill",
+      "changes": [{ "employee_id": 3, "date": "2027-01-18", "shift_type_id": 1 }]
+    },
+    {
+      "stage": "fill",
+      "changes": [{ "employee_id": 5, "date": "2027-01-18", "shift_type_id": 1 }]
+    },
+    {
+      "stage": "fill",
+      "changes": [{ "employee_id": 10, "date": "2027-01-18", "shift_type_id": 2 }]
+    },
+    {
+      "stage": "fill",
+      "changes": [{ "employee_id": 1, "date": "2027-01-18", "shift_type_id": 2 }]
+    },
+    {
+      "stage": "fill",
+      "changes": [{ "employee_id": 12, "date": "2027-01-18", "shift_type_id": 2 }]
+    },
+    {
+      "stage": "fill",
+      "changes": [{ "employee_id": 14, "date": "2027-01-18", "shift_type_id": 3 }]
+    },
+    {
+      "stage": "fill",
+      "changes": [{ "employee_id": 6, "date": "2027-01-18", "shift_type_id": 3 }]
+    },
+    {
+      "stage": "fill",
+      "changes": [{ "employee_id": 13, "date": "2027-01-19", "shift_type_id": 1 }]
+    },
+    {
+      "stage": "fill",
+      "changes": [{ "employee_id": 2, "date": "2027-01-19", "shift_type_id": 1 }]
+    },
+    {
+      "stage": "fill",
+      "changes": [{ "employee_id": 11, "date": "2027-01-19", "shift_type_id": 1 }]
+    },
+    {
+      "stage": "fill",
+      "changes": [{ "employee_id": 1, "date": "2027-01-19", "shift_type_id": 2 }]
+    },
+    {
+      "stage": "fill",
+      "changes": [{ "employee_id": 12, "date": "2027-01-19", "shift_type_id": 2 }]
+    },
+    {
+      "stage": "fill",
+      "changes": [{ "employee_id": 10, "date": "2027-01-19", "shift_type_id": 2 }]
+    },
+    {
+      "stage": "fill",
+      "changes": [{ "employee_id": 9, "date": "2027-01-19", "shift_type_id": 3 }]
+    },
+    {
+      "stage": "fill",
+      "changes": [{ "employee_id": 7, "date": "2027-01-19", "shift_type_id": 3 }]
+    },
+    {
+      "stage": "fill",
+      "changes": [{ "employee_id": 11, "date": "2027-01-20", "shift_type_id": 1 }]
+    },
+    {
+      "stage": "fill",
+      "changes": [{ "employee_id": 2, "date": "2027-01-20", "shift_type_id": 1 }]
+    },
+    {
+      "stage": "fill",
+      "changes": [{ "employee_id": 13, "date": "2027-01-20", "shift_type_id": 1 }]
+    },
+    {
+      "stage": "fill",
+      "changes": [{ "employee_id": 8, "date": "2027-01-20", "shift_type_id": 2 }]
+    },
+    {
+      "stage": "fill",
+      "changes": [{ "employee_id": 4, "date": "2027-01-20", "shift_type_id": 2 }]
+    },
+    {
+      "stage": "fill",
+      "changes": [{ "employee_id": 3, "date": "2027-01-20", "shift_type_id": 2 }]
+    },
+    {
+      "stage": "fill",
+      "changes": [{ "employee_id": 10, "date": "2027-01-20", "shift_type_id": 3 }]
+    },
+    {
+      "stage": "fill",
+      "changes": [{ "employee_id": 14, "date": "2027-01-20", "shift_type_id": 3 }]
+    },
+    {
+      "stage": "fill",
+      "changes": [{ "employee_id": 5, "date": "2027-01-21", "shift_type_id": 1 }]
+    },
+    {
+      "stage": "fill",
+      "changes": [{ "employee_id": 11, "date": "2027-01-21", "shift_type_id": 1 }]
+    },
+    {
+      "stage": "fill",
+      "changes": [{ "employee_id": 2, "date": "2027-01-21", "shift_type_id": 1 }]
+    },
+    {
+      "stage": "fill",
+      "changes": [{ "employee_id": 3, "date": "2027-01-21", "shift_type_id": 2 }]
+    },
+    {
+      "stage": "fill",
+      "changes": [{ "employee_id": 8, "date": "2027-01-21", "shift_type_id": 2 }]
+    },
+    {
+      "stage": "fill",
+      "changes": [{ "employee_id": 4, "date": "2027-01-21", "shift_type_id": 2 }]
+    },
+    {
+      "stage": "fill",
+      "changes": [{ "employee_id": 12, "date": "2027-01-21", "shift_type_id": 3 }]
+    },
+    {
+      "stage": "fill",
+      "changes": [{ "employee_id": 7, "date": "2027-01-21", "shift_type_id": 3 }]
+    },
+    {
+      "stage": "fill",
+      "changes": [{ "employee_id": 5, "date": "2027-01-22", "shift_type_id": 1 }]
+    },
+    {
+      "stage": "fill",
+      "changes": [{ "employee_id": 9, "date": "2027-01-22", "shift_type_id": 1 }]
+    },
+    {
+      "stage": "fill",
+      "changes": [{ "employee_id": 3, "date": "2027-01-22", "shift_type_id": 2 }]
+    },
+    {
+      "stage": "fill",
+      "changes": [{ "employee_id": 6, "date": "2027-01-22", "shift_type_id": 2 }]
+    },
+    {
+      "stage": "fill",
+      "changes": [{ "employee_id": 13, "date": "2027-01-22", "shift_type_id": 2 }]
+    },
+    {
+      "stage": "fill",
+      "changes": [{ "employee_id": 1, "date": "2027-01-22", "shift_type_id": 3 }]
+    },
+    {
+      "stage": "fill",
+      "changes": [{ "employee_id": 10, "date": "2027-01-22", "shift_type_id": 3 }]
+    },
+    {
+      "stage": "fill",
+      "changes": [{ "employee_id": 14, "date": "2027-01-23", "shift_type_id": 1 }]
+    },
+    {
+      "stage": "fill",
+      "changes": [{ "employee_id": 8, "date": "2027-01-23", "shift_type_id": 1 }]
+    },
+    {
+      "stage": "fill",
+      "changes": [{ "employee_id": 4, "date": "2027-01-23", "shift_type_id": 2 }]
+    },
+    {
+      "stage": "fill",
+      "changes": [{ "employee_id": 12, "date": "2027-01-23", "shift_type_id": 2 }]
+    },
+    {
+      "stage": "fill",
+      "changes": [{ "employee_id": 11, "date": "2027-01-23", "shift_type_id": 2 }]
+    },
+    {
+      "stage": "fill",
+      "changes": [{ "employee_id": 3, "date": "2027-01-23", "shift_type_id": 3 }]
+    },
+    {
+      "stage": "fill",
+      "changes": [{ "employee_id": 13, "date": "2027-01-23", "shift_type_id": 3 }]
+    },
+    {
+      "stage": "fill",
+      "changes": [{ "employee_id": 14, "date": "2027-01-24", "shift_type_id": 1 }]
+    },
+    {
+      "stage": "fill",
+      "changes": [{ "employee_id": 9, "date": "2027-01-24", "shift_type_id": 1 }]
+    },
+    {
+      "stage": "fill",
+      "changes": [{ "employee_id": 6, "date": "2027-01-24", "shift_type_id": 1 }]
+    },
+    {
+      "stage": "fill",
+      "changes": [{ "employee_id": 1, "date": "2027-01-24", "shift_type_id": 2 }]
+    },
+    {
+      "stage": "fill",
+      "changes": [{ "employee_id": 2, "date": "2027-01-24", "shift_type_id": 2 }]
+    },
+    {
+      "stage": "fill",
+      "changes": [{ "employee_id": 7, "date": "2027-01-24", "shift_type_id": 2 }]
+    },
+    {
+      "stage": "fill",
+      "changes": [{ "employee_id": 8, "date": "2027-01-24", "shift_type_id": 3 }]
+    },
+    {
+      "stage": "fill",
+      "changes": [{ "employee_id": 11, "date": "2027-01-24", "shift_type_id": 3 }]
+    },
+    {
+      "stage": "fill",
+      "changes": [{ "employee_id": 5, "date": "2027-01-25", "shift_type_id": 1 }]
+    },
+    {
+      "stage": "fill",
+      "changes": [{ "employee_id": 6, "date": "2027-01-25", "shift_type_id": 1 }]
+    },
+    {
+      "stage": "fill",
+      "changes": [{ "employee_id": 9, "date": "2027-01-25", "shift_type_id": 1 }]
+    },
+    {
+      "stage": "fill",
+      "changes": [{ "employee_id": 1, "date": "2027-01-25", "shift_type_id": 2 }]
+    },
+    {
+      "stage": "fill",
+      "changes": [{ "employee_id": 7, "date": "2027-01-25", "shift_type_id": 2 }]
+    },
+    {
+      "stage": "fill",
+      "changes": [{ "employee_id": 2, "date": "2027-01-25", "shift_type_id": 2 }]
+    },
+    {
+      "stage": "fill",
+      "changes": [{ "employee_id": 4, "date": "2027-01-25", "shift_type_id": 3 }]
+    },
+    {
+      "stage": "fill",
+      "changes": [{ "employee_id": 10, "date": "2027-01-25", "shift_type_id": 3 }]
+    },
+    {
+      "stage": "fill",
+      "changes": [{ "employee_id": 5, "date": "2027-01-26", "shift_type_id": 1 }]
+    },
+    {
+      "stage": "fill",
+      "changes": [{ "employee_id": 14, "date": "2027-01-26", "shift_type_id": 1 }]
+    },
+    {
+      "stage": "fill",
+      "changes": [{ "employee_id": 12, "date": "2027-01-26", "shift_type_id": 1 }]
+    },
+    {
+      "stage": "fill",
+      "changes": [{ "employee_id": 13, "date": "2027-01-26", "shift_type_id": 2 }]
+    },
+    {
+      "stage": "fill",
+      "changes": [{ "employee_id": 2, "date": "2027-01-26", "shift_type_id": 2 }]
+    },
+    {
+      "stage": "fill",
+      "changes": [{ "employee_id": 1, "date": "2027-01-26", "shift_type_id": 2 }]
+    },
+    {
+      "stage": "fill",
+      "changes": [{ "employee_id": 6, "date": "2027-01-26", "shift_type_id": 3 }]
+    },
+    {
+      "stage": "fill",
+      "changes": [{ "employee_id": 9, "date": "2027-01-26", "shift_type_id": 3 }]
+    },
+    {
+      "stage": "fill",
+      "changes": [{ "employee_id": 12, "date": "2027-01-27", "shift_type_id": 1 }]
+    },
+    {
+      "stage": "fill",
+      "changes": [{ "employee_id": 14, "date": "2027-01-27", "shift_type_id": 1 }]
+    },
+    {
+      "stage": "fill",
+      "changes": [{ "employee_id": 5, "date": "2027-01-27", "shift_type_id": 1 }]
+    },
+    {
+      "stage": "fill",
+      "changes": [{ "employee_id": 13, "date": "2027-01-27", "shift_type_id": 2 }]
+    },
+    {
+      "stage": "fill",
+      "changes": [{ "employee_id": 7, "date": "2027-01-27", "shift_type_id": 2 }]
+    },
+    {
+      "stage": "fill",
+      "changes": [{ "employee_id": 3, "date": "2027-01-27", "shift_type_id": 2 }]
+    },
+    {
+      "stage": "fill",
+      "changes": [{ "employee_id": 2, "date": "2027-01-27", "shift_type_id": 3 }]
+    },
+    {
+      "stage": "fill",
+      "changes": [{ "employee_id": 4, "date": "2027-01-27", "shift_type_id": 3 }]
+    },
+    {
+      "stage": "fill",
+      "changes": [{ "employee_id": 8, "date": "2027-01-28", "shift_type_id": 1 }]
+    },
+    {
+      "stage": "fill",
+      "changes": [{ "employee_id": 10, "date": "2027-01-28", "shift_type_id": 1 }]
+    },
+    {
+      "stage": "fill",
+      "changes": [{ "employee_id": 11, "date": "2027-01-28", "shift_type_id": 1 }]
+    },
+    {
+      "stage": "fill",
+      "changes": [{ "employee_id": 7, "date": "2027-01-28", "shift_type_id": 2 }]
+    },
+    {
+      "stage": "fill",
+      "changes": [{ "employee_id": 3, "date": "2027-01-28", "shift_type_id": 2 }]
+    },
+    {
+      "stage": "fill",
+      "changes": [{ "employee_id": 13, "date": "2027-01-28", "shift_type_id": 2 }]
+    },
+    {
+      "stage": "fill",
+      "changes": [{ "employee_id": 9, "date": "2027-01-28", "shift_type_id": 3 }]
+    },
+    {
+      "stage": "fill",
+      "changes": [{ "employee_id": 6, "date": "2027-01-28", "shift_type_id": 3 }]
+    },
+    {
+      "stage": "fill",
+      "changes": [{ "employee_id": 8, "date": "2027-01-29", "shift_type_id": 1 }]
+    },
+    {
+      "stage": "fill",
+      "changes": [{ "employee_id": 11, "date": "2027-01-29", "shift_type_id": 1 }]
+    },
+    {
+      "stage": "fill",
+      "changes": [{ "employee_id": 7, "date": "2027-01-29", "shift_type_id": 2 }]
+    },
+    {
+      "stage": "fill",
+      "changes": [{ "employee_id": 10, "date": "2027-01-29", "shift_type_id": 2 }]
+    },
+    {
+      "stage": "fill",
+      "changes": [{ "employee_id": 12, "date": "2027-01-29", "shift_type_id": 2 }]
+    },
+    {
+      "stage": "fill",
+      "changes": [{ "employee_id": 1, "date": "2027-01-29", "shift_type_id": 3 }]
+    },
+    {
+      "stage": "fill",
+      "changes": [{ "employee_id": 14, "date": "2027-01-29", "shift_type_id": 3 }]
+    },
+    {
+      "stage": "fill",
+      "changes": [{ "employee_id": 5, "date": "2027-01-30", "shift_type_id": 1 }]
+    },
+    {
+      "stage": "fill",
+      "changes": [{ "employee_id": 4, "date": "2027-01-30", "shift_type_id": 1 }]
+    },
+    {
+      "stage": "fill",
+      "changes": [{ "employee_id": 3, "date": "2027-01-30", "shift_type_id": 2 }]
+    },
+    {
+      "stage": "fill",
+      "changes": [{ "employee_id": 6, "date": "2027-01-30", "shift_type_id": 2 }]
+    },
+    {
+      "stage": "fill",
+      "changes": [{ "employee_id": 2, "date": "2027-01-30", "shift_type_id": 2 }]
+    },
+    {
+      "stage": "fill",
+      "changes": [{ "employee_id": 7, "date": "2027-01-30", "shift_type_id": 3 }]
+    },
+    {
+      "stage": "fill",
+      "changes": [{ "employee_id": 12, "date": "2027-01-30", "shift_type_id": 3 }]
+    },
+    {
+      "stage": "fill",
+      "changes": [{ "employee_id": 4, "date": "2027-01-31", "shift_type_id": 1 }]
+    },
+    {
+      "stage": "fill",
+      "changes": [{ "employee_id": 5, "date": "2027-01-31", "shift_type_id": 1 }]
+    },
+    {
+      "stage": "fill",
+      "changes": [{ "employee_id": 14, "date": "2027-01-31", "shift_type_id": 1 }]
+    },
+    {
+      "stage": "fill",
+      "changes": [{ "employee_id": 10, "date": "2027-01-31", "shift_type_id": 2 }]
+    },
+    {
+      "stage": "fill",
+      "changes": [{ "employee_id": 13, "date": "2027-01-31", "shift_type_id": 2 }]
+    },
+    {
+      "stage": "fill",
+      "changes": [{ "employee_id": 11, "date": "2027-01-31", "shift_type_id": 2 }]
+    },
+    {
+      "stage": "fill",
+      "changes": [{ "employee_id": 8, "date": "2027-01-31", "shift_type_id": 3 }]
+    },
+    {
+      "stage": "fill",
+      "changes": [{ "employee_id": 2, "date": "2027-01-31", "shift_type_id": 3 }]
+    },
+    {
+      "stage": "improve",
+      "changes": [
+        { "employee_id": 2, "date": "2027-01-31", "shift_type_id": 2 },
+        { "employee_id": 13, "date": "2027-01-31", "shift_type_id": 3 }
+      ]
+    },
+    {
+      "stage": "improve",
+      "changes": [
+        { "employee_id": 1, "date": "2027-01-10", "shift_type_id": 1 },
+        { "employee_id": 7, "date": "2027-01-10", "shift_type_id": null }
+      ]
+    },
+    {
+      "stage": "improve",
+      "changes": [
+        { "employee_id": 2, "date": "2027-01-10", "shift_type_id": null },
+        { "employee_id": 9, "date": "2027-01-10", "shift_type_id": 1 }
+      ]
+    },
+    {
+      "stage": "improve",
+      "changes": [
+        { "employee_id": 9, "date": "2027-01-02", "shift_type_id": 2 },
+        { "employee_id": 12, "date": "2027-01-02", "shift_type_id": null }
+      ]
+    },
+    {
+      "stage": "improve",
+      "changes": [
+        { "employee_id": 9, "date": "2027-01-26", "shift_type_id": null },
+        { "employee_id": 11, "date": "2027-01-26", "shift_type_id": 3 }
+      ]
+    },
+    {
+      "stage": "improve",
+      "changes": [
+        { "employee_id": 2, "date": "2027-01-24", "shift_type_id": null },
+        { "employee_id": 12, "date": "2027-01-24", "shift_type_id": 2 }
+      ]
+    },
+    {
+      "stage": "improve",
+      "changes": [
+        { "employee_id": 11, "date": "2027-01-03", "shift_type_id": null },
+        { "employee_id": 13, "date": "2027-01-03", "shift_type_id": 1 }
+      ]
+    },
+    {
+      "stage": "improve",
+      "changes": [
+        { "employee_id": 1, "date": "2027-01-15", "shift_type_id": 1 },
+        { "employee_id": 2, "date": "2027-01-15", "shift_type_id": 3 }
+      ]
+    },
+    {
+      "stage": "improve",
+      "changes": [
+        { "employee_id": 2, "date": "2027-01-11", "shift_type_id": 1 },
+        { "employee_id": 13, "date": "2027-01-11", "shift_type_id": null }
+      ]
+    },
+    {
+      "stage": "improve",
+      "changes": [
+        { "employee_id": 4, "date": "2027-01-10", "shift_type_id": 1 },
+        { "employee_id": 9, "date": "2027-01-10", "shift_type_id": 3 }
+      ]
+    },
+    {
+      "stage": "improve",
+      "changes": [
+        { "employee_id": 4, "date": "2027-01-23", "shift_type_id": 3 },
+        { "employee_id": 13, "date": "2027-01-23", "shift_type_id": 2 }
+      ]
+    },
+    {
+      "stage": "improve",
+      "changes": [
+        { "employee_id": 3, "date": "2027-01-30", "shift_type_id": 3 },
+        { "employee_id": 12, "date": "2027-01-30", "shift_type_id": 2 }
+      ]
+    },
+    {
+      "stage": "improve",
+      "changes": [
+        { "employee_id": 8, "date": "2027-01-10", "shift_type_id": 1 },
+        { "employee_id": 13, "date": "2027-01-10", "shift_type_id": 3 }
+      ]
+    },
+    {
+      "stage": "improve",
+      "changes": [
+        { "employee_id": 9, "date": "2027-01-03", "shift_type_id": 2 },
+        { "employee_id": 12, "date": "2027-01-03", "shift_type_id": 3 }
+      ]
+    },
+    {
+      "stage": "improve",
+      "changes": [
+        { "employee_id": 8, "date": "2027-01-16", "shift_type_id": 3 },
+        { "employee_id": 12, "date": "2027-01-16", "shift_type_id": 1 }
+      ]
+    }
+  ]
+}
